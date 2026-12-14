@@ -48,7 +48,7 @@ p+p,h2+p,h3+p{margin-top:1em}
 .btn.secondary{border-color:var(--accent);color:var(--dark);background:#ffffff66}
 .btn.secondary:hover{background:var(--mist)}
 .btn.compact{min-height:43px;padding-inline:19px;font-size:.94rem;gap:9px}
-.actions,.tools,.options{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+.actions,.options{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 .actions{margin-top:2rem}
 
 /* Navigation and layout chooser */
@@ -302,23 +302,10 @@ figcaption{font-size:.89rem;color:var(--muted);margin-top:10px}
 .contact-box a{display:inline-flex;align-items:center;gap:9px;font-weight:600;white-space:nowrap}
 .contact-box .actions{margin-top:14px;gap:0 24px}
 .contact-box .actions a{min-height:44px}
-.tools{gap:14px}
-h2+.tools{margin-top:28px}
-.search{flex:1 1 320px;position:relative}
-.search .icon{position:absolute;top:50%;transform:translateY(-50%);left:17px;width:22px;height:22px;color:var(--muted)}
-.search input,.select select{width:100%;border-radius:var(--rb);border:1px solid #a9bfc3;background:white;min-height:52px;padding:10px 14px 10px 51px;color:var(--ink);min-width:0}
-.search input::placeholder{color:#536b78}
-.select{position:relative;min-width:164px}
-.select select{padding-left:16px;padding-right:44px;appearance:none}
-.select .icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
-.clear{color:var(--accent);padding:10px 16px;font-weight:600;text-decoration:underline;text-underline-offset:.25em}
-.clear:hover{color:var(--ink)}
 .options{gap:8px;width:100%}
-form .options{margin-top:4px}
 .options button{font-size:.95rem;border:1px solid var(--line);padding:9px 17px;font-weight:550;line-height:1.5;min-height:44px;border-radius:var(--rb);background:white;color:var(--text)}
 .options button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
 .options button:hover{border-color:var(--accent)}
-.count{font-size:.95rem;color:var(--muted);margin:1.5rem 0 1rem}
 .paper,.advisor-list article{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(135px,17%) minmax(0,1fr);gap:2rem;padding:34px 0}
 .paper-meta{display:flex;flex-direction:column;gap:4px;font-size:.94rem}
 .paper-meta b{font:700 1.1rem/1.5 var(--font);color:var(--accent)}
@@ -369,24 +356,11 @@ details p+.under{display:inline-block;margin-top:17px}
 .story-meta time+span{border-left:1px solid var(--line);padding-left:14px}
 .story-intro .event-zh{margin:-12px 0 26px;color:var(--dark);font-size:clamp(1.1rem,1.6vw,1.38rem)}
 .event-content .story-intro h1{font-size:clamp(1.8rem,3.3vw,3.1rem);text-wrap:pretty}
-[data-page=events] .tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,auto) 145px auto}
-[data-page=events] .select{min-width:0}
-@media(max-width:970px){
-  [data-page=events] .tools{grid-template-columns:minmax(0,2fr) minmax(118px,1fr) auto}
-  [data-page=events] .search{grid-column:1/-1}
-}
-@media(max-width:580px){
-  [data-page=events] .tools{grid-template-columns:minmax(0,1fr) auto}
-  [data-page=events] .select:has(#category){grid-column:1/-1}
-}
 .study-category{grid-column:1/-1;line-height:1.5;font-size:.9rem;color:var(--accent);font-weight:600}
 .community-band .study-category{font-size:.83rem}
 .community-log .study-category{margin-top:5px}
 @media(max-width:760px){
   .community-band .study-activity .study-category{grid-column:2}
-  [data-page=events] .select select{font-size:.9rem;padding:10px 27px 10px 10px}
-  [data-page=events] .select .icon{right:7px}
-  [data-page=events] .clear{margin-left:auto}
 }
 .event-story{padding-top:45px}
 .story-intro{max-width:920px;margin:3rem 0}
@@ -430,9 +404,6 @@ details p+.under{display:inline-block;margin-top:17px}
  .paper,.advisor-list article{gap:12px;padding:24px 0}
  .paper-meta{flex-direction:row;gap:14px;align-items:center}
  .options button{font-size:.9rem;padding:8px 14px}
- .tools{gap:10px}
- .search{flex-basis:100%}
- .select{min-width:126px;flex:1}
  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .viewer{padding:60px 0 76px}
  .viewer img{max-height:calc(100dvh - 150px)}
@@ -450,10 +421,6 @@ details p+.under{display:inline-block;margin-top:17px}
  .contact-person img{width:80px;height:80px;border-radius:10px}
  .contact-person .minor{font-size:.72rem;letter-spacing:.07em}
  .contact-person h2{font-size:1.45rem}
- .search input{padding-left:40px}
- .search .icon{left:12px;width:18px}
- .search input::placeholder{font-size:.9rem}
- .clear{padding-inline:8px}
 }
 @media(min-width:1100px) and (max-width:1190px){
  .theme-trigger span{display:inline}

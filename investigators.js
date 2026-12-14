@@ -101,8 +101,9 @@ window.investigators = (() => {
     filter(groups[active] ? String(active) : '');
   }
 
-  function profile(member, returnURL, contactURL) {
+  function profile(member, returnURL, contactURL, entries = 0) {
     const links = [
+      entries > 0 && '<a href="publications.html?author=' + encodeURIComponent(slug(member)) + '">View publications (' + entries + ')</a>',
       member.projectContact && contactURL && `<a href="${safe(contactURL)}">Project contact details</a>`,
       member.profileUrl && `<a href="${safe(member.profileUrl)}" target="_blank" rel="noopener">CUHK profile <span aria-hidden="true">↗</span></a>`
     ].filter(Boolean);

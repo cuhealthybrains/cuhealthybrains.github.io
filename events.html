@@ -14,7 +14,10 @@
   <link rel="stylesheet" href="event-gallery.css">
   <script defer src="data/events.js"></script>
   <script defer src="event-gallery.js"></script>
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="catalogue.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="archive.js"></script>
 </head>
 <body data-page="events">
 <a class="skip" href="#main">Skip to content</a>
@@ -63,12 +66,26 @@
     <div class="wrap"><div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>Project activities</div><h1>Events &amp; workshops</h1><p>Explore community screening, media coverage and research events in Hong Kong, Macau and beyond.</p></div>
   </header>
   <section class="wrap listing section" aria-label="Event archive">
-    <form class="tools">
-      <label class="search"><span data-icon="search"></span><input type="search" id="q" autocomplete="off" aria-label="Search events and speakers" placeholder="Search events and speakers"></label>
-      <label class="select"><select id="category" aria-label="Event category"><option value="">All categories</option></select><span data-icon="chevron"></span></label>
-      <label class="select"><select id="year" aria-label="Year"><option value="">All years</option></select><span data-icon="chevron"></span></label>
+    <form class="tools" role="search" aria-label="Search events">
+      <label class="field query-field">Search events
+        <span class="search"><span data-icon="search"></span><input type="search" id="q" autocomplete="off" placeholder="Title, speaker or location" aria-describedby="filter-help"></span>
+      </label>
+      <label class="field category-field">Category
+        <span class="select"><select id="category"><option value="">All categories</option></select><span data-icon="chevron"></span></span>
+      </label>
+      <label class="field year-field">Year
+        <span class="select"><select id="year"><option value="">All years</option></select><span data-icon="chevron"></span></span>
+      </label>
       <button class="clear" type="reset">Reset filters</button>
-    </form><p class="count" role="status"></p>
+      <span id="filter-help" class="sr-only">Results update as you type or change a filter.</span>
+    </form>
+    <div class="result-bar">
+      <p class="count" role="status"></p>
+      <div class="view-options" role="group" aria-label="Event layout">
+        <button type="button" data-view="grid" aria-pressed="true"><span data-icon="grid"></span>Grid</button>
+        <button type="button" data-view="list" aria-pressed="false"><span data-icon="list"></span>List</button>
+      </div>
+    </div>
     <div class="event-grid"></div>
   </section></main>
 <footer class="footer">

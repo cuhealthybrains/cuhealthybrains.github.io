@@ -1,6 +1,7 @@
 window.teamData = [
   {
     "name": "Helen Meng",
+    "authorNames": ["Helen M. Meng", "Helen Mei-Ling Meng"],
     "image": "assets/team/helen-meng.jpg",
     "portraitPosition": "50% 15%",
     "role": "Project coordinator",
@@ -22,6 +23,7 @@ window.teamData = [
   },
   {
     "name": "Man-Wai Mak",
+    "authorNames": ["Manwai Mak", "Man Wai Mak"],
     "image": "assets/team/man-wai-mak.jpg",
     "portraitPosition": "50% 5%",
     "title": "Professor",
@@ -40,6 +42,7 @@ window.teamData = [
   },
   {
     "name": "Brian Mak",
+    "authorNames": ["Brian Kan-Wing Mak"],
     "image": "assets/team/brian-mak.jpg",
     "portraitPosition": "50% 0%",
     "title": "Associate Professor",
@@ -58,6 +61,7 @@ window.teamData = [
   },
   {
     "name": "Vincent Mok",
+    "authorNames": ["Vincent C. T. Mok"],
     "image": "assets/team/vincent-mok.jpg",
     "portraitPosition": "50% 20%",
     "title": "Mok Hing Yiu Professor",
@@ -76,6 +80,7 @@ window.teamData = [
   },
   {
     "name": "Timothy Kwok",
+    "authorNames": ["Timothy C. Y. Kwok", "Timothy C.Y. Kwok"],
     "image": "assets/team/timothy-kwok.jpg",
     "portraitPosition": "50% 15%",
     "title": "Professor",
@@ -94,6 +99,7 @@ window.teamData = [
   },
   {
     "name": "Patrick Wong",
+    "authorNames": ["Patrick C. M. Wong"],
     "image": "assets/team/patrick-wong.jpg",
     "portraitPosition": "15% 15%",
     "title": "Stanley Ho Professor of Cognitive Neuroscience",
@@ -103,6 +109,7 @@ window.teamData = [
   },
   {
     "name": "Helene Fung",
+    "authorNames": ["Helene H. Fung"],
     "image": "assets/team/helene-fung.jpg",
     "portraitPosition": "50% 0%",
     "title": "Professor",

@@ -13,7 +13,13 @@
   <link rel="stylesheet" href="themes.css">
   <script defer src="data/publications.js"></script>
   <script defer src="data/transfer.js"></script>
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="data/team.js"></script>
+  <script defer src="investigators.js"></script>
+  <script defer src="citations.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="archive.js"></script>
 </head>
 <body data-page="publications">
 <a class="skip" href="#main">Skip to content</a>
@@ -62,8 +68,42 @@
     <div class="wrap"><div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>Research outputs</div><h1>Publications</h1><p>Browse conference and journal papers on speech technology, language and cognitive health.</p></div>
   </header>
   <section class="wrap listing section" aria-label="Publication archive">
-    <form class="tools"><label class="search"><span data-icon="search"></span><input type="search" id="q" autocomplete="off" aria-label="Search by title, author or keyword" placeholder="Search by title, author or keyword"></label><label class="select"><select id="year" aria-label="Year"><option value="">All years</option></select><span data-icon="chevron"></span></label><button class="clear" type="reset">Reset filters</button><div class="options" role="group" aria-label="Publication type"></div></form><p class="count" role="status"></p>
+    <form class="tools" role="search" aria-label="Search publications">
+      <label class="field query-field">Search publications
+        <span class="search"><span data-icon="search"></span><input type="search" id="q" autocomplete="off" placeholder="Title, author, keyword or DOI" aria-describedby="filter-help"></span>
+      </label>
+      <label class="field year-field">Year
+        <span class="select"><select id="year"><option value="">All years</option></select><span data-icon="chevron"></span></span>
+      </label>
+      <button class="clear" type="reset">Reset filters</button>
+      <div class="filter-options">
+        <div class="options" role="group" aria-label="Publication type">
+          <button type="button" data-type="" aria-pressed="true">All papers</button>
+          <button type="button" data-type="Conference" aria-pressed="false">Conference</button>
+          <button type="button" data-type="Journal" aria-pressed="false">Journal</button>
+        </div>
+        <label class="code-filter"><input type="checkbox" id="code"> With public code</label>
+        <button type="button" class="author-filter" hidden><span></span><span class="sr-only">Remove author filter</span><span data-icon="close"></span></button>
+      </div>
+      <span id="filter-help" class="sr-only">Results update as you type or change a filter.</span>
+    </form>
+    <div class="result-bar">
+      <p class="count" role="status"></p>
+    </div>
+    <h2 class="sr-only">Matching publications</h2>
     <div class="papers"></div>
+    <dialog id="citation" aria-labelledby="citation-title">
+      <div class="citation-body">
+        <h2 id="citation-title">Cite this paper</h2>
+        <form method="dialog"><button class="citation-close" aria-label="Close citation" autofocus><span data-icon="close"></span></button></form>
+        <textarea aria-label="Plain text citation" rows="7" readonly></textarea>
+        <div class="actions">
+          <button type="button" class="btn compact" data-copy>Copy citation</button>
+          <a class="under" download>Download BibTeX</a>
+        </div>
+        <p role="status"></p>
+      </div>
+    </dialog>
   </section></main>
 <footer class="footer">
   <div class="wrap">

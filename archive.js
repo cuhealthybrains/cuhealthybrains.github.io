@@ -1,0 +1,140 @@
+'use strict';
+
+// Enhance the two archives after site.js has prepared shared controls and icons.
+(() => {
+  const isPaper = page === 'publications';
+  const form = $('.tools'), output = $('.papers,.event-grid');
+  const query = $('#q'), year = $('#year'), category = $('#category');
+  const typeButtons = $$('.options [data-type]'), code = $('#code');
+  const views = $$('[data-view]'), authorTag = $('.author-filter');
+  const filters = catalogue.readFilters();
+  const items = isPaper ? publicationsData.map(p => ({
+    ...p,
+    software:transferData.filter(t => t.paperUrl === p.url),
+    members:catalogue.membersOf(p,teamData)
+  })).sort((a,b) => b.year-a.year) : eventsData;
+
+  function paperCard(p) {
+    const pdf = p.url.endsWith('.pdf');
+    const label = p.version ? 'Workshop version (PDF)' : pdf ? 'Open PDF' : 'View paper';
+    const doi = p.doi ? ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi)) : '';
+    const preprint = p.preprint ? ext(p.preprint,'Author preprint') : '';
+    const note = p.copyOf ? 'Second archive copy of the same paper.' :
+      p.version ? 'The linked PDF is the ' + p.version + ' version.' : '';
+    return `<article class="paper" id="paper-${esc(p.id)}" tabindex="-1">
+      <div class="paper-meta"><b>${p.year}</b><span>${esc(p.type)}</span></div>
+      <div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.authors)}</p><p class="venue">${esc(p.venue)}</p>
+        ${note ? '<p class="archive-note">'+esc(note)+'</p>' : ''}
+        <div class="sources">
+          ${ext(p.url,(pdf ? icon('pdf') : '')+label+'<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>')}
+          <button type="button" class="cite under" data-cite="${esc(p.id)}" aria-haspopup="dialog">Cite<span class="sr-only"> ${esc(p.title)}</span></button>
+          ${doi}${preprint}${p.software.map(codeLink).join('')}
+        </div>
+      </div></article>`;
+  }
+  function eventCard(e) {
+    const count = e.images?.length || 0;
+    const media = e.video ? icon('film')+'Video' : count > 1 ? icon('album')+count+' photos' : '';
+    const kind = e.category === communityType ? e.category+' · '+e.format : e.category;
+    return `<a class="event-card" href="events/${esc(e.slug)}.html">
+      ${eventPreview(e)}
+      <div>
+        <div class="event-meta"><span class="event-kind">${esc(kind)}</span>${media ? '<span class="event-media">'+media+'</span>' : ''}</div>
+        <h2>${esc(e.title)}</h2>${chineseHeading(e)}
+        <div class="event-when">${eventDate(e) || '<span class="undated">Undated</span>'}${e.location ? '<span>'+esc(e.location)+'</span>' : ''}</div>
+      </div></a>`;
+  }
+
+  // Keep the same elements while typing so loaded previews and disclosure
+  // states survive filtering. The source data remains editable in data/.
+  output.innerHTML = items.map(isPaper ? paperCard : eventCard).join('');
+  const getYear = r => String(r.year || r.date?.slice(0,4) || 'undated');
+  const records = items.map((item,i) => {
+    const aliases = isPaper ? item.members.map(m => m.name) : [dateText(item.date)];
+    return {item, node:output.children[i], index:catalogue.keywords(item,aliases)};
+  });
+  const years = [...new Set(items.map(getYear))].filter(y => y!=='undated').sort().reverse();
+  years.forEach(y => year.add(new Option(y,y)));
+  if (items.some(item => getYear(item)==='undated')) year.add(new Option('Undated','undated'));
+  if (category) {
+    [...new Set(items.map(e => e.category))].sort().forEach(label => category.add(new Option(label,label)));
+  }
+  function setChoice(select,value) {
+    select.value = value || '';
+    if (select.selectedIndex < 0) select.selectedIndex = 0;
+  }
+  query.value = filters.q || '';
+  setChoice(year,filters.year);
+  if (category) setChoice(category,filters.category);
+  if (code) code.checked = filters.code === '1';
+  let member = isPaper && teamData.find(m => investigators.slug(m) === filters.author);
+  let type = typeButtons.find(b => b.dataset.type === filters.type)?.dataset.type || '';
+  let view = !isPaper && filters.view === 'list' ? 'list' : 'grid';
+  const locations = new Set(items.flatMap(e => (e.location || '').split(',').map(catalogue.normalise)).filter(Boolean));
+  const names = category ? new Set(items.map(e => catalogue.normalise(e.category))) : new Set();
+
+  function update(persist = true) {
+    const input = catalogue.normalise(query.value);
+    typeButtons.forEach(b => b.setAttribute('aria-pressed', String(type === b.dataset.type)));
+    views.forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
+    output.classList.toggle('list-view',view === 'list');
+    if (authorTag) {
+      authorTag.hidden = !member;
+      $('span',authorTag).textContent = member ? investigators.displayName(member) : '';
+    }
+    let count = 0;
+    const works = new Set();
+    for (const {item, node, index} of records) {
+      const matches = (!year.value || year.value === getYear(item)) &&
+        (!type || type === item.type) &&
+        (!category?.value || category.value === item.category) &&
+        (!code?.checked || item.software.some(t => !t.unavailable || t.alternativeUrl)) &&
+        (!member || item.members.includes(member)) &&
+        (names.has(input) ? catalogue.normalise(item.category) === input :
+          locations.has(input) ? index.includes(input) : catalogue.isMatch(index,input));
+      node.hidden = !matches;
+      if (matches) {
+        count++;
+        if (isPaper) works.add(item.copyOf || item.id);
+      }
+    }
+    const noun = isPaper ? count === 1 ? 'entry' : 'entries' : count === 1 ? 'event' : 'events';
+    const duplicates = works.size && works.size !== count ? ' · '+works.size+' distinct '+(works.size === 1 ? 'work' : 'works') : '';
+    $('.count').textContent = count ? count+' '+noun+duplicates : 'No matches. Try another search or reset the filters.';
+    if (persist) {
+      const values = {q:query.value, year:year.value};
+      if (isPaper) Object.assign(values, {type, code:code.checked ? '1' : '', author:member ? investigators.slug(member) : ''});
+      else Object.assign(values, {category:category.value, view:view === 'list' ? 'list' : ''});
+      catalogue.saveFilters(values,true);
+    }
+  }
+  typeButtons.forEach(b => b.addEventListener('click', () => { type=b.dataset.type; update(); }));
+  views.forEach(b => b.addEventListener('click', () => { view=b.dataset.view; update(); }));
+  authorTag?.addEventListener('click', () => { member=null; update(); query.focus(); });
+  form.addEventListener('submit', e => { e.preventDefault(); update(); });
+  form.addEventListener('reset', e => {
+    e.preventDefault();
+    query.value = year.value = type = '';
+    if (category) category.value = '';
+    if (code) code.checked = false;
+    member=null;
+    update();
+    query.focus();
+  });
+  query.addEventListener('input', () => update());
+  for (const control of [year,category,code]) control?.addEventListener('change', () => update());
+
+  update(false);
+  if (isPaper) {
+    citations.mount(output,items);
+    // Hash navigation can run before a classic deferred script fills the list.
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('.paper:not([hidden])')) {
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  themeState();
+})();

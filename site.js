@@ -5,6 +5,8 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const page = document.body.dataset.page;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const icons = {
+  list:'M3 5h3v3H3zM10 6.5h11M3 11h3v3H3zM10 12.5h11M3 17h3v3H3zM10 18.5h11',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   mail:'M2 5h20v14H2z M2 6l10 7 10-7',
   menu:'M3 5h18M3 12h18M3 19h18',
   close:'M5 5l14 14M19 5L5 19',
@@ -162,24 +164,6 @@ if(page==='index'){
   }
 }
 
-themeState();
-// Data is held in separate classic scripts so the archive also works from disk.
-// Store filters on this history entry so Back can restore the matching results.
-const savedFilters=history.state?.[page]||{};
-function rememberFilters(filters){
-  try {history.replaceState({...history.state,[page]:filters},'');} catch {}
-}
-function choiceGroup(labels,changed){
-  const group=$('.options');
-  group.innerHTML=labels.map((label,i)=>`<button type="button" aria-pressed="${i===0}">${esc(label)}</button>`).join('');
-  const buttons=$$('button',group);
-  function choose(index){
-    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
-    changed(index?labels[index]:'');
-  }
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
-  return value=>choose(Math.max(0,labels.indexOf(value)));
-}
 if(page==='sitemap'){
   function directory(items,group,link){
     return [...new Set(items.map(item=>item[group]))].map(key=>
@@ -199,10 +183,11 @@ if(page==='about'){
     document.title=displayName+' | Healthy Brain Project';
     $('meta[name="description"]').content=[displayName,member.department,member.university].join(' · ');
     $('#main').classList.add('wrap','section');
-    $('#main').innerHTML=investigators.profile(member,'about.html#investigators','contact.html');
+    const papers=publicationsData.filter(p=>catalogue.membersOf(p,[member]).length);
+    $('#main').innerHTML=investigators.profile(member,'about.html#investigators','contact.html',papers.length);
   }else{
-    investigators.mount($('[data-investigators]'),teamData,'main',savedFilters.discipline,
-      discipline=>rememberFilters({discipline}));
+    investigators.mount($('[data-investigators]'),teamData,'main',catalogue.readFilters().discipline,
+      discipline=>catalogue.saveFilters({discipline}));
     $('.advisor-list').innerHTML=advisorsData.map(m=>`<article><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
   }
 }
@@ -220,79 +205,6 @@ if(page==='research'){
     `<p><strong>${esc(manuscript.date)}</strong><br>${esc(manuscript.title)}<br>${esc(manuscript.authors)}</p>
      <div class="sources">${codeLink(manuscript)}</div>`);
 }
-function paperItem(item){
-  const {title,authors,year,url,type,doi,venue}=item;
-  const label=url.endsWith('.pdf')?icon('pdf')+' Open PDF':'View paper';
-  return `<article class="paper"><div class="paper-meta"><b>${year}</b><span>${type}</span></div>
-    <div><h3>${ext(url,esc(title),'')}</h3>
-    <p>${esc(authors)}</p><p class="venue">${esc(venue)}</p>
-    <div class="sources">${ext(url,label)}${doi?ext('https://doi.org/'+doi,esc(doi)):''}${item.software.map(codeLink).join('')}</div></div>
-  </article>`;
-}
-function eventItem(e){
-  const count=e.images?.length||0;
-  const media=e.video?icon('film')+'Video':count>1?icon('album')+count+' photos':'';
-  const category=e.category===communityType?e.category+' · '+e.format:e.category;
-  return `<a class="event-card" href="events/${e.slug}.html">
-    ${eventPreview(e)}
-    <div>
-      <div class="event-meta"><span class="event-kind">${esc(category)}</span>${media?'<span class="event-media">'+media+'</span>':''}</div>
-      <h2>${esc(e.title)}</h2>${chineseHeading(e)}
-      ${e.date||e.location?`<div class="event-when">${eventDate(e)}${e.location?'<span>'+esc(e.location)+'</span>':''}</div>`:''}
-    </div></a>`;
-}
-function archive(data,render,singular,plural){
-  const q=$('#q'),year=$('#year'),form=$('.tools'),output=$('.papers,.event-grid');
-  const getYear=r=>String(r.year||r.date?.slice(0,4)||'');
-  const years=[...new Set(data.map(getYear).filter(Boolean))].sort().reverse();
-  years.forEach(y=>year.add(new Option(y,y)));
-  const category=$('#category');
-  if(category){
-    const labels=[...new Set(data.map(e=>e.category))].sort();
-    labels.forEach(label=>category.add(new Option(label,label)));
-    category.addEventListener('change',update);
-  }
-  let type='';
-  const normalise=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-    .replace(/[’‘]/g,"'").replace(/[—–]/g,'-').replace(/\bprof(?:essor)?\.?(?=\s|$)/g,'prof.');
-  const locations=new Set(data.flatMap(r=>(r.location||'').split(',').map(place=>normalise(place.trim()))).filter(Boolean));
-  const categories=new Set(data.filter(r=>r.category).map(r=>normalise(r.category)));
-  const records=data.map(r=>({r,search:normalise([r.title,r.authors,r.text,r.venue,r.doi,r.type,r.date,r.year,
-    r.activity,r.format,r.category?.includes('&')?'':r.category,r.originalTitle,r.chineseTitle,r.location,r.summary,r.date&&dateText(r.date),
-    r.software?.map(t=>[t.url,t.alternativeUrl,t.title].join(' ')).join(' ')].join(' '))}));
-  function update(){
-    rememberFilters({query:q.value,year:year.value,category:category?.value,type});
-    const input=normalise(q.value.trim()).replace(/\s+/g,' ');
-    // Citation author lists omit honorifics.
-    const query=page==='publications'?input.replace(/^(?:prof|dr)\. /,''):input;
-    const categoryQuery=categories.has(query);
-    const terms=locations.has(query)?[query]:query.split(' ');
-    const results=records.filter(({r,search})=>
-      (!year.value||year.value===getYear(r))&&(!type||r.type===type)&&
-      (!category?.value||category.value===r.category)&&
-      (categoryQuery?normalise(r.category)===query:terms.every(term=>search.includes(term))));
-    const n=results.length;
-    $('.count').textContent=n?`${n} ${n===1?singular:plural}`:'No matches. Try another search or reset the filters.';
-    output.innerHTML=results.map(({r})=>render(r)).join('');
-    themeState();
-  }
-  const selectType=category?update:choiceGroup(['All papers','Conference','Journal'],value=>{
-    type=value;
-    update();
-  });
-  form.addEventListener('submit',e=>{e.preventDefault(); update();});
-  form.addEventListener('reset',e=>{e.preventDefault();q.value='';year.value='';if(category)category.value='';selectType();q.focus();});
-  q.addEventListener('input',update);year.addEventListener('change',update);
-  q.value=savedFilters.query||'';
-  year.value=savedFilters.year||'';
-  if(category)category.value=savedFilters.category||'';
-  selectType(savedFilters.type);
-}
-if(page==='publications'){
-  const papers=publicationsData.map(p=>({...p,software:transferData.filter(t=>t.paperUrl===p.url)}));
-  archive(papers.sort((a,b)=>b.year-a.year),paperItem,'paper','papers');
-}
-if(page==='events')archive(eventsData,eventItem,'event','events');
 if(page==='technology'){
   $('.trial').innerHTML=`<div class="trial-image"><img src="assets/illustrations/speech.webp" width="1881" height="836" alt="Illustration of a ferry on Victoria Harbour in Hong Kong"></div>
    <div><div class="eyebrow">Community pilot</div><h2>Screening outside the clinic</h2><p>The team tested speech-based screening apps in the Jockey Club Charles Kao Brain Health Services mobile vehicle.</p>
@@ -314,7 +226,9 @@ if(page==='event'){
       ${e.location?'<span>'+esc(e.location)+'</span>':''}</div>`;
     intro.replaceChildren(story);
     story.insertAdjacentHTML('beforebegin',meta+'<h1>'+esc(e.originalTitle||e.title)+'</h1>'+chineseHeading(e));
-    const links=e.links.map(l=>ext(l.url.startsWith('assets/')?'../'+l.url:l.url,esc(l.label)));
+    const links=e.links.map(l=>l.url.startsWith('../') ?
+      '<a href="'+esc(l.url)+'">'+esc(l.label)+'</a>' :
+      ext(l.url.startsWith('assets/')?'../'+l.url:l.url,esc(l.label)));
     if(e.category===communityType)links.push('<a href="../events.html">All events &amp; workshops</a>');
     story.innerHTML=e.text.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+
       (links.length?'<div class="sources">'+links.join('')+'</div>':'');
