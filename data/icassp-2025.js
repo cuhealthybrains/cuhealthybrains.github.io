@@ -1,0 +1,253 @@
+// English captions and a chaptered reading transcript for the original presentation.
+// Cue format: [start in seconds, end in seconds, caption]. Line breaks are intentional.
+window.presentationCaptions = [
+  {
+    heading:"Introduction",
+    cues:[
+      [4.08,6.47,"This video will introduce\nour recent work,"],
+      [6.47,9.26,"Disentangling Speakers in\nMulti-Talker Speech Recognition"],
+      [9.26,11.68,"with Speaker-Aware CTC."],
+      [11.85,15.09,"The code used in this work\ncan be found in this GitHub link."],
+      [17.8,20.62,"This presentation was structured\nin four parts."],
+      [20.76,22.96,"Introduction, method,"],
+      [23.04,25.36,"experiments and conclusions."]
+    ]
+  },
+  {
+    heading:"Recognising overlapping speech",
+    cues:[
+      [27.85,31.47,"Natural human conversations\nalways involve multiple talkers."],
+      [31.99,34.25,"Compared to single-talker\nspeech recognition,"],
+      [34.39,37.73,"multi-talker speech recognition,\nknown as MTASR,"],
+      [37.84,42.12,"aims to transcribe speech with multiple\ntalkers and potential overlaps."],
+      [44.52,47.08,"The existing approaches\ntackling MTASR"],
+      [47.08,49.39,"can be grouped into three categories."],
+      [49.6,52.49,"Branched acoustic encoder, BAE,"],
+      [52.74,55.72,"serialised output training, SOT,"],
+      [55.86,57.15,"and hybrid network."],
+      [57.29,61,"The BAE approaches disentangle\nspeakers by structure prior."],
+      [61.34,64.43,"They separate mixed speech\ninto independent branches,"],
+      [64.55,67.16,"then transcribe different speakers\nin parallel."],
+      [67.96,71.22,"The SOT approaches serialise text\nfrom different speakers"],
+      [71.22,75.86,"as a single stream, transcribing\ndifferent speakers one by one."],
+      [75.92,79.49,"The hybrid approach first encodes\ndifferent speakers in different streams"],
+      [79.49,82.89,"and then concatenates them\nto transcribe in a single stream."]
+    ]
+  },
+  {
+    heading:"Why use CTC?",
+    cues:[
+      [86.53,89.28,"In contrast to these various models\nin this field,"],
+      [89.28,92.64,"there is a lack of in-depth investigation\non the use of CTC"],
+      [92.64,95.1,"for multi-talker speech recognition,"],
+      [95.21,99.35,"given that CTC is a fundamental training\nobjective in speech recognition."],
+      [99.66,102.14,"Despite many works empirically showing"],
+      [102.14,105.13,"deploying CTC could benefit\nMTASR performance,"],
+      [105.29,107.27,"there is no explanation about why."],
+      [107.41,109.5,"This is especially\nan interesting question"],
+      [109.5,112.5,"because the monotonicity assumption\nwithin CTC"],
+      [112.56,116.23,"seems to be counterintuitive\nto help non-monotonic mapping."],
+      [118.87,121.6,"In this work, we investigated\nthe effect of CTC,"],
+      [121.6,124.29,"especially when it is\nincorporated with SOT."],
+      [124.64,128.4,"Our experiments reveal that CTC\nenables the acoustic encoder"],
+      [128.4,130.63,"to represent different speakers"],
+      [130.63,133.47,"at distinct temporal frames\nwithin the acoustic embeddings."],
+      [133.58,137.51,"We posit that this capability\nis distinct from existing approaches"],
+      [137.58,141.02,"and potentially a novel direction\nfor speaker disentanglement."],
+      [141.48,145.98,"Building on this insight, we introduced\na novel speaker-aware CTC"],
+      [146.07,148.83,"as an enhanced and tailor-made\nCTC variant"],
+      [148.83,151.19,"for multi-talker speech recognition."]
+    ]
+  },
+  {
+    heading:"How connectionist temporal classification works",
+    cues:[
+      [154.19,157.19,"Let’s first revisit CTC fundamentals."],
+      [157.51,161.15,"The goal of CTC is to guide\nsequence-to-sequence models"],
+      [161.27,163.54,"by maximising the posterior probability"],
+      [163.54,165.88,"of the target sequence\ngiven the input."],
+      [166.4,170.71,"For an input acoustic embedding x\nand target sequence l,"],
+      [170.83,173.22,"CTC introduces blank tokens"],
+      [173.22,176.16,"to construct alignment paths π\nbetween them."],
+      [176.3,178.07,"The collapsing function B"],
+      [178.18,180.56,"maps these paths to text labels"],
+      [180.56,182.89,"by removing repeated and blank labels."],
+      [183.03,185.84,"The CTC objective is calculated\nby summing the posteriors"],
+      [185.84,188.33,"of all possible alignments,"],
+      [188.37,191.16,"where the posterior of a certain path\ncould be calculated"],
+      [191.16,194.11,"by joining frame-wise posteriors\nwithin a path,"],
+      [194.45,196.72,"as shown by equations one and two."],
+      [200.03,202.94,"To avoid the combinational explosion\nof permutating"],
+      [202.94,205.49,"all alignment paths in equation one,"],
+      [205.69,208.52,"the forward-backward algorithm\nis commonly used"],
+      [208.52,211.24,"to calculate P(l given x) effectively."],
+      [212.02,215.31,"This algorithm recursively computes\nthe forward variable α"],
+      [215.31,217.41,"and backward variable β"],
+      [217.41,219.59,"to summarise the posterior of all paths"],
+      [219.59,222.31,"passing through token u at frame t."],
+      [222.9,225.31,"As for any constant time step t,"],
+      [225.41,228.8,"enumerating all possible tokens u\nin the target sequence"],
+      [228.8,231.38,"will consider all possible paths."],
+      [231.84,234.44,"Therefore, the CTC posteriors"],
+      [234.44,236.66,"can be calculated by equation five."],
+      [236.84,239.1,"More details can be found in our paper."]
+    ]
+  },
+  {
+    heading:"Speaker-aware CTC and Bayes risk",
+    cues:[
+      [242.02,243.97,"In speaker-aware CTC,"],
+      [244.12,246.16,"Bayes risk r was introduced"],
+      [246.16,248.29,"over the posteriors\nof each alignment path."],
+      [248.36,252.22,"Different risk values could affect the\npreference of alignment during training."],
+      [252.37,254.77,"To handle multi-talker scenarios,"],
+      [254.93,257.42,"we designed a speaker-aware\nrisk function"],
+      [257.42,259.63,"to constrain the emitting time\nof tokens"],
+      [259.63,262.58,"with consideration of\ntheir belonging speakers,"],
+      [262.7,266.87,"where s represents the speaker index\nordered by first-in, first-out."],
+      [267.22,270.19,"b is a ratio of utterance lengths"],
+      [270.3,272.7,"used to determine a speaker boundary."],
+      [273.4,275.49,"This risk function overall"],
+      [275.49,277.53,"is a conditional sigmoid function,"],
+      [277.64,280.05,"which assigns higher or lower\nrisk values"],
+      [280.05,282.57,"according to certain speaker boundaries."],
+      [283.34,286.86,"The lower right figure demonstrates\nhow the risk value changes"],
+      [286.86,290.72,"before and after the established\nspeaker change boundary."],
+      [293.51,295.94,"Given the speaker-aware risk function,"],
+      [295.94,299.38,"the Bayes risks for a certain token u\nof a speaker s"],
+      [299.38,302.05,"can be summarised by equation eight."],
+      [302.15,305.31,"Then, enumerating all tokens\nfrom all speakers,"],
+      [305.41,308.38,"the final training objective is\nto minimise the Bayes risk"],
+      [308.38,310.63,"presented by equation nine,"],
+      [310.76,313.16,"where S represents speaker numbers,"],
+      [313.26,315.83,"and the indicator function equals one"],
+      [315.83,318.86,"if token u belongs to speaker s,\notherwise zero."],
+      [318.98,321.34,"This training objective\ncan be understood"],
+      [321.34,323.07,"as adding a path penalty"],
+      [323.07,325.55,"upon the vanilla CTC objective,"],
+      [325.76,328.84,"where the penalty corresponds\nto the risk function."]
+    ]
+  },
+  {
+    heading:"Alignment paths in a CTC lattice",
+    cues:[
+      [331.96,334.59,"This figure presents\na simplified illustration"],
+      [334.59,337.28,"of the proposed speaker-aware\nrisk function"],
+      [337.42,339.13,"with a CTC lattice."],
+      [339.71,343.69,"The red area indicates high risk,\ngreen for low risk."],
+      [344.01,348.05,"Token one and tokens two, three, four\nare from two speakers."],
+      [348.21,351.2,"Two encouraged alignments\nare shown as examples."],
+      [351.4,354.7,"This training objective forces\nthe front-end encoder"],
+      [354.7,358.67,"to disentangle different speakers\nonto specific frames."]
+    ]
+  },
+  {
+    heading:"Experiments and attention patterns",
+    cues:[
+      [361.76,365.51,"For experiments, we used\nthe LibriSpeechMix dataset,"],
+      [365.61,368.18,"with 1,700 hours of speech."],
+      [368.33,370.87,"We used Conformer-based\nattention encoder-decoder"],
+      [370.87,373.12,"architecture as an ASR model,"],
+      [373.25,375.16,"and used word error rate"],
+      [375.16,377.9,"and overlap-aware word error rate\nas evaluation metrics."],
+      [378,380.37,"More details can be found in the paper."],
+      [382.74,386.42,"To understand how CTC processes\nmulti-talker speech,"],
+      [386.54,390.13,"we visualise the attention patterns\nin the Conformer encoder."],
+      [390.38,392.99,"This figure shows top 50\nattended frames"],
+      [392.99,395.1,"for tokens from two different speakers,"],
+      [395.18,397.08,"colour-coded in red and blue,"],
+      [397.19,399.75,"with purple indicating\noverlapping attention."],
+      [400.27,403.71,"In shallower layers, both speakers\nattend to all frames."],
+      [403.88,406.31,"However, from layer ten onwards,"],
+      [406.31,409.92,"we see that different speakers begin\nto focus on distinct temporal regions."],
+      [409.92,412.59,"This suggests that with CTC guidance,"],
+      [412.73,415.85,"the encoder learns to disentangle\nspeakers temporally,"],
+      [415.9,418.59,"which aligns with\nour theoretical derivation."],
+      [420.76,424.97,"We then visualise the attention matrices\nin the final Conformer block,"],
+      [425.22,428.88,"comparing the SOT\nand the SOT-CTC models."],
+      [429.1,433.45,"With CTC guidance, we observe\nclear information reordering."],
+      [433.6,436.15,"Certain portions of the input embedding"],
+      [436.15,438.94,"are attended to distinct areas\nof the output embedding."],
+      [439.43,441.62,"These repeatedly attended regions"],
+      [441.7,444.9,"correlate directly with the overlapped\nareas in the input speech."],
+      [445.4,448.53,"The visualisation confirms that CTC"],
+      [448.53,451.47,"guides the model to disentangle\ndifferent speakers"],
+      [451.47,454.76,"along the time dimension to align\nwith concatenated labels."]
+    ]
+  },
+  {
+    heading:"Word error rates",
+    cues:[
+      [456.79,459.99,"This table shows the WER\nfor various systems."],
+      [460.2,463,"First, vanilla CTC was shown\nto be better"],
+      [463,465.52,"than the SOT model\non low-overlap speech,"],
+      [465.66,467.17,"while worse overall."],
+      [467.43,469.43,"When incorporated with SOT,"],
+      [469.5,473.91,"the SOT-CTC model consistently\noutperforms the SOT model."],
+      [474.24,477.12,"When SACTC is used alone,"],
+      [477.21,479.41,"it doesn’t outperform vanilla CTC."],
+      [479.51,483.5,"However, when SACTC\nis combined with SOT,"],
+      [483.64,486.4,"the SOT-SACTC model"],
+      [486.4,489.28,"consistently outperforms SOT-CTC"],
+      [489.28,491.31,"across all conditions."],
+      [491.67,495.01,"We observe relative WER reductions\nof 10% overall"],
+      [495.01,498.34,"and 15% on low-overlap speech."],
+      [498.51,502.12,"We attribute this to the fact\nthat the proposed SACTC"],
+      [502.27,505,"does not directly optimise\nrecognition results,"],
+      [505,508.61,"but regularises how speakers\nare encoded in acoustic embeddings,"],
+      [508.61,511.5,"therefore benefiting\ndownstream processing."],
+      [511.62,515.32,"Besides, we also found that\nthe AED-only decoding"],
+      [515.45,518.48,"gives the best results\nfor high-overlap conditions."]
+    ]
+  },
+  {
+    heading:"Testing different risk factors",
+    cues:[
+      [521.12,525.37,"We then investigated the impact\nof different risk factors in SACTC."],
+      [525.67,527.08,"As shown in this table,"],
+      [527.15,530.15,"all tested risk factors yielded\nimprovements over the baseline."],
+      [530.15,534.71,"With small risk factors the performance\nwas close to the baseline."],
+      [535.02,538.94,"The best results were achieved\nwith a risk factor of 15."],
+      [539.26,543.76,"This demonstrates our approach is robust\nacross different hyperparameters."]
+    ]
+  },
+  {
+    heading:"Recognising three speakers",
+    cues:[
+      [546.41,549.39,"We evaluated our models\non three-speaker mixed speech,"],
+      [549.39,552.92,"despite training only on one-\nand two-speaker scenarios."],
+      [553.3,556.77,"The trends observed were similar\nto those in two-speaker scenarios."],
+      [557.11,559.26,"We can see the SOT-CTC"],
+      [559.26,561.64,"significantly outperformed SOT"],
+      [561.64,563.4,"on low-overlap speech,"],
+      [563.6,567.19,"but showed degraded performance\non high-overlap speech."],
+      [567.52,570.12,"Our SOT-SACTC model achieved"],
+      [570.12,572.9,"the best performance\nacross all conditions,"],
+      [573,575.82,"demonstrating its robust\ngeneralisation capabilities"],
+      [575.82,578.01,"to scenarios with more speakers."]
+    ]
+  },
+  {
+    heading:"Conclusions and future work",
+    cues:[
+      [580.51,583.58,"In conclusion, our work investigated"],
+      [583.58,586.62,"the role of CTC in multi-talker\nspeech recognition."],
+      [587.05,589.63,"We found that CTC guides the encoder"],
+      [589.63,593.23,"to represent different speakers\nin distinct temporal regions."],
+      [593.73,597.84,"Building on this insight,\nwe proposed speaker-aware CTC,"],
+      [597.93,600.44,"which explicitly models\nspeaker disentanglement"],
+      [600.44,602.46,"by regularising the embeddings."],
+      [602.6,606.27,"Our model consistently outperforms\nstandard SOT-CTC"],
+      [606.27,609.02,"across various overlap conditions."],
+      [609.44,612.92,"To our knowledge, this work represents\nthe first exploration"],
+      [612.92,616.47,"of CTC-based enhancements\nfor multi-talker ASR tasks."],
+      [616.96,619.65,"Future directions include\nextending SACTC"],
+      [619.65,621.32,"to streaming scenarios"],
+      [621.41,625.31,"and exploring its potential in\nnon-autoregressive speech recognition."],
+      [625.52,627.05,"Thank you for your attention."],
+      [629.27,632.32,"More information about this work\ncan be found in these links."],
+      [632.51,635.19,"Feel free to drop me an email\nif you have any questions."],
+      [635.41,636.7,"Thank you."]
+    ]
+  }
+];

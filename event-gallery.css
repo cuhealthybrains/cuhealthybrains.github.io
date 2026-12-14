@@ -29,8 +29,20 @@
 .event-layout.long-title .event-copy h1{font-size:clamp(1.63rem,2.13vw,2.19rem)}
 .event-layout #story{font-size:1.025rem}
 .event-layout .eg-video,.eg-stage{width:100%;border-radius:var(--eg-round);overflow:hidden}
-.eg-video{display:block;aspect-ratio:16/9;background:#102a43}
+.eg-video{display:block;aspect-ratio:1512/982;background:#102a43}
 .eg-video-link{display:inline-block;margin-top:16px;font-weight:600;text-decoration:underline}
+.eg-transcript{grid-column:1/-1;border-block:1px solid var(--line);margin-top:0;padding:10px 0}
+.eg-transcript summary{min-height:44px;font-size:1.1rem}
+.eg-transcript>.under{display:inline-block;margin:8px 0 20px}
+.eg-chapter{display:grid;grid-template-columns:74px minmax(0,1fr);gap:18px;padding:26px 0;max-width:880px;border-top:1px solid var(--line)}
+.eg-time{align-self:start;font-weight:650;font-variant-numeric:tabular-nums;color:var(--dark);background:var(--mist);border-radius:var(--rb);min-height:44px}
+.eg-time:hover{background:var(--accent);color:white}
+.eg-chapter h2{font-size:1.3rem;margin:8px 0 12px}
+.eg-chapter p{margin:0}
+@media(max-width:580px){
+ .eg-chapter{grid-template-columns:1fr;gap:6px}
+ .eg-time{justify-self:start;padding-inline:15px}
+}
 .eg-stage{display:grid;place-items:center;position:relative;cursor:zoom-in;touch-action:pan-y pinch-zoom;background:var(--eg-light)}
 .eg-stage img{width:100%;max-height:min(620px,68vh);object-fit:contain}
 .eg-multiple .eg-stage img{aspect-ratio:1.5}

@@ -64,7 +64,45 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     const file = make('a','eg-video-link',container.querySelector('.event-copy'));
     file.href = video.src;
     file.textContent = 'Open the presentation video (MP4)';
+    if (window.presentationCaptions) mountTranscript(video, window.presentationCaptions);
     return;
+  }
+
+  // A local VTT file would be cross-origin in some file:// browsers. Build
+  // the browser track and the transcript from the same editable cue list.
+  function mountTranscript(video, chapters) {
+    const stamp = seconds => new Date(Math.round(seconds * 1000)).toISOString().slice(11,23);
+    const vtt = chapters.flatMap(part => part.cues).map(([from,to,text]) =>
+      stamp(from) + ' --> ' + stamp(to) + '\n' + text).join('\n\n');
+    const file = new Blob(['WEBVTT\n\n',vtt,'\n'], {type:'text/vtt;charset=utf-8'});
+    const track = make('track','',video);
+    track.kind = 'captions';
+    track.label = 'English';
+    track.srclang = 'en';
+    track.default = true;
+    track.src = URL.createObjectURL(file);
+
+    const panel = make('details','eg-transcript',container);
+    make('summary','',panel).textContent = 'Read the video transcript';
+    const download = make('a','under',panel);
+    download.download = event.slug + '-en.vtt';
+    download.href = track.src;
+    download.textContent = 'Download English captions (VTT)';
+    for (const {heading,cues} of chapters) {
+      const chapter = make('section','eg-chapter',panel);
+      const start = cues[0][0], time = stamp(start).slice(3,8);
+      const jump = button(chapter,'eg-time','Play from '+time+' · '+heading);
+      jump.textContent = time;
+      jump.addEventListener('click', () => {
+        video.currentTime = start;
+        video.focus({preventScroll:true});
+        video.scrollIntoView({block:'center',behavior:'instant'});
+        video.play().catch(() => video.focus());
+      });
+      const text = make('div','',chapter);
+      make('h2','',text).textContent = heading;
+      make('p','',text).textContent = cues.map(cue => cue[2].replaceAll('\n',' ')).join(' ');
+    }
   }
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
