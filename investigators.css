@@ -1,4 +1,6 @@
 /* Shared portrait directory. Keep the surrounding edition's type and colours. */
+.profile-pending [data-page=about] main{min-height:70vh}
+.profile-pending [data-page=about] main>*{display:none}
 .people-directory,.individual-person{
   --people-accent:var(--green,var(--accent,#007e76));
   --people-muted:var(--muted,#4a615a);
