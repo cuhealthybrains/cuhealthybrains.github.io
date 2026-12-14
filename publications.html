@@ -108,6 +108,7 @@
     </form>
     <div class="result-bar" hidden>
       <p class="count" role="status"></p>
+      <button type="button" class="under" data-export aria-haspopup="dialog">Export results</button>
     </div>
     <h2 class="sr-only">Matching publications</h2>
     <div class="papers">
@@ -238,6 +239,7 @@
         <h3>Disentangling Speakers in Multi-Talker Speech Recognition with Speaker-Aware CTC</h3>
         <p>Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu, Helen Meng</p><p class="venue">IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), Hyderabad, India, April 2025</p>
         <div class="sources">
+          <a class="under" href="https://www1.se.cuhk.edu.hk/~hccl/publications/pub/paper2.pdf" target="_blank" rel="noopener">CUHK full text (PDF)<span class="sr-only"> for Disentangling Speakers in Multi-Talker Speech Recognition with Speaker-Aware CTC (opens a new tab)</span></a>
           <a class="under" href="https://ieeexplore.ieee.org/document/10888841" target="_blank" rel="noopener">View paper<span class="sr-only"> for Disentangling Speakers in Multi-Talker Speech Recognition with Speaker-Aware CTC (opens a new tab)</span></a>
           <a class="under" href="https://doi.org/10.1109/ICASSP49660.2025.10888841" target="_blank" rel="noopener">DOI 10.1109/ICASSP49660.2025.10888841</a><a class="under" href="https://arxiv.org/abs/2409.12388" target="_blank" rel="noopener">Author preprint</a><a class="under" href="https://github.com/kjw11/Speaker-Aware-CTC" target="_blank" rel="noopener">GitHub · Speaker-Aware-CTC</a>
         </div>
@@ -909,7 +911,8 @@
         <textarea aria-label="Plain text citation" rows="7" readonly></textarea>
         <div class="actions">
           <button type="button" class="btn compact" data-copy>Copy citation</button>
-          <a class="under" download>Download BibTeX</a>
+          <a class="under" data-bib download>Download BibTeX</a>
+          <a class="under" data-ris download>Download RIS</a>
         </div>
         <p role="status"></p>
       </div>

@@ -19,6 +19,7 @@
 .result-bar,.view-options,.view-options button{display:flex;align-items:center}
 .result-bar{justify-content:space-between;flex-wrap:wrap;gap:14px;margin:24px 0 18px}
 .count{font-size:.96rem;font-weight:570;color:var(--muted)}
+[data-export]{min-height:44px;font-size:.95rem;font-weight:600}
 .view-options{border-radius:var(--rb);border:1px solid var(--line);gap:3px;padding:3px}
 .view-options button{justify-content:center;border-radius:max(2px,var(--rb) - 3px);font-size:.93rem;font-weight:590;gap:8px;min-height:40px;padding:4px 14px;color:var(--text)}
 .view-options button:hover{background:var(--mist)}
@@ -53,9 +54,10 @@ body:has(#citation[open]){overflow:hidden}
 .citation-close{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;border-radius:50%;background:var(--soft)}
 .citation-close:hover{color:var(--accent);background:var(--mist)}
 .citation-body textarea{margin:22px 0 14px;width:100%;resize:vertical;padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:var(--rb);font:400 1rem/1.65 var(--font);color:var(--text);overflow-wrap:anywhere}
+.citation-body [role=status]:empty{margin:0}
 .citation-body [role=status]{min-height:1.7em;font-size:.9rem;font-weight:600;color:var(--dark);margin-top:10px}
-.citation-body .actions{gap:10px 22px}
-.citation-body .actions .under{padding-block:8px}
+.citation-body .actions{gap:10px 22px;margin:0}
+.citation-body .actions .under{min-height:44px;display:inline-flex;align-items:center;font-size:.95rem}
 
 @media(max-width:980px){
   [data-page=events] .tools{grid-template-columns:minmax(0,2fr) minmax(138px,1fr) auto}
@@ -76,6 +78,9 @@ body:has(#citation[open]){overflow:hidden}
   .paper{grid-template-columns:minmax(0,1fr)}
   .paper .sources{gap:4px 18px}
   .result-bar{margin:14px 0 12px}
+  .citation-body textarea{max-height:38dvh;margin:16px 0 8px;padding:12px}
+  .citation-body .actions{gap:6px 16px}
+  .citation-body .actions .under{font-size:.9rem}
   .list-view .event-card{grid-template-columns:minmax(90px,26%) minmax(0,1fr);gap:14px;align-items:start;padding-block:20px}
   .list-view .event-card .event-preview{aspect-ratio:1.2}
   .list-view .event-card h2{font-size:1.04rem}
@@ -106,6 +111,6 @@ body:has(#citation[open]){overflow:hidden}
   .list-view .event-card .preview-document{aspect-ratio:1.2}
 }
 @media print{
-  .view-options,#citation,.paper .cite{display:none}
+  .view-options,[data-export],#citation,.paper .cite{display:none}
   .paper:target{box-shadow:none;padding-inline:0}
 }

@@ -7,6 +7,8 @@
   const query = $('#q'), year = $('#year'), category = $('#category');
   const typeButtons = $$('.options [data-type]'), code = $('#code');
   const views = $$('[data-view]'), authorTag = $('.author-filter');
+  const exportButton = $('[data-export]');
+  let results;
   const items = isPaper ? publicationsData.map(p => ({
     ...p,
     software:transferData.filter(t => t.paperUrl === p.url),
@@ -18,6 +20,7 @@
     const label = p.version ? esc(p.version)+' (PDF)' : pdf ? 'Open PDF' : 'View paper';
     const doi = p.doi ? ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi)) : '';
     const preprint = p.preprint ? ext(p.preprint,'Author preprint') : '';
+    const fullText = p.fullText ? ext(p.fullText,icon('pdf')+'CUHK full text (PDF)<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>') : '';
     const note = p.copyOf ? 'Second archive copy of the same paper.' :
       p.archiveVenue ? 'This citation follows the linked workshop paper. The project archive also lists the work at the International Conference on Cognitive Infocommunications in October 2026.' : '';
     return `<article class="paper" id="paper-${esc(p.id)}" tabindex="-1">
@@ -27,6 +30,7 @@
         <p>${esc(p.authors)}</p><p class="venue">${esc(p.venue)}</p>
         ${note ? '<p class="archive-note">'+esc(note)+'</p>' : ''}
         <div class="sources">
+          ${fullText}
           ${ext(p.url,(pdf ? icon('pdf') : '')+label+'<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>')}
           <button type="button" class="cite under" data-cite="${esc(p.id)}" aria-haspopup="dialog">Cite<span class="sr-only"> ${esc(p.title)}</span></button>
           ${doi}${preprint}${p.software.map(codeLink).join('')}
@@ -91,8 +95,7 @@
       authorTag.hidden = !member;
       $('span',authorTag).textContent = member ? investigators.displayName(member) : '';
     }
-    let count = 0;
-    const works = new Set();
+    const visible = [];
     for (const {item, node, index} of records) {
       const matches = (!year.value || year.value === getYear(item)) &&
         (!type || type === item.type) &&
@@ -102,13 +105,15 @@
         (names.has(input) ? catalogue.normalise(item.category) === input :
           locations.has(input) ? index.includes(input) : catalogue.isMatch(index,input));
       node.hidden = !matches;
-      if (matches) {
-        count++;
-        if (isPaper) works.add(item.copyOf || item.id);
-      }
+      if (matches) visible.push(item);
+    }
+    const count = visible.length;
+    if (isPaper) {
+      results = citations.distinct(visible);
+      exportButton.hidden = !count;
     }
     const noun = isPaper ? count === 1 ? 'entry' : 'entries' : count === 1 ? 'event' : 'events';
-    const duplicates = works.size && works.size !== count ? ' · '+works.size+' distinct '+(works.size === 1 ? 'work' : 'works') : '';
+    const duplicates = isPaper && results.length !== count ? ' · '+results.length+' distinct '+(results.length === 1 ? 'work' : 'works') : '';
     $('.count').textContent = count ? count+' '+noun+duplicates : 'No matches. Try another search or reset the filters.';
     if (persist) {
       const values = {q:query.value, year:year.value};
@@ -139,7 +144,7 @@
   restore(catalogue.readFilters());
   catalogue.onRestore(restore);
   if (isPaper) {
-    citations.mount(output,items);
+    citations.mount(output,items,exportButton,()=>results);
     // Hash navigation can run before a classic deferred script fills the list.
     const target = document.getElementById(location.hash.slice(1));
     if (target?.matches('.paper:not([hidden])')) {

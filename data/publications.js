@@ -112,6 +112,7 @@ window.publicationsData = [
     "type": "Conference",
     "url": "https://ieeexplore.ieee.org/document/10888841",
     "doi": "10.1109/ICASSP49660.2025.10888841",
+    "fullText": "https://www1.se.cuhk.edu.hk/~hccl/publications/pub/paper2.pdf",
     "preprint": "https://arxiv.org/abs/2409.12388"
   },
   {
