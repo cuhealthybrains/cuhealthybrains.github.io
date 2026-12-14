@@ -126,6 +126,8 @@
   query.addEventListener('input', () => update());
   for (const control of [year,category,code]) control?.addEventListener('change', () => update());
 
+  form.hidden=false;
+  $('.result-bar').hidden=false;
   update(false);
   if (isPaper) {
     citations.mount(output,items);

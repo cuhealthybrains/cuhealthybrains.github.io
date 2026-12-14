@@ -37,7 +37,7 @@ window.investigators = (() => {
 
   function card(member, index, edition) {
     const href = edition === 'stories' ? '#person/' + index : 'about.html?person=' + encodeURIComponent(slug(member));
-    return `<article class="person-card">
+    return `<article class="person-card" id="investigator-${slug(member)}">
       ${portrait(member)}
       <div class="person-copy">
         ${identity(member, edition === 'stories' ? 'h3' : 'h4', href)}

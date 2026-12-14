@@ -257,16 +257,26 @@ if(page==='index'){
   }
 }
 
-if(page==='sitemap'){
+function siteDirectories(){
   function directory(items,group,link){
     return [...new Set(items.map(item=>item[group]))].map(key=>
       `<section><h3>${esc(key)}</h3><ul>${items.filter(item=>item[group]===key).map(item=>
         `<li>${link(item)}</li>`).join('')}</ul></section>`).join('');
   }
-  $('#map-people').innerHTML=directory(teamData,'discipline',member=>
-    `<a href="about.html?person=${encodeURIComponent(investigators.slug(member))}">${esc(investigators.displayName(member))}</a>`);
-  $('#map-events').innerHTML=directory(eventsData,'category',e=>
+  const people=directory(teamData,'discipline',member=>
+    `<a href="about.html?person=${encodeURIComponent(investigators.slug(member))}">${esc(investigators.displayName(member))}</a>`)+
+    directory(advisorsData.map(m=>({...m,group:'Advisory board'})),'group',m=>
+      `<a href="about.html#advisor-${investigators.slug(m)}">${esc(investigators.displayName(m))}</a>`);
+  const events=directory(eventsData,'category',e=>
     `<a href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+esc(eventPeriod(e)):''}</a>`);
+  const awards=directory(awardsData,'year',a=>
+    `<a href="awards.html#${esc(a.id)}">${esc(a.title)}</a>`);
+  return {people,events,awards};
+}
+if(page==='sitemap'){
+  for(const [section,links] of Object.entries(siteDirectories())) {
+    $('#map-'+section).innerHTML=links;
+  }
 }
 if(page==='about'){
   const id=new URLSearchParams(location.search).get('person');
@@ -282,6 +292,7 @@ if(page==='about'){
   }else{
     investigators.mount($('[data-investigators]'),teamData,'main',catalogue.readFilters().discipline,
       discipline=>catalogue.saveFilters({discipline}));
+    $('.profile-hint').hidden=false;
     $('.advisor-list').innerHTML=advisorsData.map(m=>`<article id="advisor-${investigators.slug(m)}"><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
   }
 }
@@ -342,7 +353,7 @@ if(page==='event'){
   }
 }
 const photos=$$('.photo');
-if(photos.length){
+if(photos.length && typeof HTMLDialogElement!=='undefined'){
   const viewer=document.createElement('dialog');
   viewer.className='viewer';viewer.setAttribute('aria-label','Image viewer');
   viewer.innerHTML=`<button class="viewer-close" aria-label="Close image" autofocus>${icon('close')}</button>
@@ -355,15 +366,24 @@ if(photos.length){
   let index=0,start=null,opener=null;
   function show(i){
     index=(i+photos.length)%photos.length;
-    full.src=photos[index].dataset.src;full.alt=$('img',photos[index]).alt;
+    full.src=photos[index].href;full.alt=$('img',photos[index]).alt;
     $('.original-image',viewer).href=full.src;
     $('.photo-count span',viewer).textContent=`${index+1} / ${photos.length}`;
     $('.photo-count .sr-only',viewer).textContent=`Image ${index+1} of ${photos.length}. ${full.alt}`;
   }
-  photos.forEach((button,i)=>button.addEventListener('click',()=>{
-    opener=button;
-    show(i);viewer.showModal();document.body.classList.add('viewing');
-  }));
+  photos.forEach((button,i)=>{
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('role','button');
+    button.addEventListener('keydown',e=>{
+      if(e.key===' '){e.preventDefault();button.click();}
+    });
+    button.addEventListener('click',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      opener=button;
+      show(i);viewer.showModal();document.body.classList.add('viewing');
+    });
+  });
   $('.viewer-close',viewer).onclick=()=>viewer.close();
   if(photos.length===1)$$('.prev,.next,.photo-count',viewer).forEach(el=>el.hidden=true);
   $('.prev',viewer).onclick=()=>show(index-1);

@@ -417,7 +417,7 @@ figcaption{font-size:.89rem;color:var(--muted);margin-top:10px}
 .advisor-list article{grid-template-columns:34% auto;padding-block:26px;align-items:baseline}
 .advisor-list h3{font-size:1.22rem}
 .advisor-list p{margin:0}
-.advisor-list article:target,.award:target{background:var(--mist);box-shadow:0 0 0 12px var(--mist)}
+.advisor-list article:target,.award:target,.person-card:target{background:var(--mist);box-shadow:0 0 0 12px var(--mist)}
 .milestones{padding-top:0}
 .research-lead{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,86px)}
 .research-lead h1{font-size:clamp(2.4rem,4.35vw,4rem)}
@@ -625,4 +625,19 @@ dialog[open] a.original-image:focus-visible{outline-color:#ffbd69}
  .community-log .study-activity{grid-template-columns:minmax(0,1fr);gap:5px}
  .community-log .study-activity .event-preview{margin-bottom:9px}
  .community-log .study-activity .study-summary{grid-column:1/-1;margin-top:9px}
+}
+
+/* Static navigation remains usable if scripting is unavailable. */
+html:not(.js){scroll-padding-top:20px}
+html:not(.js) :is(.theme-area,.toggle,.section-trigger,.diagram){display:none}
+html:not(.js) .site-head{position:static;height:auto}
+html:not(.js) .topbar{height:auto;flex-wrap:wrap;padding-block:16px}
+html:not(.js) #nav{position:static;display:flex;flex-wrap:wrap;gap:4px 20px;max-height:none;padding:0;box-shadow:none;overflow:visible}
+html:not(.js) #nav .section-links{display:contents}
+html:not(.js) #nav a{margin:0;width:auto;font-size:1rem;min-height:44px}
+html:not(.js) #nav .home-link{display:none}
+html:not(.js) .hero-text .btn{width:auto}
+html:not(.js) .step-display{gap:8px}
+@media(max-width:1120px){
+ html:not(.js) #nav{width:100%;margin:0}
 }

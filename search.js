@@ -43,6 +43,7 @@
     ['Speech and brain imaging','research.html#imaging','Cantonese movie film fMRI'],
     ['Speech analysis','research.html#screening','automatic AI models pause storytelling biomarker'],
     ['Screening apps','research.html#applications','TalkTive conversational agent mobile app'],
+    ['Taking screening into the community','research.html#community','applications community pilots'],
     ['Papers with public code','publications.html?code=1','software GitHub'],
     ['Community showcases','technology.html#showcases','public health days'],
     ['Screening pilots','technology.html#pilots','community screening'],

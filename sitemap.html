@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="themes.css">
   <script defer src="data/events.js"></script>
   <script defer src="data/team.js"></script>
+  <script defer src="data/awards.js"></script>
   <script defer src="investigators.js"></script>
   <script defer src="site.js"></script>
   <script defer src="search.js"></script>
@@ -66,7 +67,11 @@
 </header>
 <main id="main">
   <header class="mast"><div class="mast-waves" aria-hidden="true"></div>
-    <div class="wrap"><div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>Healthy Brain Project</div><h1>Site map</h1></div>
+    <div class="wrap"><div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>Healthy Brain Project</div><h1>Site map</h1>
+      <nav class="page-links" aria-label="Site map sections">
+        <a href="#browse-all">Jump to the full directory</a>
+      </nav>
+    </div>
   </header>
   <div class="wrap section map-overview">
     <section>
@@ -77,32 +82,64 @@
         <li><a href="about.html#investigators">Investigators</a></li>
         <li><a href="about.html#advisors">Advisory board</a></li>
         <li><a href="about.html#universities">Participating universities</a></li>
+        <li><a href="about.html#funding">Project funding</a></li>
+        <li><a href="contact.html">Project contact</a></li>
       </ul>
     </section>
     <section>
       <h2>Research</h2>
       <ul>
+        <li><a href="index.html#background">Why it matters</a></li>
         <li><a href="index.html#method">How it works</a></li>
         <li><a href="research.html">Research achievements</a></li>
-        <li><a href="publications.html">Publications</a></li>
+        <li><a href="research.html#screening">How AI analyses conversation</a></li>
         <li><a href="research.html#applications">Screening apps</a></li>
-        <li><a href="technology.html">Community study</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="publications.html?code=1">Papers with public code</a></li>
       </ul>
     </section>
     <section>
-      <h2>Updates and contact</h2>
+      <h2>Community and news</h2>
       <ul>
+        <li><a href="technology.html">Community study</a></li>
+        <li><a href="technology.html#showcases">Community showcases</a></li>
+        <li><a href="technology.html#pilots">Screening pilots</a></li>
+        <li><a href="technology.html#outreach">Mobile outreach</a></li>
         <li><a href="index.html#latest">Latest updates</a></li>
         <li><a href="events.html">Events &amp; workshops</a></li>
         <li><a href="awards.html">Awards</a></li>
-        <li><a href="contact.html">Project contact</a></li>
       </ul>
     </section>
   </div>
   <section class="wrap map-directory" aria-labelledby="browse-all">
-    <h2 id="browse-all">Browse by name or event</h2>
-    <details><summary>Investigator profiles</summary><div class="map-items" id="map-people"></div></details>
-    <details><summary>Event archive</summary><div class="map-items" id="map-events"></div></details>
+    <h2 id="browse-all">Browse the directory</h2>
+    <details><summary>Investigators and advisory board</summary><div class="map-items" id="map-people">
+<section><h3>Artificial Intelligence</h3><ul><li><a href="about.html?person=helen-meng#investigator-helen-meng">Prof. Helen Meng</a></li><li><a href="about.html?person=xunying-liu#investigator-xunying-liu">Prof. Xunying Liu</a></li><li><a href="about.html?person=man-wai-mak#investigator-man-wai-mak">Prof. Man-Wai Mak</a></li><li><a href="about.html?person=xiaojuan-ma#investigator-xiaojuan-ma">Prof. Xiaojuan Ma</a></li><li><a href="about.html?person=brian-mak#investigator-brian-mak">Prof. Brian Mak</a></li><li><a href="about.html?person=xixin-wu#investigator-xixin-wu">Prof. Xixin Wu</a></li></ul></section><section><h3>Neurology and Gerontology</h3><ul><li><a href="about.html?person=vincent-mok#investigator-vincent-mok">Prof. Vincent Mok</a></li><li><a href="about.html?person=bonnie-lam#investigator-bonnie-lam">Dr. Bonnie Lam</a></li><li><a href="about.html?person=timothy-kwok#investigator-timothy-kwok">Prof. Timothy Kwok</a></li><li><a href="about.html?person=jean-woo#investigator-jean-woo">Prof. Jean Woo</a></li></ul></section><section><h3>Linguistics</h3><ul><li><a href="about.html?person=patrick-wong#investigator-patrick-wong">Prof. Patrick Wong</a></li></ul></section><section><h3>Psychology</h3><ul><li><a href="about.html?person=helene-fung#investigator-helene-fung">Prof. Helene Fung</a></li><li><a href="about.html?person=xianmin-gong#investigator-xianmin-gong">Dr. Xianmin Gong</a></li></ul></section><section><h3>Medicine, Nursing and Public Health</h3><ul><li><a href="about.html?person=joseph-sung#investigator-joseph-sung">Prof. Joseph Sung</a></li><li><a href="about.html?person=diana-lee#investigator-diana-lee">Prof. Diana Lee</a></li><li><a href="about.html?person=thomas-lam#investigator-thomas-lam">Prof. Thomas Lam</a></li><li><a href="about.html?person=kelvin-tsoi#investigator-kelvin-tsoi">Prof. Kelvin Tsoi</a></li></ul></section><section><h3>Advisory board</h3><ul><li><a href="about.html#advisor-andrew-yao-chairman">Prof. Andrew Yao (Chairman)</a></li><li><a href="about.html#advisor-carol-brayne-cbe">Prof. Carol Brayne CBE</a></li><li><a href="about.html#advisor-eric-chang">Dr. Eric Chang</a></li><li><a href="about.html#advisor-thomas-hess">Prof. Thomas Hess</a></li><li><a href="about.html#advisor-ching-choi-lam-sbs-jp">Dr. Ching Choi Lam, SBS, JP</a></li><li><a href="about.html#advisor-samson-tai">Dr. Samson Tai</a></li><li><a href="about.html#advisor-ming-yam-wong-sbs-bbs-jp">Mr. Ming Yam Wong, SBS, BBS, JP</a></li></ul></section>
+</div></details>
+    <details><summary>Research achievements</summary><div class="map-items">
+      <section>
+        <h3>Research tasks</h3>
+        <ul>
+          <li><a href="research.html#recordings">Recording everyday Cantonese</a></li>
+          <li><a href="research.html#dialogue">Planning a grocery shop</a></li>
+          <li><a href="research.html#imaging">Listening to a film inside a scanner</a></li>
+        </ul>
+      </section>
+      <section>
+        <h3>Analysis and applications</h3>
+        <ul>
+          <li><a href="research.html#screening">How AI analyses conversation</a></li>
+          <li><a href="research.html#applications">When should an app respond?</a></li>
+          <li><a href="research.html#community">Taking screening into the community</a></li>
+        </ul>
+      </section>
+    </div></details>
+    <details><summary>Events by category</summary><div class="map-items" id="map-events">
+<section><h3>Community study</h3><ul><li><a href="events/mos-shopping-showcase.html">Sha Tin Primary Healthcare Day: “AI for Health” · 25 October 2026</a></li><li><a href="events/pongs-pilot-test.html">“Brain Health Action” · 17 October 2026</a></li><li><a href="events/macau-demo.html">Older Adults’ Health Check Day 2026 · 26 September 2026</a></li><li><a href="events/cuhk-beat-service.html">CUHK BEAT Service — Mobile Outreach</a></li><li><a href="events/sha-tin-healthcare-day-2025.html">Sha Tin Primary Healthcare Day · 21 September 2025</a></li></ul></section><section><h3>Media</h3><ul><li><a href="events/tvb-ai-cognispeak.html">TVB Media Feature — AI CogniSpeak</a></li></ul></section><section><h3>Conferences &amp; symposia</h3><ul><li><a href="events/ai-symposium.html">Symposium on AI and spoken language biomarkers · 17 December 2025</a></li><li><a href="events/icassp-2025.html">Multi-talker speech recognition at ICASSP 2025 · 6–11 April 2025</a></li><li><a href="events/trs-symposium.html">Theme-based Research Scheme Public Symposium · 8 December 2024</a></li><li><a href="events/as4san.html">“I Age in Ways I Find Meaningful” · 14 June 2023</a></li><li><a href="events/innovation-china.html">Innovation China’s second Hong Kong forum · 13–15 February 2023</a></li><li><a href="events/srrw-2022.html">Speaker recognition research in Xinjiang · 12 November 2022</a></li><li><a href="events/coling-2022.html">AI for dementia detection at COLING 2022 · 15 October 2022</a></li><li><a href="events/icreate.html">Speech biomarkers at i-CREATe 2022 · 26 August 2022</a></li><li><a href="events/interaction-vr.html">Intelligent Interaction and Virtual Reality Technology Forum · July 2022</a></li><li><a href="events/acl-2021.html">Speech and language equity at ACL–IJCNLP 2021 · 2 August 2021</a></li><li><a href="events/afeka.html">Afeka annual conference on speech processing · 14 June 2021</a></li><li><a href="events/icassp-2021.html">Speech technology and equity at ICASSP 2021 · 11 June 2021</a></li><li><a href="events/ho-symposium-2020.html">Spoken language biomarkers at the Dr. Stanley Ho Symposium · 12 January 2020</a></li><li><a href="events/ho-symposium.html">Early Alzheimer’s diagnosis at the Dr. Stanley Ho Symposium · 12 January 2020</a></li></ul></section><section><h3>Talks &amp; lectures</h3><ul><li><a href="events/healthy-ageing.html">Empower Your Future – Embrace Healthy Ageing · 7 November 2025</a></li><li><a href="events/apsipa-msra.html">APSIPA distinguished lecture at Microsoft Research Asia · August 2025</a></li><li><a href="events/apsipa-lecture.html">APSIPA distinguished lecture at Duke Kunshan University · 26 May 2025</a></li><li><a href="events/apsipa-women.html">Women in Engineering at the APSIPA Forum · 5 December 2024</a></li><li><a href="events/digital-health.html">International Society for Digital Health lecture · 29 August 2024</a></li><li><a href="events/ncku.html">Culturally sensitive care at National Cheng Kung University · 30 May 2023</a></li><li><a href="events/women-leaders.html">Equity in speech and language technology · 27 May 2023</a></li><li><a href="events/ieee-progress.html">IEEE PROGRESS plenary on cognitive screening · 23 May 2022</a></li><li><a href="events/hkstp.html">AI for cognitive health at HKSTP · 16 September 2021</a></li><li><a href="events/golden-age.html">Sixth Golden Age Expo &amp; Summit · 29 August 2021</a></li><li><a href="events/rgc-lecture.html">Research Grants Council public lecture on AI and cognitive health · 28 April 2021</a></li></ul></section><section><h3>Workshops &amp; seminars</h3><ul><li><a href="events/iros-2025.html">Conversational AI at the IEEE/RSJ IROS 2025 workshop · 20 October 2025</a></li><li><a href="events/mini-workshop.html">AI and cognitive health mini-workshop · 20–21 June 2023</a></li><li><a href="events/ieee-deep-learning.html">IEEE Workshop on Deep Learning · 3 April 2023</a></li><li><a href="events/robotics-seminar.html">Human–robot interaction at the Frontier Technologies Seminars · 22 February 2022</a></li><li><a href="events/asia-sdgs.html">Preparing for ageing at the Asia SDGs webinar · 10 December 2021</a></li><li><a href="events/future-health.html">Future Health for You &amp; Me · 30 October 2021</a></li></ul></section><section><h3>Exhibitions &amp; visits</h3><ul><li><a href="events/geneva.html">Silver medal at the Geneva inventions exhibition · 19 April 2024</a></li><li><a href="events/innovation-week.html">CUHK Medical Centre Innovation Week · 15 December 2023</a></li><li><a href="events/rgc-review.html">Second Research Grants Council review visit · 21 September 2023</a></li></ul></section>
+</div></details>
+    <details><summary>Awards by year</summary><div class="map-items" id="map-awards">
+<section><h3>2025</h3><ul><li><a href="awards.html#student-grant">IEEE Ganesh N. Ramaswamy Memorial Student Grant</a></li><li><a href="awards.html#gap">Best Paper Award</a></li></ul></section><section><h3>2024</h3><ul><li><a href="awards.html#geneva">Silver Medal</a></li></ul></section><section><h3>2022</h3><ul><li><a href="awards.html#m2met">Grand Challenge Award</a></li></ul></section>
+</div></details>
   </section>
 </main>
 <footer class="footer">
