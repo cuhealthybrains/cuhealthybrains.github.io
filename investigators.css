@@ -91,12 +91,7 @@
 .profile-work a{display:block;padding:18px 0;font-weight:580;line-height:1.48;color:var(--ink);max-width:72ch;overflow-wrap:anywhere}
 .profile-work a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .profile-work small{display:block;margin-bottom:6px;font-weight:550;color:var(--muted);font-size:.89rem}
-@media(min-width:1180px){
-  .people-controls .investigator-buttons+select{display:none}
-}
-@media(max-width:1179px){
-  .people-controls .investigator-buttons{display:none}
-}
+.people-controls [hidden]{display:none}
 @media(max-width:1024px){
   .people-directory,.individual-person{--portrait:96px}
   .person-card{gap:16px;padding:24px 0 16px}

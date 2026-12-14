@@ -295,6 +295,7 @@ if(page==='about'){
   canonical.href=url.href;
   document.head.append(canonical);
   if(member){
+    $$('a[aria-current="page"][href^="about.html"]').forEach(a=>a.setAttribute('aria-current','location'));
     const displayName=investigators.displayName(member);
     document.title=displayName+' | Healthy Brain Project';
     const description=[displayName,member.department,member.university].join(' · ');
@@ -307,8 +308,9 @@ if(page==='about'){
     const work=investigators.contributions(member,papers,eventsData,awardsData,eventPeriod);
     $('#main').innerHTML=investigators.profile(member,'about.html#investigators','contact.html',papers.length)+work;
   }else{
-    investigators.mount($('[data-investigators]'),teamData,'main',catalogue.readFilters().discipline,
+    const filter=investigators.mount($('[data-investigators]'),teamData,'main',catalogue.readFilters().discipline,
       discipline=>catalogue.saveFilters({discipline}));
+    catalogue.onRestore(filters=>filter(filters.discipline));
     $('.profile-hint').hidden=false;
     $('.advisor-list').innerHTML=advisorsData.map(m=>`<article id="advisor-${investigators.slug(m)}"><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
   }

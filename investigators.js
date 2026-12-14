@@ -81,6 +81,8 @@ window.investigators = (() => {
     const sections = root.querySelectorAll('.discipline-group');
     const status = root.querySelector('.people-count');
     function filter(value) {
+      const focused = document.activeElement;
+      if (!groups.some((_,i) => String(i) === value)) value = '';
       select.value = value;
       filters.forEach((button,i) => button.setAttribute('aria-pressed', String(i === select.selectedIndex)));
       let count = 0;
@@ -91,14 +93,30 @@ window.investigators = (() => {
       // In a single section its visible heading already includes the count.
       status.classList.toggle('person-sr', value !== '');
       status.textContent = total(count) + (value === '' ? ' across ' + groups.length + ' disciplines' : '');
+      if (root.contains(focused) && focused.closest('[hidden]')) activeControl().focus();
     }
+    const activeControl = () => select.hidden ? filters[select.selectedIndex] : select;
     function selectDiscipline(value) {
       filter(value);
       onChange?.(value);
     }
     filters.forEach((button,i) => button.addEventListener('click', () => selectDiscipline(select.options[i].value)));
     select.addEventListener('change', () => selectDiscipline(select.value));
-    filter(groups.some((_,i) => String(i) === String(active)) ? String(active) : '');
+    filter(String(active));
+    if (filters.length) {
+      const desktop = matchMedia('(min-width:1180px)');
+      const buttons = root.querySelector('.investigator-buttons');
+      function layout() {
+        const focused = document.activeElement;
+        const transfer = buttons.contains(focused) || focused === select;
+        select.hidden = desktop.matches;
+        buttons.hidden = !desktop.matches;
+        if (transfer) activeControl().focus();
+      }
+      layout();
+      desktop.addEventListener('change', layout);
+    }
+    return filter;
   }
 
   function profile(member, returnURL, contactURL, entries = 0) {

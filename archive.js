@@ -7,7 +7,6 @@
   const query = $('#q'), year = $('#year'), category = $('#category');
   const typeButtons = $$('.options [data-type]'), code = $('#code');
   const views = $$('[data-view]'), authorTag = $('.author-filter');
-  const filters = catalogue.readFilters();
   const items = isPaper ? publicationsData.map(p => ({
     ...p,
     software:transferData.filter(t => t.paperUrl === p.url),
@@ -65,14 +64,20 @@
     select.value = value || '';
     if (select.selectedIndex < 0) select.selectedIndex = 0;
   }
-  query.value = filters.q || '';
-  setChoice(year,filters.year);
-  if (category) setChoice(category,filters.category);
-  if (code) code.checked = filters.code === '1';
-  let member = isPaper && teamData.find(m => investigators.slug(m) === filters.author);
-  let type = typeButtons.find(b => b.dataset.type === filters.type)?.dataset.type || '';
   const phone = matchMedia('(max-width:600px)');
-  let preference = !isPaper && ['list','grid'].includes(filters.view) ? filters.view : '';
+  let member, type, preference;
+  function restore(filters) {
+    const focused = document.activeElement;
+    query.value = filters.q || '';
+    setChoice(year,filters.year);
+    if (category) setChoice(category,filters.category);
+    if (code) code.checked = filters.code === '1';
+    member = isPaper && teamData.find(m => investigators.slug(m) === filters.author);
+    type = typeButtons.find(b => b.dataset.type === filters.type)?.dataset.type || '';
+    preference = !isPaper && ['list','grid'].includes(filters.view) ? filters.view : '';
+    update(false);
+    if (focused?.closest('[hidden]')) query.focus();
+  }
   const locations = new Set(items.flatMap(e => (e.location || '').split(',').map(catalogue.normalise)).filter(Boolean));
   const names = category ? new Set(items.map(e => catalogue.normalise(e.category))) : new Set();
 
@@ -131,7 +136,8 @@
 
   form.hidden=false;
   $('.result-bar').hidden=false;
-  update(false);
+  restore(catalogue.readFilters());
+  catalogue.onRestore(restore);
   if (isPaper) {
     citations.mount(output,items);
     // Hash navigation can run before a classic deferred script fills the list.

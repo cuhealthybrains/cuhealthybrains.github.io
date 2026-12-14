@@ -15,8 +15,9 @@
       <button type="button" aria-label="Close search">${icon('close')}</button>
     </div>
     <label class="find-input">${icon('search')}
-      <input type="search" autofocus autocomplete="off" maxlength="180" aria-label="Search all sections" placeholder="Topic, name, event or paper">
+      <input type="search" autofocus autocomplete="off" maxlength="180" aria-label="Search all sections" aria-describedby="find-help" placeholder="Topic, name, event or paper">
     </label>
+    <span id="find-help" class="sr-only">Press Enter or Down Arrow to focus the first result. Use Tab to review more results.</span>
     <p class="find-status" role="status"></p>
     <div class="find-results"></div>
   </div>`;
@@ -155,12 +156,12 @@
   });
   input.addEventListener('input',render);
   input.addEventListener('keydown',event => {
-    if (!event.isComposing && (event.key==='ArrowDown' || (event.key==='Enter' && input.value.trim()))) {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key==='ArrowDown' || (event.key==='Enter' && input.value.trim())) {
       const first = $('a',output);
       if (!first) return;
       event.preventDefault();
-      if (event.key==='ArrowDown') first.focus();
-      else first.click();
+      first.focus();
     }
   });
   $('.find-heading button',dialog).addEventListener('click',()=>dialog.close());

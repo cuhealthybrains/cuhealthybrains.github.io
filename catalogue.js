@@ -71,5 +71,10 @@ window.catalogue = (() => {
       try { history.replaceState(state,''); } catch {}
     }
   }
-  return {normalise, splitAuthors, membersOf, keywords, isMatch, readFilters, saveFilters};
+  function onRestore(apply) {
+    // Form controls can be restored by the browser after popstate. Read the
+    // destination once that is done, without adding a history entry per key.
+    window.addEventListener('popstate', () => setTimeout(() => apply(readFilters()), 0));
+  }
+  return {normalise, splitAuthors, membersOf, keywords, isMatch, readFilters, saveFilters, onRestore};
 })();

@@ -151,7 +151,9 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     selected.setAttribute('aria-current','true');
     for (const status of [counter, modalCount]) {
       status.firstElementChild.textContent = (index + 1)+' / '+count;
-      status.lastElementChild.textContent = label;
+      // A focused thumbnail already identifies the image and its position.
+      const announce = !focus && status === (dialog.open ? modalCount : counter);
+      status.lastElementChild.textContent = announce ? label : '';
     }
     if (focus) selected.focus({preventScroll:true});
     // Move only the horizontal strip, so a visitor never loses their reading position.
@@ -165,9 +167,8 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
   const move = delta => select(index+delta);
   function photoStatus(parent) {
     const status = make('span','eg-status',parent);
-    status.setAttribute('role','status');
-    make('span','',status).setAttribute('aria-hidden','true');
-    make('span','sr-only',status);
+    make('span','',status);
+    make('span','sr-only',status).setAttribute('role','status');
     return status;
   }
   function pair(parent, names, action) {
