@@ -83,6 +83,14 @@
 .individual-person .person-card{margin-top:24px;border-top:1px solid var(--people-rule)}
 .individual-person .person-name{max-width:none;font-size:clamp(1.8rem,3vw,2.9rem);text-shadow:none}
 .individual-person .person-facts{margin-top:22px}
+.profile-work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(28px,4vw,66px);margin-top:36px}
+.profile-work section{border-top:2px solid var(--accent);padding-top:22px}
+.profile-work h2{font-size:clamp(1.38rem,1.8vw,1.75rem)}
+.profile-work ul{margin:8px 0 0;padding:0;list-style:none}
+.profile-work li+li{border-top:1px solid var(--line)}
+.profile-work a{display:block;padding:18px 0;font-weight:580;line-height:1.48;color:var(--ink);max-width:72ch;overflow-wrap:anywhere}
+.profile-work a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.profile-work small{display:block;margin-bottom:6px;font-weight:550;color:var(--muted);font-size:.89rem}
 @media(min-width:1180px){
   .people-controls .investigator-buttons+select{display:none}
 }

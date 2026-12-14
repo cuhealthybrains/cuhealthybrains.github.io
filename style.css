@@ -380,7 +380,7 @@ body:has(.site-search[open]){overflow:hidden}
  .page-links{font-size:.96rem;line-height:1.35;column-gap:20px}
 }
 .listing{padding-top:clamp(32px,4vw,64px)}
-.team-intro,.milestone,.award,.contact-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(36px,6vw,90px)}
+.team-intro,.milestone,.contact-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(36px,6vw,90px)}
 .team-intro img,.contact-grid>img,.trial-image img{width:100%;border-radius:var(--r)}
 figcaption{font-size:.89rem;color:var(--muted);margin-top:10px}
 .trial-image img{aspect-ratio:1.32;object-fit:cover;object-position:right center}
@@ -390,10 +390,11 @@ figcaption{font-size:.89rem;color:var(--muted);margin-top:10px}
 .contact-person img{flex:none;width:112px;height:112px;object-fit:cover;object-position:50% 15%;border-radius:14px}
 .contact-person .minor{margin-bottom:6px}
 .contact-box address{font-style:normal;padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
-.contact-box .contact-profile{font-size:.94rem;min-height:44px;margin-top:8px}
-.contact-box h2,.award h2,.milestone h2,.trial h2{font-size:clamp(1.65rem,2.45vw,2.25rem)}
+.contact-options{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}
+.contact-options a{font-size:.94rem;min-height:44px}
+.contact-box h2,.milestone h2,.trial h2{font-size:clamp(1.65rem,2.45vw,2.25rem)}
 .contact-box a{display:inline-flex;align-items:center;gap:9px;font-weight:600;white-space:nowrap}
-.contact-box .actions{margin-top:14px;gap:0 24px}
+.contact-box .actions{margin:0 0 14px;gap:0 24px}
 .contact-box .actions a{min-height:44px}
 .options{gap:8px;width:100%}
 .options button{font-size:.95rem;border:1px solid var(--line);padding:9px 17px;font-weight:550;line-height:1.5;min-height:44px;border-radius:var(--rb);background:white;color:var(--text)}
@@ -452,21 +453,36 @@ figcaption{font-size:.89rem;color:var(--muted);margin-top:10px}
  .study-index a{font-size:.9rem}
  .study-index a span{display:none}
 }
-.milestone,.award{padding-block:62px}
-.milestone+.milestone,.award+.award{border-top:1px solid var(--line)}
+.milestone{padding-block:62px}
+.milestone+.milestone{border-top:1px solid var(--line)}
 .milestone:nth-child(even) figure{order:-1}
-.milestone:last-child,.award:last-child{padding-bottom:0}
+.milestone:last-child{padding-bottom:0}
 .milestone:target{scroll-margin-top:0}
 details{margin-top:20px}
 details summary{color:var(--accent);font-weight:620;line-height:1.5;padding-block:7px}
 details p{margin-top:10px}
 details p+.under{display:inline-block;margin-top:17px}
-.award{grid-template-columns:32% auto;padding-block:42px}
-.award:first-child{padding-top:0}
-.award .minor{margin-bottom:16px}
-.award-art{background:var(--soft);border-radius:var(--r);display:flex;justify-content:center;align-items:center;gap:15px;min-height:185px;font:var(--weight) clamp(2rem,3vw,3.5rem)/1 var(--heading);color:var(--ink)}
-.award-art>.icon{width:76px;height:76px;color:var(--accent);stroke-width:1.25}
-.award-art .photo img{max-height:275px;object-fit:contain}
+.award-year{display:grid;grid-template-columns:minmax(160px,22%) minmax(0,1fr);gap:clamp(24px,4vw,60px);max-width:1120px}
+.award-year+.award-year{margin-top:36px;padding-top:36px;border-top:1px solid var(--line)}
+.award-year h2{display:flex;align-items:center;align-self:start;gap:14px;font-size:clamp(2rem,3vw,2.9rem);font-variant-numeric:tabular-nums}
+.award-year h2 .icon{width:1.5em;height:1.5em;padding:.29em;background:var(--mist);color:var(--accent);border-radius:50%;stroke-width:1.55}
+.award-year>div{border-left:2px solid var(--line);padding-left:clamp(24px,3vw,46px)}
+.award{position:relative;max-width:75ch}
+.award::before{content:"";width:12px;height:12px;position:absolute;left:calc(-1 * clamp(24px,3vw,46px) - 7px);top:5px;border-radius:50%;background:var(--accent)}
+.award+.award{margin-top:42px}
+.award .minor{margin-bottom:11px}
+.award h3{font-size:clamp(1.35rem,2.15vw,1.95rem);line-height:1.24;text-wrap:pretty}
+.award .recipients{margin-top:14px;font-weight:590;color:var(--ink)}
+.award .recipients .under{font-weight:inherit}
+.award p+p{margin-top:10px;line-height:1.58}
+.award .sources{margin-top:12px;gap:6px 24px}
+.award .sources a{padding-block:5px}
+@media(max-width:760px){
+ .award-year{grid-template-columns:1fr;gap:20px}
+ .award-year h2{font-size:1.72rem;gap:10px}
+ .award-year+.award-year{margin-top:26px;padding-top:26px}
+ .award+.award{margin-top:32px}
+}
 .event-grid{row-gap:38px}
 .event-card{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);transition:transform .2s,box-shadow .2s}
 .event-card>.event-preview{border-radius:0;aspect-ratio:16/9;flex:none;border-bottom:1px solid var(--line)}
@@ -530,7 +546,7 @@ dialog[open] a.original-image:focus-visible{outline-color:#ffbd69}
 @media(max-width:760px){
  .mast-waves{height:55%;opacity:.16;bottom:-5%}
  .mast p{max-width:34em}
- .paper,.advisor-list article,.award,.milestone,.contact-grid,.team-intro{grid-template-columns:1fr;gap:22px}
+ .paper,.advisor-list article,.milestone,.contact-grid,.team-intro{grid-template-columns:1fr;gap:22px}
  .milestone:nth-child(even) figure{order:0}
  .milestone{padding-block:40px}
  .paper,.advisor-list article{gap:12px;padding:24px 0}
@@ -541,8 +557,9 @@ dialog[open] a.original-image:focus-visible{outline-color:#ffbd69}
  .viewer img{max-height:calc(100dvh - 150px)}
  .next,.prev{bottom:15px}
  .photo-count{bottom:24px}
- .award-art{min-height:144px}
- .contact-grid>img{min-height:0;aspect-ratio:1.35}
+ body[data-page=contact] .mast{padding-block:32px}
+ .contact-grid{padding-top:36px}
+ .contact-grid>img{min-height:0;aspect-ratio:1.35;height:auto}
  .story-nav{flex-direction:column}
  .story-nav a{max-width:none}
  .event-grid{row-gap:22px}

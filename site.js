@@ -120,23 +120,26 @@ function arrangeHome(theme) {
   if (actions.firstElementChild!==first) actions.prepend(first);
 }
 
-// File URLs may use per-document storage. Pass the selection between pages there.
+// Keep explicit theme links portable, even if the browser blocks storage.
+let carryTheme=location.protocol==='file:' || new URLSearchParams(location.search).has('theme');
 function themeState(root=document) {
   const name=document.documentElement.dataset.theme;
   if (root===document) arrangeHome(name);
   $$('[data-choice]',root).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===name)));
-  if(location.protocol==='file:'){
+  if(carryTheme){
     $$('a[href*=".html"]',root).forEach(a=>{
       const u=new URL(a.href);
-      if(u.protocol==='file:'){u.searchParams.set('theme',name);a.href=u.href;}
+      if(u.protocol!==location.protocol || u.origin!==location.origin || !u.pathname.endsWith('.html'))return;
+      u.searchParams.set('theme',name);
+      a.href=u.href;
     });
   }
 }
 $$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
   const name=b.dataset.choice;
   document.documentElement.dataset.theme=name;
-  try{localStorage.setItem('hbp-theme',name);}catch{}
-  if(location.search.includes('theme=')){
+  try{localStorage.setItem('hbp-theme',name);}catch{carryTheme=true;}
+  if(carryTheme){
     const loc=new URL(location.href);loc.searchParams.set('theme',name);
     try {history.replaceState(history.state,'',loc);}catch{}
   }
@@ -144,7 +147,12 @@ $$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
 }));
 window.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
-  try{document.documentElement.dataset.theme=localStorage.getItem('hbp-theme')||document.documentElement.dataset.theme;}catch{}
+  if(!carryTheme){
+    try{
+      const saved=localStorage.getItem('hbp-theme');
+      if($$('[data-choice]').some(button=>button.dataset.choice===saved))document.documentElement.dataset.theme=saved;
+    }catch{}
+  }
   closeAll(); themeState();
 });
 
@@ -269,7 +277,8 @@ if(page==='about'){
     $('meta[name="description"]').content=[displayName,member.department,member.university].join(' · ');
     $('#main').classList.add('wrap','section');
     const papers=publicationsData.filter(p=>catalogue.membersOf(p,[member]).length);
-    $('#main').innerHTML=investigators.profile(member,'about.html#investigators','contact.html',papers.length);
+    const work=investigators.contributions(member,papers,eventsData,awardsData,eventPeriod);
+    $('#main').innerHTML=investigators.profile(member,'about.html#investigators','contact.html',papers.length)+work;
   }else{
     investigators.mount($('[data-investigators]'),teamData,'main',catalogue.readFilters().discipline,
       discipline=>catalogue.saveFilters({discipline}));
@@ -291,14 +300,24 @@ if(page==='research'){
      <div class="sources">${codeLink(manuscript)}</div>`);
 }
 if(page==='technology') $('[data-trial]').href=trialData.url;
-if(page==='awards'){
-  $('.award-list').innerHTML=awardsData.map(a=>`<article class="award" id="${esc(a.id)}">
-     <div class="award-art" aria-hidden="true">${icon('medal')}<span>${a.year}</span></div>
-     <div><div class="minor">${esc(a.date)}</div><h2>${esc(a.title)}</h2>
-     <p><strong>${esc(a.recipients)}</strong></p>${a.text?'<p>'+esc(a.text)+'</p>':''}
-     <div class="sources">${(a.links||[]).map(link=>'<a class="under" href="'+esc(link.url)+'">'+esc(link.label)+'</a>').join('')}</div></div>
-    </article>`).join('');
+function awardTimeline(awards,members){
+  const recipient = name => {
+    const member=members.find(m=>m.name===name);
+    return member ? `<a class="under" href="about.html?person=${investigators.slug(member)}">${esc(investigators.displayName(member))}</a>` : esc(name);
+  };
+  const years=[...new Set(awards.map(a=>a.year))].sort((a,b)=>b-a);
+  return years.map(year=>`<section class="award-year" aria-labelledby="awards-${year}">
+    <h2 id="awards-${year}">${icon('medal')}${year}</h2>
+    <div>${awards.filter(a=>a.year===year).map(a=>`<article class="award" id="${esc(a.id)}">
+      <time class="minor" datetime="${esc(a.startDate)}">${esc(a.date)}</time>
+      <h3>${esc(a.title)}</h3>
+      <p class="recipients">${a.recipients.split(', ').map(recipient).join(', ')}</p>
+      ${a.text?'<p>'+esc(a.text)+'</p>':''}
+      <div class="sources">${(a.links||[]).map(link=>'<a class="under" href="'+esc(link.url)+'">'+esc(link.label)+'</a>').join('')}</div>
+    </article>`).join('')}</div>
+  </section>`).join('');
 }
+if(page==='awards') $('.award-list').innerHTML=awardTimeline(awardsData,teamData);
 if(page==='event'){
   const index=eventsData.findIndex(e=>e.slug===document.body.dataset.event);
   const e=eventsData[index];

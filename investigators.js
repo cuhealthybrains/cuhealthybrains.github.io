@@ -103,7 +103,7 @@ window.investigators = (() => {
 
   function profile(member, returnURL, contactURL, entries = 0) {
     const links = [
-      entries > 0 && '<a href="publications.html?author=' + encodeURIComponent(slug(member)) + '">View publications (' + entries + ')</a>',
+      entries > 0 && '<a href="publications.html?author=' + encodeURIComponent(slug(member)) + '">View publications (' + entries + (entries===1 ? ' entry' : ' entries') + ')</a>',
       member.projectContact && contactURL && `<a href="${safe(contactURL)}">Project contact details</a>`,
       member.profileUrl && `<a href="${safe(member.profileUrl)}" target="_blank" rel="noopener">CUHK profile <span aria-hidden="true">↗</span></a>`
     ].filter(Boolean);
@@ -118,5 +118,24 @@ window.investigators = (() => {
       </div>
     </article>`;
   }
-  return { mount, profile, slug, displayName };
+  // Only show work that explicitly credits this member. Paper bylines have
+  // already been matched by catalogue.membersOf, including listed name variants.
+  function contributions(member, papers, events, awards, dateLabel) {
+    const item = (label,title,url,detail) =>
+      `<li><a href="${safe(url)}"><small>${safe(label)}${detail?' · '+safe(detail):''}</small>${safe(title)}</a></li>`;
+    const section = (heading,items) => items.length ?
+      `<section><h2>${heading}</h2><ul>${items.join('')}</ul></section>` : '';
+    const articles = papers.filter(p=>!p.copyOf).sort((a,b)=>b.year-a.year);
+    const name = displayName(member);
+    const mentions = events.filter(e=>[e.summary,e.text].some(text=>text?.includes(name)));
+    const recognition = awards.filter(a=>a.recipients.split(', ').includes(member.name));
+    const sections = [
+      section(articles.length>3 ? 'Recent publications' : 'Project publications',
+        articles.slice(0,3).map(p=>item(p.type,p.title,'publications.html#paper-'+p.id,p.year))),
+      section('Events and outreach',mentions.slice(0,3).map(e=>item(e.format,e.title,'events/'+e.slug+'.html',dateLabel(e)))),
+      section('Awards',recognition.map(a=>item('Award',a.title,'awards.html#'+a.id,a.year)))
+    ].join('');
+    return sections ? `<div class="profile-work">${sections}</div>` : '';
+  }
+  return { mount, profile, slug, displayName, contributions };
 })();
