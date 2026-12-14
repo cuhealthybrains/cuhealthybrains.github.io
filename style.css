@@ -193,8 +193,8 @@ body:has(.site-search[open]){overflow:hidden}
 .steps button[aria-selected=true]::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
 .why .stat-source,.method .method-note{font-size:.93rem;line-height:1.55;color:var(--muted);margin-top:22px}
 .method .step-display .under{display:inline-block;margin-top:18px}
-.step-display article+article{margin-top:2rem}
-.step-display article[role]{margin:0}
+.step-panel+.step-panel{margin-top:2rem}
+.step-panel[role]{margin:0}
 .step-display{background:white;padding:clamp(24px,3vw,52px);border-radius:var(--r);box-shadow:0 8px 44px #102a4308;border:1px solid var(--line);min-height:420px;display:grid;align-items:center}
 .diagram{height:150px;color:var(--accent);margin-bottom:24px;display:grid;place-items:center}
 .diagram svg{width:100%;height:100%}
@@ -682,9 +682,9 @@ html:not(.js) .step-display{gap:8px}
  .eyebrow{margin-bottom:4pt}
  .section-head,.partner-row,.footer .wrap,.people-directory,.discipline-heading{margin:0 0 8pt}
  .step-display{min-height:0;padding:0}
- .step-display article[hidden]{display:block!important}
- .step-display article,.feature,.study-activity,.update,.milestone,.paper,.event-card,.award,.person-card,.advisor-list article,.contact-box,.eg-chapter,.footer{break-inside:avoid}
- .step-display article{padding-top:14pt}
+ .step-panel[hidden]{display:block!important}
+ .step-panel,.feature,.study-activity,.update,.milestone,.paper,.event-card,.award,.person-card,.advisor-list article,.contact-box,.eg-chapter,.footer{break-inside:avoid}
+ .step-panel{padding-top:14pt}
  .step-display .under,.milestone .study-link{margin-top:4pt;min-height:0}
  .milestone figure{margin:8pt auto 0;max-width:90mm}
  .milestone .photo img{max-height:55mm;object-fit:contain}

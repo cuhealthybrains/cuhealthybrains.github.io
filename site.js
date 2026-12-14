@@ -87,7 +87,9 @@ document.addEventListener('keydown',e=>{
   if(btn){setOpen(btn,false);btn.focus();}
 });
 document.addEventListener('click',e=>{
-  if(!e.composedPath().includes($('.site-head'))||e.target.closest('a'))closeAll();
+  const inHeader=e.composedPath().includes($('.site-head'));
+  if(inHeader && (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
+  if(!inHeader||e.target.closest('a'))closeAll();
 });
 document.addEventListener('focusin',e=>{
   if (!e.target.closest('.site-head'))closeAll();
@@ -222,12 +224,18 @@ if(page==='index'){
     (features.length ? `<aside class="featured-links" aria-label="Featured stories"><h3>Featured stories</h3>${features.map(e=>`<a class="under" href="events/${esc(e.slug)}.html">${esc(e.title)}</a>`).join('')}</aside>` : '');
 
   const steps=$$('.steps button');
-  function selectStep(button) {
+  function selectStep(button, persist=false) {
     for(const tab of steps){
       const selected=tab===button;
       tab.setAttribute('aria-selected',String(selected));
       tab.tabIndex=selected ? 0 : -1;
       document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+    }
+    if(persist){
+      const hash='#'+button.getAttribute('aria-controls');
+      if(hash!==location.hash){
+        try{history.replaceState(history.state,'',hash);}catch{}
+      }
     }
   }
   steps.forEach((button,i)=>{
@@ -235,19 +243,28 @@ if(page==='index'){
     panel.setAttribute('role','tabpanel');
     panel.setAttribute('aria-labelledby',button.id);
     panel.tabIndex=0;
-    button.addEventListener('click',()=>selectStep(button));
+    button.addEventListener('click',()=>selectStep(button,true));
     button.addEventListener('keydown',event=>{
       if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
       const move={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:steps.length-1}[event.key];
       if(!Number.isInteger(move))return;
       event.preventDefault();
       const next=steps[(move+steps.length)%steps.length];
-      selectStep(next);
+      selectStep(next,true);
       next.focus();
     });
   });
-  selectStep(steps.find(b=>'#'+b.getAttribute('aria-controls')===location.hash)||steps[0]);
+  const linkedStep=()=>steps.find(b=>'#'+b.getAttribute('aria-controls')===location.hash);
+  selectStep(linkedStep()||steps[0]);
   $('.steps').hidden=false;
+  window.addEventListener('hashchange',()=>{
+    const button=linkedStep();
+    if(!button)return;
+    selectStep(button);
+    const panel=document.getElementById(button.getAttribute('aria-controls'));
+    panel.focus({preventScroll:true});
+    panel.scrollIntoView({block:'start',behavior:'instant'});
+  });
   const lines=Array.from({length:84},(_,i)=>{
     const amp=2+Math.abs(Math.sin(i*3.22)*Math.cos(i*.167))*52*Math.sin(Math.PI*i/84);
     return `<path d="M${i*4+4} ${60-amp}v${amp*2}" />`;

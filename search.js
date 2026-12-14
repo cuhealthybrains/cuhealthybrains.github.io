@@ -33,6 +33,9 @@
     ['Contact Prof. Helen Meng','contact.html','contact CUHK email telephone enquiries collaborations office project coordinator'],
     ['Home','index.html','healthy brain project speech AI Hong Kong'],
     ['How it works','index.html#method','methodology recording analysis cognitive monitoring'],
+    ['Record a conversation','index.html#record','recording method shopping task Cantonese'],
+    ['Analyse speech patterns','index.html#analyse','transcription pauses word choices method'],
+    ['Follow changes over time','index.html#monitor','monitoring follow up method'],
     ['Why it matters','index.html#background','ageing populations worldwide statistics Hong Kong 2050'],
     ['Latest updates','index.html#latest','news media'],
     ['About us','about.html','researchers collaboration'],
@@ -127,7 +130,7 @@
         html += section(label+' ('+matches.length+')',matches.slice(0,4));
         if (matches.length>4) {
           const rest = matches.slice(4);
-          html += `<details><summary>Show ${rest.length} more ${label.toLowerCase()}</summary>
+          html += `<details><summary>${rest.length} more ${rest.length === 1 ? 'result' : 'results'} in ${label.toLowerCase()}</summary>
             ${section('More '+label.toLowerCase(),rest)}</details>`;
         }
       }
@@ -163,7 +166,7 @@
       dialog.close();
       return;
     }
-    if (event.key==='ArrowDown' || (event.key==='Enter' && input.value.trim())) {
+    if (event.key==='ArrowDown' || event.key==='Enter') {
       const first = $('a',output);
       if (!first) return;
       event.preventDefault();
@@ -172,6 +175,7 @@
   });
   $('.find-heading button',dialog).addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     if (event.target === dialog || event.target.closest('a')) dialog.close();
   });
 })();
