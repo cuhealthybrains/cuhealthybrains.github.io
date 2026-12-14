@@ -52,7 +52,7 @@
   output.innerHTML = items.map(isPaper ? paperCard : eventCard).join('');
   const getYear = r => String(r.year || r.date?.slice(0,4) || 'undated');
   const records = items.map((item,i) => {
-    const aliases = isPaper ? item.members.map(m => m.name) : [dateText(item.date)];
+    const aliases = isPaper ? item.members.map(m => m.name) : [dateText(item.date), eventPeriod(item), dateText(item.endDate)];
     return {item, node:output.children[i], index:catalogue.keywords(item,aliases)};
   });
   const years = [...new Set(items.map(getYear))].filter(y => y!=='undated').sort().reverse();

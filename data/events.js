@@ -4,6 +4,8 @@
 // Short titles appear in lists. The full English and Chinese titles appear in the article.
 // Optional preview, stage and strip paths point to smaller local copies.
 // Omit them when adding an event to use the full image everywhere.
+// Use endDate for a multi-day event and postDate for a separate report date.
+// A relatedPaper id points to data/publications.js. An attachment is a separate archived record.
 window.eventsData = [
   {
     "slug": "mos-shopping-showcase",
@@ -190,7 +192,7 @@ window.eventsData = [
       "assets/events/ai-symposium-73.webp",
       "assets/events/ai-symposium-74.webp"
     ],
-    "originalTitle": "Symposium on AI Spoken Language Biomarker for Neurocognitive Disorders, organized by the project team",
+    "originalTitle": "Symposium on AI Spoken Language Biomarker for Neurocognitive Disorders, organised by the project team",
     "alt": [
       "Symposium participants pose in rows of white chairs on either side of a central aisle",
       "The front row holds a banner for the symposium on AI and spoken language biomarkers",
@@ -276,13 +278,13 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Panel",
     "date": "2025-11-07",
-    "text": "Prof. Meng, \"The Importance of Early Detection of MCI\", Panel Speaker, Empower Your Future - Embrace Healthy Ageing, organized by the Asia Pacific Institute of Healthy Ageing, 7 November 2025",
+    "text": "Prof. Helen Meng, “The Importance of Early Detection of MCI”, Panel Speaker, Empower Your Future - Embrace Healthy Ageing, organised by the Asia Pacific Institute of Healthy Ageing, 7 November 2025.",
     "links": [],
     "images": [
       "assets/events/healthy-ageing-01.webp",
       "assets/events/healthy-ageing-02.webp"
     ],
-    "originalTitle": "Panel Speaker - Empower Your Future - Embrace Healthy Ageing",
+    "originalTitle": "Panel Speaker – Empower Your Future – Embrace Healthy Ageing",
     "summary": "Prof. Helen Meng joined a panel on the importance of detecting mild cognitive impairment (MCI) early. The Asia Pacific Institute of Healthy Ageing organised the event.",
     "alt": [
       "Six panellists sit on stage for a discussion on early detection of mild cognitive impairment",
@@ -297,7 +299,7 @@ window.eventsData = [
     "category": "Workshops & seminars",
     "format": "Workshop",
     "date": "2025-10-20",
-    "text": "Prof. Xiaojuan Ma, \"Designing Humanized, Engaging Conversational Agents to Administrate Medical Interviews\", Hangzhou China, 20 October 2025",
+    "text": "Prof. Xiaojuan Ma, “Designing Humanized, Engaging Conversational Agents to Administrate Medical Interviews”, Hangzhou, China, 20 October 2025.",
     "links": [
       {
         "label": "View workshop speakers",
@@ -311,7 +313,9 @@ window.eventsData = [
     "summary": "Prof. Xiaojuan Ma gave a keynote in Hangzhou, China, on designing conversational agents that engage people during medical interviews. The workshop explored social assistive robotics, including interaction, cognitive load and adaptive support.",
     "alt": [
       "IROS workshop programme with a section introducing the keynote speakers"
-    ]
+    ],
+    "location": "Hangzhou, China",
+    "relatedPaper": "2025-10-liu"
   },
   {
     "slug": "sha-tin-healthcare-day-2025",
@@ -324,8 +328,12 @@ window.eventsData = [
     "date": "2025-09-21",
     "location": "MOSTown, Ma On Shan",
     "symbol": "tablet",
-    "images": ["assets/events/sha-tin-healthcare-day-2025-01.jpg"],
-    "alt": ["Three people pose with a tablet beside the heart-shaped display at Sha Tin Primary Healthcare Day 2025 in MOSTown"],
+    "images": [
+      "assets/events/sha-tin-healthcare-day-2025-01.jpg"
+    ],
+    "alt": [
+      "Three people pose with a tablet beside the heart-shaped display at Sha Tin Primary Healthcare Day 2025 in MOSTown"
+    ],
     "summary": "The team guided attendees through simple cognitive tests on iPads at MOSTown’s L2 Atrium.",
     "text": "We ran a cognitive screening station at MOSTown’s L2 Atrium in Ma On Shan, guiding attendees through simple cognitive tests on iPads as part of the community health event.",
     "links": []
@@ -337,8 +345,8 @@ window.eventsData = [
     "title": "APSIPA distinguished lecture at Microsoft Research Asia",
     "category": "Talks & lectures",
     "format": "Lecture",
-    "date": "2025-08-22",
-    "text": "Prof. Man-Wai Mak, “Towards Efficient Speaker Representation Learning”, China, August 2025",
+    "date": "2025-08",
+    "text": "Prof. Man-Wai Mak, “Towards Efficient Speaker Representation Learning”, China, August 2025.",
     "links": [
       {
         "label": "View lecture slides",
@@ -352,7 +360,9 @@ window.eventsData = [
     "summary": "Prof. Man-Wai Mak presented “Towards Efficient Speaker Representation Learning” at the APSIPA distinguished lecture in China.",
     "alt": [
       "Title slide for Man-Wai Mak’s APSIPA talk on speaker representation learning"
-    ]
+    ],
+    "location": "China",
+    "postDate": "2025-08-22"
   },
   {
     "slug": "apsipa-lecture",
@@ -376,7 +386,8 @@ window.eventsData = [
     "summary": "In Kunshan, China, Prof. Man-Wai Mak discussed two methods for learning speaker representations, parameter-efficient fine-tuning and feature disentanglement.",
     "alt": [
       "Blue APSIPA lecture announcement with the speaker, title and time"
-    ]
+    ],
+    "location": "Kunshan, China"
   },
   {
     "slug": "icassp-2025",
@@ -386,7 +397,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2025-04-06",
-    "text": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu, Helen Meng, \"Disentangling speakers in multi-talker speech recognition with speaker-aware CTC\", ICASSP 2025, April 06 - 11, Hyderabad, India",
+    "text": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu, Helen Meng, “Disentangling speakers in multi-talker speech recognition with speaker-aware CTC”, ICASSP 2025, 6–11 April, Hyderabad, India",
     "links": [
       {
         "label": "Paper and code",
@@ -397,11 +408,13 @@ window.eventsData = [
       "assets/events/icassp-2025-01.webp"
     ],
     "originalTitle": "Innovative Approaches in Multi-Talker Speech Recognition at ICASSP 2025",
-    "summary": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu and Helen Meng presented their research on using speaker-aware CTC to distinguish voices in multi-talker speech. The conference took place in Hyderabad, India, from 6 to 11 April 2025.",
+    "summary": "How can a computer tell people apart when they speak at the same time? At ICASSP 2025, Jiawen Kang and colleagues presented a method that helps a speech recognition system follow individual speakers.",
     "video": "assets/events/icassp-2025.mp4",
     "alt": [
       "Opening slide for the presentation on speaker-aware CTC"
-    ]
+    ],
+    "location": "Hyderabad, India",
+    "endDate": "2025-04-11"
   },
   {
     "slug": "trs-symposium",
@@ -465,7 +478,7 @@ window.eventsData = [
       "assets/events/trs-symposium-49.webp",
       "assets/events/trs-symposium-50.webp"
     ],
-    "originalTitle": "Theme-based Research Scheme Public Symposium, organized by HKUST and RGC",
+    "originalTitle": "Theme-based Research Scheme Public Symposium, organised by HKUST and RGC",
     "alt": [
       "An audience member holds a microphone in the front row of the tiered lecture theatre",
       "A view along the curved front row towards the lectern and a floor microphone",
@@ -527,7 +540,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Panel",
     "date": "2024-12-05",
-    "text": "Prof. Meng, \"AI and Cognitive Health\", Panel Speaker, APSIPA Forum: Women in Engineering, APSIPA ASC, Macau, 5 December 2024",
+    "text": "Prof. Helen Meng, “AI and Cognitive Health”, Panel Speaker, APSIPA Forum: Women in Engineering, APSIPA ASC, Macau, 5 December 2024.",
     "links": [
       {
         "label": "View the forum programme",
@@ -541,7 +554,8 @@ window.eventsData = [
     "summary": "Prof. Helen Meng discussed AI and cognitive health as a panellist at the Women in Engineering forum during APSIPA ASC in Macau.",
     "alt": [
       "Women’s Forum programme showing the Macau skyline at dusk"
-    ]
+    ],
+    "location": "Macau"
   },
   {
     "slug": "digital-health",
@@ -551,7 +565,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Lecture",
     "date": "2024-08-29",
-    "text": "Prof. Meng, \"AI-enabled Speech and Language Analysis for Neurocognitive Disorder Detection\", Invited Speaker, The International Society for Digital Health, 29 August 2024",
+    "text": "Prof. Helen Meng, “AI-enabled Speech and Language Analysis for Neurocognitive Disorder Detection”, Invited Speaker, The International Society for Digital Health, 29 August 2024.",
     "links": [
       {
         "label": "Watch the talk",
@@ -591,17 +605,25 @@ window.eventsData = [
     "title": "Silver medal at the Geneva inventions exhibition",
     "category": "Exhibitions & visits",
     "format": "Exhibition",
-    "date": "2024-04-24",
-    "text": "Silver medal for \"A Novel, Naturalistic, Language-based fMRI Task with AI Technologies for Detection and Prediction of Neurocognitive Disorders (NCDs)\" in the Geneva 2024",
-    "links": [],
+    "date": "2024-04-19",
+    "text": "Silver medal for “A Novel, Naturalistic, Language-based fMRI Task with AI Technologies for Detection and Prediction of Neurocognitive Disorders (NCDs)” at the 49th International Exhibition of Inventions Geneva.",
+    "links": [
+      {
+        "label": "Award and recipients",
+        "url": "../awards.html#geneva"
+      }
+    ],
     "images": [
       "assets/events/geneva-01.jpg"
     ],
     "originalTitle": "Celebrating Success at the 49th International Exhibition of Inventions Geneva 2024 with Silver Medal",
-    "summary": "The project received a silver medal at the 49th International Exhibition of Inventions Geneva for a naturalistic, language-based fMRI task that uses AI to detect and predict neurocognitive disorders.",
+    "summary": "The team won a silver medal at the 49th International Exhibition of Inventions Geneva. Their study used artificial intelligence to analyse brain activity while participants watched a film with dialogue.",
     "alt": [
       "A medal and certificate displayed in front of the research exhibition booth"
-    ]
+    ],
+    "location": "Geneva, Switzerland",
+    "postDate": "2024-04-24",
+    "relatedPaper": "2024-16-wang"
   },
   {
     "slug": "innovation-week",
@@ -611,7 +633,7 @@ window.eventsData = [
     "category": "Exhibitions & visits",
     "format": "Exhibition",
     "date": "2023-12-15",
-    "text": "Booth, The Chinese University of Hong Kong Medical Centre (CUHKMC) Innovation Week Hackathon, organized by CUHKMC, 15 December 2023",
+    "text": "Booth, The Chinese University of Hong Kong Medical Centre (CUHKMC) Innovation Week Hackathon, organised by CUHKMC, 15 December 2023.",
     "links": [],
     "images": [
       "assets/events/innovation-week-02.webp",
@@ -626,7 +648,7 @@ window.eventsData = [
       "assets/events/innovation-week-10.webp",
       "assets/events/innovation-week-11.webp"
     ],
-    "originalTitle": "Booth, The Chinese University of Hong Kong Medical Centre (CUHKMC) Innovation Week Hackathon, organized by CUHKMC",
+    "originalTitle": "Booth, The Chinese University of Hong Kong Medical Centre (CUHKMC) Innovation Week Hackathon, organised by CUHKMC",
     "summary": "The team exhibited at the Innovation Week Hackathon, organised by The Chinese University of Hong Kong Medical Centre (CUHKMC).",
     "alt": [
       "A presenter gestures to a group of visitors beside the demonstration area",
@@ -685,7 +707,7 @@ window.eventsData = [
       "assets/events/rgc-review-30.webp",
       "assets/events/rgc-review-31.webp"
     ],
-    "originalTitle": "RGC 2nd Review Visit, organized by RGC",
+    "originalTitle": "RGC 2nd Review Visit, organised by RGC",
     "alt": [
       "A visitor studies a research poster while others hold tablets beside the display",
       "A presenter raises an arm towards a poster as visitors gather behind",
@@ -728,7 +750,7 @@ window.eventsData = [
     "category": "Workshops & seminars",
     "format": "Workshop",
     "date": "2023-06-20",
-    "text": "Date: June 20 – June 21, 2023",
+    "text": "The CUHK, HKUST and PolyU project team organised a two-day workshop on AI and cognitive health on 20 and 21 June 2023.",
     "links": [],
     "images": [
       "assets/events/mini-workshop-01.webp",
@@ -742,8 +764,7 @@ window.eventsData = [
       "assets/events/mini-workshop-09.webp",
       "assets/events/mini-workshop-10.webp"
     ],
-    "originalTitle": "CUHK-HKUST-PolyU Theme-based Research Project Mini-workshop: AI and Cognitive Health, organized by the project team",
-    "summary": "The CUHK, HKUST and PolyU project team organised a two-day workshop on AI and cognitive health on 20 and 21 June 2023.",
+    "originalTitle": "CUHK-HKUST-PolyU Theme-based Research Project Mini-workshop: AI and Cognitive Health, organised by the project team",
     "alt": [
       "Workshop participants pose in five rows of seats in the lecture theatre",
       "An attendee in the second row gives a thumbs up for the workshop group portrait",
@@ -755,31 +776,39 @@ window.eventsData = [
       "Workshop participants pose beneath two screens showing others joining by video call",
       "Workshop participants pose beneath two screens showing others joining by video call",
       "Participants sit with laptops and papers around a long meeting table beside the windows"
-    ]
+    ],
+    "endDate": "2023-06-21"
   },
   {
     "slug": "as4san",
-    "preview": "assets/previews/cards/as4san-01.webp",
-    "previewFit": "contain",
     "title": "“I Age in Ways I Find Meaningful”",
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2023-06-14",
-    "text": "Prof. Helene Fung, \"I Age in Ways I Find Meaningful”, Keynote Speaker, The 2023 Conference of Australasian Society for Social and Affective Neuroscience, Adelaide, Australia, 14 June 2023",
+    "text": "Prof. Helene Fung, “I Age in Ways I Find Meaningful”, Keynote Speaker, The 2023 Conference of Australasian Society for Social and Affective Neuroscience, Adelaide, Australia, 14 June 2023.",
     "links": [
       {
-        "label": "View the CUHK record",
+        "label": "AS4SAN conference archive",
+        "url": "https://www.as4san.com/previous-meetings"
+      },
+      {
+        "label": "CUHK record (access may vary)",
         "url": "https://research.cuhk.edu.hk/en/activities/i-age-in-ways-i-find-meaningful-2/"
       }
     ],
-    "images": [
-      "assets/events/as4san-01.webp"
-    ],
+    "images": [],
     "originalTitle": "Keynote Speaker, The 2023 Conference of Australasian Society for Social and Affective Neuroscience",
     "summary": "Prof. Helene Fung gave this keynote at the Australasian Society for Social and Affective Neuroscience’s 2023 conference in Adelaide, Australia.",
-    "alt": [
-      "Conference listing for the talk on what motivates people to prepare for old age"
-    ]
+    "alt": [],
+    "location": "Adelaide, Australia",
+    "attachment": {
+      "title": "How to motivate people to prepare for old age?",
+      "caption": "A separate talk by Prof. Helene Fung at the University of Queensland in July 2022.",
+      "url": "assets/events/as4san-01.webp",
+      "preview": "assets/previews/cards/as4san-01.webp",
+      "alt": "University of Queensland listing for Prof. Helene Fung’s July 2022 talk at the International Symposium on Healthy Ageing for All"
+    },
+    "coverText": "AS4SAN 2023"
   },
   {
     "slug": "ncku",
@@ -789,25 +818,26 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Talk",
     "date": "2023-05-30",
-    "text": "Prof. Helene Fung, \"Culturally Sensitive Value-based Care and Quality Management,” Invited Speaker, Institute of Gerontology, National Cheng Kung University of Taiwan, 30 May 2023",
+    "text": "Prof. Helene Fung, “Culturally Sensitive Value-based Care and Quality Management”, Invited Speaker, Institute of Gerontology, National Cheng Kung University, Taiwan, 30 May 2023.",
     "links": [
       {
         "label": "Project activity record (PDF)",
         "url": "https://trs2024.hkust.edu.hk/upload/Theme%204%20%28B5%29%20Publications_Achievement.pdf#page=1"
       },
       {
-        "label": "View the CUHK record",
+        "label": "CUHK record (access may vary)",
         "url": "https://research.cuhk.edu.hk/en/activities/culturally-sensitive-value-based-care-and-quality-management-2/"
       }
     ],
     "images": [
       "assets/events/ncku-01.webp"
     ],
-    "originalTitle": "Invited Speaker, Institute of Gerontology, National Cheng Kung University of Taiwan",
+    "originalTitle": "Invited Speaker, Institute of Gerontology, National Cheng Kung University, Taiwan",
     "summary": "The university’s Institute of Gerontology in Taiwan invited Prof. Helene Fung to speak on culturally sensitive, value-based care and quality management.",
     "alt": [
       "University event record for the talk on culturally sensitive care and quality management"
-    ]
+    ],
+    "location": "Taiwan"
   },
   {
     "slug": "women-leaders",
@@ -817,12 +847,12 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Talk",
     "date": "2023-05-27",
-    "text": "Prof. Helen Meng, \"Advancing Technological Equity in Speech and Language Processing\", Keynote Speaker, '築夢科技—與「她」對話', organized by the Hang Lung Future Women Leaders Program and the Hong Kong Productivity Council, 27 May 2023",
+    "text": "Prof. Helen Meng, “Advancing Technological Equity in Speech and Language Processing”, Keynote Speaker, '築夢科技—與「她」對話', organised by the Hang Lung Future Women Leaders Program and the Hong Kong Productivity Council, 27 May 2023.",
     "links": [],
     "images": [
       "assets/events/women-leaders-01.jpg"
     ],
-    "originalTitle": "\"Advancing Technological Equity in Speech and Language Processing\", Keynote Speaker, '築夢科技—與「她」對話', the Hang Lung Future Women Leaders Program and the Hong Kong Productivity Council",
+    "originalTitle": "“Advancing Technological Equity in Speech and Language Processing”, Keynote Speaker, '築夢科技—與「她」對話', the Hang Lung Future Women Leaders Program and the Hong Kong Productivity Council",
     "summary": "Prof. Helen Meng delivered a keynote at 築夢科技—與「她」對話. The Hang Lung Future Women Leaders Program and the Hong Kong Productivity Council organised the event.",
     "alt": [
       "Chinese-language event announcement with three speaker portraits"
@@ -836,14 +866,14 @@ window.eventsData = [
     "category": "Workshops & seminars",
     "format": "Workshop",
     "date": "2023-04-03",
-    "text": "Prof. Man-Wai Mak, \"Supervised and Self-Supervised Contrastive Learning for Speaker Verification Across Languages\", Invited Speaker, IEEE Workshop on Deep Learning, Hong Kong, 3 April 2023",
+    "text": "Prof. Man-Wai Mak, “Supervised and Self-Supervised Contrastive Learning for Speaker Verification Across Languages”, Invited Speaker, IEEE Workshop on Deep Learning, Hong Kong, 3 April 2023.",
     "links": [
       {
         "label": "Workshop programme (PDF)",
         "url": "https://www.apsipa.org/email/20230322/9%20IEEE2023%20Workshop%20on%20Deep%20Learning-Announcement.pdf#page=4"
       },
       {
-        "label": "Workshop website",
+        "label": "Workshop website (access may vary)",
         "url": "https://cis.sfu.edu.hk/2023.workshop/#workshop-02"
       }
     ],
@@ -854,7 +884,9 @@ window.eventsData = [
     "summary": "Prof. Man-Wai Mak was an invited speaker at the Hong Kong workshop. His talk explored supervised and self-supervised contrastive learning for speaker verification across languages.",
     "alt": [
       "Lecture abstract on contrastive learning for speaker verification across languages"
-    ]
+    ],
+    "location": "Hong Kong",
+    "relatedPaper": "2023-37-li"
   },
   {
     "slug": "innovation-china",
@@ -864,7 +896,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Forum",
     "date": "2023-02-13",
-    "text": "Prof. Helen Meng, \"AI-enabled Spoken Language Technologies for Screening Neurocognitive Disorders”, Keynote Speaker, Innovation China: Second Hong Kong Forum, co-organized by the Society for Innovative Health Hong Kong, Hong Kong College of Health Service Executives, and the Greater Bay Area Medical Professional Study Group, Doctors Think Tank Academy and Cyclo Corporation, 13-15 February 2023",
+    "text": "Prof. Helen Meng, “AI-enabled Spoken Language Technologies for Screening Neurocognitive Disorders”, Keynote Speaker, Innovation China: Second Hong Kong Forum, co-organised by the Society for Innovative Health Hong Kong, Hong Kong College of Health Service Executives, and the Greater Bay Area Medical Professional Study Group, Doctors Think Tank Academy and Cyclo Corporation, 13–15 February 2023.",
     "links": [
       {
         "label": "Read the forum report",
@@ -878,7 +910,9 @@ window.eventsData = [
     "summary": "Prof. Helen Meng gave a keynote on using AI to analyse speech for signs of neurocognitive disorders at the forum, held from 13 to 15 February 2023.\nThe organisers were the Society for Innovative Health Hong Kong, Hong Kong College of Health Service Executives, Greater Bay Area Medical Professional Study Group, Doctors Think Tank Academy and Cyclo Corporation.",
     "alt": [
       "Innovation China forum poster with a grid of speaker portraits"
-    ]
+    ],
+    "location": "Hong Kong",
+    "endDate": "2023-02-15"
   },
   {
     "slug": "srrw-2022",
@@ -888,7 +922,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Symposium",
     "date": "2022-11-12",
-    "text": "Prof. Man-Wai Mak, \"Advanced Pooling Methods for Robust Speaker Verification\", Invited Speaker, The Symposium on Speaker Recognition Research and Application (SRRW2022), Xinjiang, 12 November 2022",
+    "text": "Prof. Man-Wai Mak, “Advanced Pooling Methods for Robust Speaker Verification”, Invited Speaker, The Symposium on Speaker Recognition Research and Application (SRRW2022), Xinjiang, 12 November 2022.",
     "links": [
       {
         "label": "Watch the talk",
@@ -902,7 +936,8 @@ window.eventsData = [
     "summary": "Prof. Man-Wai Mak gave an invited talk on advanced pooling methods for speaker verification at the Symposium on Speaker Recognition Research and Application (SRRW 2022).",
     "alt": [
       "Title slide on advanced pooling methods with a video of the speaker alongside"
-    ]
+    ],
+    "location": "Xinjiang"
   },
   {
     "slug": "coling-2022",
@@ -912,7 +947,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2022-10-15",
-    "text": "Prof. Helen Meng, “AI for Dementia Detection”, Grand Challenge Speaker, COLING 2022 (The 29th International Conference on Computational Linguistics), Gyeongju, Korea, 15 October 2022",
+    "text": "Prof. Helen Meng, “AI for Dementia Detection”, Grand Challenge Speaker, COLING 2022 (The 29th International Conference on Computational Linguistics), Gyeongju, Korea, 15 October 2022.",
     "links": [
       {
         "label": "View speaker details",
@@ -926,7 +961,8 @@ window.eventsData = [
     "summary": "Prof. Helen Meng gave a Grand Challenge talk on AI for dementia detection in Gyeongju, Korea, at the 29th International Conference on Computational Linguistics.",
     "alt": [
       "COLING conference programme listing the invited speakers"
-    ]
+    ],
+    "location": "Gyeongju, South Korea"
   },
   {
     "slug": "icreate",
@@ -936,7 +972,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2022-08-26",
-    "text": "Prof. Man-Wai Mak, \"Spoken Language Biomarkers for Dementia Detection\", Invited Speaker, International Convention on Rehabilitation Engineering and Assistive Technology (i-CREATe 2022), Hong Kong, 26 August 2022",
+    "text": "Prof. Man-Wai Mak, “Spoken Language Biomarkers for Dementia Detection”, Invited Speaker, International Convention on Rehabilitation Engineering and Assistive Technology (i-CREATe 2022), Hong Kong, 26 August 2022.",
     "links": [
       {
         "label": "Project activity record (PDF)",
@@ -950,7 +986,9 @@ window.eventsData = [
     "summary": "Prof. Man-Wai Mak gave an invited talk on spoken language biomarkers for dementia detection at the International Convention on Rehabilitation Engineering and Assistive Technology in Hong Kong.",
     "alt": [
       "Presentation title slide on spoken language biomarkers for dementia detection"
-    ]
+    ],
+    "location": "Hong Kong",
+    "relatedPaper": "2024-72-ke"
   },
   {
     "slug": "interaction-vr",
@@ -959,17 +997,18 @@ window.eventsData = [
     "title": "Intelligent Interaction and Virtual Reality Technology Forum",
     "category": "Conferences & symposia",
     "format": "Forum",
-    "date": "2022-07-01",
-    "text": "Prof. Xiaojuan Ma, \"Manifesting Socially Intelligent Conversational AI: A Theory-Grounded, Data-Driven Approach\", Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), organized by China Society of Image and Graphics, and Shandong Computer Federation, July 2022",
+    "date": "2022-07",
+    "text": "Prof. Xiaojuan Ma, “Manifesting Socially Intelligent Conversational AI: A Theory-Grounded, Data-Driven Approach”, Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), organised by China Society of Image and Graphics, and Shandong Computer Federation, July 2022.",
     "links": [],
     "images": [
       "assets/events/interaction-vr-01.webp"
     ],
-    "originalTitle": "Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), organized by China Society of Image and Graphics, and Shandong Computer Federation",
+    "originalTitle": "Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), organised by China Society of Image and Graphics, and Shandong Computer Federation",
     "summary": "Prof. Xiaojuan Ma spoke about using theory and data to design socially intelligent conversational AI. The China Society of Image and Graphics and the Shandong Computer Federation organised the forum (智能交互與虛擬現實技術論壇).",
     "alt": [
       "Conference speaker profile with a portrait and bilingual name"
-    ]
+    ],
+    "postDate": "2022-07-01"
   },
   {
     "slug": "ieee-progress",
@@ -979,7 +1018,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Talk",
     "date": "2022-05-23",
-    "text": "Prof. Helen Meng, \"The Use of Spoken Language Technologies for Screening Neurocognitive Disorders”, Plenary Speaker, IEEE PROGRESS (Promoting Diversity in Signal Processing), 23 May 2022",
+    "text": "Prof. Helen Meng, “The Use of Spoken Language Technologies for Screening Neurocognitive Disorders”, Plenary Speaker, IEEE PROGRESS (Promoting Diversity in Signal Processing), 23 May 2022.",
     "links": [],
     "images": [
       "assets/events/ieee-progress-01.webp"
@@ -998,7 +1037,7 @@ window.eventsData = [
     "category": "Workshops & seminars",
     "format": "Seminar",
     "date": "2022-02-22",
-    "text": "Prof. Xiaojuan Ma, \"Towards a Future of Human-Engaged AI: Social Manifestation of Human-Robot Interaction\", Invited Talk, HKUST-Bright Dream Robotics Joint Research Institute (HBJRI), HBJRI Frontier Technologies Seminars (2022 February sessions), 22 February 2022",
+    "text": "Prof. Xiaojuan Ma, “Towards a Future of Human-Engaged AI: Social Manifestation of Human-Robot Interaction”, Invited Talk, HKUST-Bright Dream Robotics Joint Research Institute (HBJRI), HBJRI Frontier Technologies Seminars (2022 February sessions), 22 February 2022.",
     "links": [
       {
         "label": "View seminar details",
@@ -1012,7 +1051,8 @@ window.eventsData = [
     "summary": "Prof. Xiaojuan Ma discussed the social aspects of human–robot interaction in an invited talk for the HKUST–Bright Dream Robotics Joint Research Institute’s February seminar series.",
     "alt": [
       "Frontier Technologies seminar announcement with the speaker portraits and schedule"
-    ]
+    ],
+    "location": "Online"
   },
   {
     "slug": "asia-sdgs",
@@ -1022,7 +1062,7 @@ window.eventsData = [
     "category": "Workshops & seminars",
     "format": "Webinar",
     "date": "2021-12-10",
-    "text": "Prof. Helene Fung, \"Why and How should We Prepare for Our Aging?”, Invited Speaker, Asia SDGs Group 2021 Webinar, National Cheng Kung University, Taiwan, 10 Dec 2021",
+    "text": "Prof. Helene Fung, “Why and How should We Prepare for Our Aging?”, Invited Speaker, Asia SDGs Group 2021 Webinar, National Cheng Kung University, Taiwan, 10 December 2021.",
     "links": [
       {
         "label": "Open the webinar poster",
@@ -1036,7 +1076,8 @@ window.eventsData = [
     "summary": "The Asia SDGs Group at National Cheng Kung University in Taiwan invited Prof. Helene Fung to discuss why and how people can prepare for ageing.",
     "alt": [
       "Red and white Asia SDGs webinar poster listing speakers and session information"
-    ]
+    ],
+    "location": "Online"
   },
   {
     "slug": "future-health",
@@ -1045,7 +1086,7 @@ window.eventsData = [
     "category": "Workshops & seminars",
     "format": "Seminar",
     "date": "2021-10-30",
-    "text": "Prof. Helen Meng, \"AI for Cognitive Health”, Invited Speaker, Seminar on “Future Health for You & Me”, co-organized by the Society for Innovative Healthcare Hong Kong, Hong Kong College of Health Services Executives and Hong Kong College of Nursing and Healthcare Management, 30 October 2021",
+    "text": "Prof. Helen Meng, “AI for Cognitive Health”, Invited Speaker, Seminar on “Future Health for You & Me”, co-organised by the Society for Innovative Healthcare Hong Kong, Hong Kong College of Health Service Executives and Hong Kong College of Nursing and Healthcare Management, 30 October 2021.",
     "links": [
       {
         "label": "View seminar details",
@@ -1055,8 +1096,8 @@ window.eventsData = [
     "images": [
       "assets/events/future-health-01.webp"
     ],
-    "originalTitle": "Invited Speaker, Seminar on “Future Health for You & Me”, the Society for Innovative Healthcare HK, and HK College of Health Services Executives and HK College of Nursing and Healthcare Management",
-    "summary": "Prof. Helen Meng gave an invited talk on AI for cognitive health. The Society for Innovative Healthcare Hong Kong, the Hong Kong College of Health Services Executives and the Hong Kong College of Nursing and Healthcare Management jointly organised the seminar.",
+    "originalTitle": "Invited Speaker, Seminar on “Future Health for You & Me”, the Society for Innovative Healthcare HK, and HK College of Health Service Executives and HK College of Nursing and Healthcare Management",
+    "summary": "Prof. Helen Meng gave an invited talk on AI for cognitive health. The Society for Innovative Healthcare Hong Kong, the Hong Kong College of Health Service Executives and the Hong Kong College of Nursing and Healthcare Management jointly organised the seminar.",
     "alt": [
       "A presenter speaking at a lectern against red curtains"
     ]
@@ -1068,7 +1109,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Talk",
     "date": "2021-09-16",
-    "text": "Prof. Helen Meng, “AI for Cognitive Health”, Featured Speaker, Hong Kong Science and Technology Park Thought-Leadership Series, 16 September 2021",
+    "text": "Prof. Helen Meng, “AI for Cognitive Health”, Featured Speaker, Hong Kong Science and Technology Park Thought-Leadership Series, 16 September 2021.",
     "links": [
       {
         "label": "View talk details",
@@ -1078,7 +1119,7 @@ window.eventsData = [
     "images": [
       "assets/events/hkstp-01.jpg"
     ],
-    "originalTitle": "Featured Speaker, HKSTP Thought-leadership Series : AI for Cognitive Health",
+    "originalTitle": "Featured Speaker, HKSTP Thought-leadership Series – AI for Cognitive Health",
     "summary": "Prof. Helen Meng was the featured speaker in the Hong Kong Science and Technology Park Thought Leadership Series. She discussed the role of AI in cognitive health.",
     "alt": [
       "Three participants standing in front of the projected AI for Cognitive Health poster"
@@ -1089,10 +1130,10 @@ window.eventsData = [
     "preview": "assets/previews/cards/golden-age-01.webp",
     "previewFit": "contain",
     "title": "Sixth Golden Age Expo & Summit",
-    "category": "Exhibitions & visits",
-    "format": "Exhibition",
+    "category": "Talks & lectures",
+    "format": "Talk",
     "date": "2021-08-29",
-    "text": "Prof. Helene Fung, \"How to Prepare Yourself for a Fruitful Old Age”, Invited Speaker, 6th Golden Age Expo & Summit 2021 (6th GAES), Golden Age Foundation, Hong Kong, 29 Aug 2021",
+    "text": "Prof. Helene Fung, “How to Prepare Yourself for a Fruitful Old Age”, Invited Speaker, 6th Golden Age Expo & Summit 2021 (6th GAES), Golden Age Foundation, Hong Kong, 29 August 2021.",
     "links": [
       {
         "label": "View event details",
@@ -1106,7 +1147,8 @@ window.eventsData = [
     "summary": "Prof. Helene Fung spoke about preparing for a fulfilling later life at the Golden Age Foundation’s sixth annual expo and summit in Hong Kong.",
     "alt": [
       "Golden Age Summit session listing in Chinese with speaker information"
-    ]
+    ],
+    "location": "Hong Kong"
   },
   {
     "slug": "acl-2021",
@@ -1116,7 +1158,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2021-08-02",
-    "text": "Prof. Helen Meng, \"Advancing Technological Equity in Speech and Language Processing\", Keynote Speaker, The 59th Annual Meeting of the Association for Computational Linguistics (ACL) and the 11th International Joint Conference on Natural Language Processing (IJCNLP), Thailand, 2 August 2021",
+    "text": "Prof. Helen Meng, “Advancing Technological Equity in Speech and Language Processing”, Keynote Speaker, The 59th Annual Meeting of the Association for Computational Linguistics (ACL) and the 11th International Joint Conference on Natural Language Processing (IJCNLP), online, 2 August 2021.",
     "links": [
       {
         "label": "View conference programme",
@@ -1127,10 +1169,11 @@ window.eventsData = [
       "assets/events/acl-2021-01.jpg"
     ],
     "originalTitle": "Keynote Speaker, The 59th Annual Meeting of the Association for Computational Linguistics (ACL) and the 11th International Joint Conference on Natural Language Processing (IJCNLP)",
-    "summary": "Prof. Helen Meng gave a keynote on equity in speech and language processing in Thailand. The event combined the 59th annual meeting of the Association for Computational Linguistics with the 11th International Joint Conference on Natural Language Processing.",
+    "summary": "Prof. Helen Meng gave an online keynote on equity in speech and language processing. The virtual event brought together the 59th annual meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing.",
     "alt": [
       "ACL and IJCNLP conference website with a Bangkok skyline banner"
-    ]
+    ],
+    "location": "Online"
   },
   {
     "slug": "afeka",
@@ -1139,7 +1182,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2021-06-14",
-    "text": "Prof. Helen Meng, \"Advancing Technological Equity in Speech and Language Processing\", Keynote Speaker, Afeka Centre for Language Processing, Tel-Aviv Academic College of Engineering, Annual Speech Conference on Speech Processing, Tel-Aviv and online, 14 June 2021",
+    "text": "Prof. Helen Meng, “Advancing Technological Equity in Speech and Language Processing”, Keynote Speaker, Afeka Centre for Language Processing, Tel-Aviv Academic College of Engineering, Annual Speech Conference on Speech Processing, Tel-Aviv and online, 14 June 2021.",
     "links": [
       {
         "label": "Watch the keynote",
@@ -1153,7 +1196,8 @@ window.eventsData = [
     "summary": "Prof. Helen Meng gave a keynote on equity in speech and language technology at the Afeka Centre for Language Processing, Tel Aviv Academic College of Engineering. The conference took place in Tel Aviv and online.",
     "alt": [
       "Two speakers shown side by side in a remote conference session"
-    ]
+    ],
+    "location": "Tel Aviv and online"
   },
   {
     "slug": "icassp-2021",
@@ -1163,7 +1207,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2021-06-11",
-    "text": "Prof. Helen Meng, \"Advancing Technological Equity in Speech and Language Processing\", Plenary Speaker, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), Toronto, 11 June 2021",
+    "text": "Prof. Helen Meng, “Advancing Technological Equity in Speech and Language Processing”, Plenary Speaker, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), online, 11 June 2021.",
     "links": [
       {
         "label": "View plenary details",
@@ -1174,10 +1218,11 @@ window.eventsData = [
       "assets/events/icassp-2021-01.jpg"
     ],
     "originalTitle": "Plenary Talk, IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
-    "summary": "Prof. Helen Meng gave a plenary talk on technological equity in speech and language processing at the IEEE International Conference on Acoustics, Speech and Signal Processing in Toronto.",
+    "summary": "Prof. Helen Meng gave a plenary talk on equity in speech and language processing at the virtual IEEE International Conference on Acoustics, Speech and Signal Processing.",
     "alt": [
       "ICASSP 2021 plenary page featuring the Toronto skyline"
-    ]
+    ],
+    "location": "Online"
   },
   {
     "slug": "rgc-lecture",
@@ -1186,7 +1231,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Lecture",
     "date": "2021-04-28",
-    "text": "Prof. Helen Meng, \"AI for Cognitive Health\", Invited Speaker, RGC Public Lectures on Medical Technology and Society, 28 April 2021",
+    "text": "Prof. Helen Meng, “AI for Cognitive Health”, Invited Speaker, RGC Public Lectures on Medical Technology and Society, 28 April 2021.",
     "links": [
       {
         "label": "Watch the lecture",
@@ -1209,11 +1254,15 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Symposium",
     "date": "2020-01-12",
-    "text": "Prof. Helen Meng, \"Artificial Intelligence in the Extraction and Identification of Spoken Language Biomarkers for Screening and Monitoring of Neurocognitive Disorders\", Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium, 12 January 2020",
+    "text": "Prof. Helen Meng, “Artificial Intelligence in the Extraction and Identification of Spoken Language Biomarkers for Screening and Monitoring of Neurocognitive Disorders”, Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium, 12 January 2020.",
     "links": [
       {
         "label": "View symposium programme",
         "url": "https://online.fliphtml5.com/tzgsc/xrwu/#p=18"
+      },
+      {
+        "label": "Symposium video archive",
+        "url": "https://drhomed.org.mo/en/dr-stanley-ho-medical-development-foundation-symposium-2020-video/"
       }
     ],
     "images": [
@@ -1232,17 +1281,21 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Symposium",
     "date": "2020-01-12",
-    "text": "Prof. Vincent Mok, \"Diagnosing Early Alzheimer’s Disease using AI\", Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium, 12 January 2020",
+    "text": "Prof. Vincent Mok, “Diagnosing Early Alzheimer’s Disease using AI”, Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium, 12 January 2020.",
     "links": [
       {
         "label": "View symposium programme",
         "url": "https://online.fliphtml5.com/tzgsc/xrwu/#p=18"
+      },
+      {
+        "label": "Symposium video archive",
+        "url": "https://drhomed.org.mo/en/dr-stanley-ho-medical-development-foundation-symposium-2020-video/"
       }
     ],
     "images": [
       "assets/events/ho-symposium-01.jpg"
     ],
-    "originalTitle": "Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium",
+    "originalTitle": "Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium",
     "summary": "Prof. Vincent Mok spoke about the use of AI in the early diagnosis of Alzheimer’s disease at the Dr. Stanley Ho Medical Development Foundation Symposium.",
     "alt": [
       "Speaker at the foundation symposium with an AI slide on the screen"

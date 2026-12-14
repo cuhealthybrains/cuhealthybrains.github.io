@@ -81,7 +81,7 @@
     for (const m of advisorsData) people.push(entry(investigators.displayName(m),
       'about.html#advisor-'+investigators.slug(m),'Advisory board',m.title));
     const events = eventsData.map(e => entry(e.title,'events/'+e.slug+'.html',
-      [e.format,dateText(e.date),e.location].filter(Boolean).join(' · '),catalogue.keywords(e)));
+      [e.format,eventPeriod(e),e.location].filter(Boolean).join(' · '),catalogue.keywords(e)));
     const papers = publicationsData.map(p => {
       const software = transferData.filter(t => t.paperUrl===p.url);
       const authors = catalogue.membersOf(p,teamData).map(m => m.name);

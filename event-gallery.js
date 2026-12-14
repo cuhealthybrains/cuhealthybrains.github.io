@@ -20,6 +20,12 @@ window.eventPreview = function eventPreview(event, showCount = false) {
       count.textContent = event.video ? 'Video' : images.length + ' photos';
       box.append(count);
     }
+  } else if (event.coverText) {
+    box.classList.add('preview-programme');
+    box.setAttribute('aria-hidden','true');
+    const name = document.createElement('span');
+    name.textContent = event.coverText;
+    box.append(name);
   } else {
     box.classList.add('preview-illustration');
     box.innerHTML = '<svg aria-hidden="true" viewBox="0 0 110 76" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="9" width="80" height="58" rx="7"/><path d="M24 19h62v37H24zM52 61.5h6M31 38h10l4-9 5 18 6-24 5 19 4-10 3 6h11"/></svg>';
@@ -52,7 +58,7 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     return el;
   }
   container.classList.add('event-layout');
-  if ((event.originalTitle || event.title).length > 120) container.classList.add('long-title');
+  if (container.querySelector('h1').textContent.length > 120) container.classList.add('long-title');
   if (event.video) {
     const video = make('video','eg-video',container);
     video.controls = true;

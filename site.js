@@ -155,7 +155,12 @@ function threads(target){
 $$('.hero-waves,.mast-waves').forEach(threads);
 // The homepage, Community study and event archive all use the same activity records.
 const communityType='Community study';
-const eventDate=e=>e.date?`<time datetime="${e.date}">${dateText(e.date)}</time>`:'';
+function eventPeriod(e) {
+  if (!e.endDate) return dateText(e.date);
+  const start=e.date.slice(0,7)===e.endDate.slice(0,7) ? Number(e.date.slice(-2)) : dateText(e.date);
+  return start+'–'+dateText(e.endDate);
+}
+const eventDate=e=>e.date?`<time datetime="${esc(e.date)}">${esc(eventPeriod(e))}</time>`:'';
 const chineseHeading=e=>e.chineseTitle?`<p class="event-zh" lang="zh-Hant">${esc(e.chineseTitle)}</p>`:'';
 $$('[data-community]').forEach(list=>{
   const compact=page==='index';
@@ -174,7 +179,7 @@ if(page==='index'){
   const meeting=eventsData.find(e=>e.date && e.category!==communityType);
   const updates=[
     ['Publication',latest.title,latest.venue.match(/[A-Za-z]+ \d{4}$/)?.[0]||latest.year,'publications.html#paper-'+latest.id],
-    ...(meeting ? [[meeting.format,meeting.title,dateText(meeting.date),'events/'+meeting.slug+'.html',meeting]] : []),
+    ...(meeting ? [[meeting.format,meeting.title,eventPeriod(meeting),'events/'+meeting.slug+'.html',meeting]] : []),
     ['Award',award.title,award.date,'awards.html#'+award.id]
   ];
   const features=eventsData.filter(e=>!e.date);
@@ -253,7 +258,7 @@ if(page==='sitemap'){
   $('#map-people').innerHTML=directory(teamData,'discipline',member=>
     `<a href="about.html?person=${encodeURIComponent(investigators.slug(member))}">${esc(investigators.displayName(member))}</a>`);
   $('#map-events').innerHTML=directory(eventsData,'category',e=>
-    `<a href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+esc(dateText(e.date)):''}</a>`);
+    `<a href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+esc(eventPeriod(e)):''}</a>`);
 }
 if(page==='about'){
   const id=new URLSearchParams(location.search).get('person');
@@ -295,26 +300,26 @@ if(page==='awards'){
     </article>`).join('');
 }
 if(page==='event'){
-  const i=eventsData.findIndex(e=>e.slug===document.body.dataset.event),e=eventsData[i];
-  if(e){
-    const intro=$('.story-intro');
-    const story=$('#story');
-    const meta=`<div class="story-meta"><span class="event-kind">${esc(e.format)}</span>${eventDate(e)}
-      ${e.location?'<span>'+esc(e.location)+'</span>':''}</div>`;
-    intro.replaceChildren(story);
-    story.insertAdjacentHTML('beforebegin',meta+'<h1>'+esc(e.originalTitle||e.title)+'</h1>'+chineseHeading(e));
-    const links=e.links.map(l=>l.url.startsWith('../') ?
-      '<a href="'+esc(l.url)+'">'+esc(l.label)+'</a>' :
-      ext(l.url.startsWith('assets/')?'../'+l.url:l.url,esc(l.label)));
-    if(e.category===communityType)links.push('<a href="../events.html">All events &amp; workshops</a>');
-    story.innerHTML=e.text.split(/\n+/).map(p=>'<p>'+esc(p)+'</p>').join('')+
-      (links.length?'<div class="sources">'+links.join('')+'</div>':'');
-    if(e.images?.length) window.mountEventGallery(intro.parentElement,e,'../');
-    $('.story-nav').innerHTML=[eventsData[i+1],eventsData[i-1]].map((other,n)=>{
-      if(!other)return '';
-      const label=!e.date||!other.date?other.format:other.date===e.date?'Also this month':n?'Newer event':'Older event';
-      return `<a href="${other.slug}.html"><span class="minor">${esc(label)}</span>${esc(other.title)}</a>`;
-    }).join('');
+  const index=eventsData.findIndex(e=>e.slug===document.body.dataset.event);
+  const e=eventsData[index];
+  if(e && window.eventReport){
+    const article=eventReport(e,index);
+    const intro=$('.story-intro'), layout=intro.parentElement;
+    document.title=e.title+' | Healthy Brain Project';
+    intro.innerHTML=article.intro;
+    const fallback=$('.event-fallback',layout);
+    if (e.images?.length && window.mountEventGallery){
+      window.mountEventGallery(layout,e,'../');
+      fallback?.remove();
+    }
+    if (article.attachment) {
+      $('.event-attachment',layout)?.remove();
+      layout.insertAdjacentHTML('beforeend',article.attachment);
+    }
+    const nav=$('.story-nav');
+    $('.related-paper')?.remove();
+    nav.insertAdjacentHTML('beforebegin',article.related);
+    nav.innerHTML=article.neighbours;
   }
 }
 const photos=$$('.photo');
