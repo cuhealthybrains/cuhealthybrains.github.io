@@ -1,5 +1,5 @@
 // Keep existing IDs stable. Research pages link to publications.html#paper-{id}.
-// version labels a different edition of a download. copyOf connects duplicate archive entries.
+// startPage skips a cover sheet. version identifies the linked edition. copyOf connects duplicate archive entries.
 window.publicationsData = [
   {
     "id": "2026-01-kang",
@@ -252,6 +252,7 @@ window.publicationsData = [
     "venue": "IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), Seoul, pp. 11986-11990, April 2024",
     "year": 2024,
     "type": "Conference",
+    "version": "arXiv preprint v1",
     "url": "assets/papers/2024-25-kang-cross-speaker-encoding-network-for-multi.pdf",
     "doi": "10.1109/ICASSP48485.2024.10446249"
   },
@@ -392,6 +393,7 @@ window.publicationsData = [
     "venue": "IEEE Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC), pp. 962-967, 2022",
     "year": 2022,
     "type": "Conference",
+    "version": "arXiv preprint v3",
     "url": "assets/papers/2022-39-li-speaker-representation-learning-via-contrastive-loss.pdf",
     "doi": "10.23919/APSIPAASC55919.2022.9980014"
   },
@@ -553,6 +555,7 @@ window.publicationsData = [
     "venue": "Interspeech, Brno, Czech Republic, 30 August – 3 September, pp. 4803-4807, 2021",
     "year": 2021,
     "type": "Conference",
+    "version": "arXiv preprint v1",
     "url": "assets/papers/2021-55-jin-adversarial-data-augmentation-for-disordered-speech.pdf",
     "doi": "10.21437/Interspeech.2021-168"
   },
@@ -563,6 +566,7 @@ window.publicationsData = [
     "venue": "Interspeech, Brno, Czech Republic, 30 August – 3 September, pp. 4818-4822, 2021",
     "year": 2021,
     "type": "Conference",
+    "startPage": 2,
     "url": "assets/papers/2021-56-deng-bayesian-parametric-and-architectural-domain-adaptation.pdf",
     "doi": "10.21437/Interspeech.2021-289"
   },
@@ -633,6 +637,7 @@ window.publicationsData = [
     "venue": "Interspeech, pp. 3496-3500, October 2020",
     "year": 2020,
     "type": "Conference",
+    "version": "arXiv preprint v1",
     "url": "assets/papers/2020-63-yu-audio-visual-multi-channel-recognition-of.pdf",
     "doi": "10.21437/Interspeech.2020-2346"
   },

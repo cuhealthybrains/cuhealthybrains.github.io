@@ -17,7 +17,9 @@
 
   function paperCard(p) {
     const pdf = p.url.endsWith('.pdf');
-    const label = p.version ? esc(p.version)+' (PDF)' : pdf ? 'Open PDF' : 'View paper';
+    const section = pdf && p.startPage > 1 ? '#page='+p.startPage : '';
+    const label = !pdf ? 'View paper' : p.version ? esc(p.version)+' (PDF)' :
+      section ? 'Open PDF at page '+esc(p.startPage) : 'Open PDF';
     const doi = p.doi ? ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi)) : '';
     const preprint = p.preprint ? ext(p.preprint,'Author preprint') : '';
     const fullText = p.fullText ? ext(p.fullText,icon('pdf')+'CUHK full text (PDF)<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>') : '';
@@ -31,7 +33,7 @@
         ${note ? '<p class="archive-note">'+esc(note)+'</p>' : ''}
         <div class="sources">
           ${fullText}
-          ${ext(p.url,(pdf ? icon('pdf') : '')+label+'<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>')}
+          ${ext(p.url+section,(pdf ? icon('pdf') : '')+label+'<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>')}
           <button type="button" class="cite under" data-cite="${esc(p.id)}" aria-haspopup="dialog">Cite<span class="sr-only"> ${esc(p.title)}</span></button>
           ${doi}${preprint}${p.software.map(codeLink).join('')}
         </div>

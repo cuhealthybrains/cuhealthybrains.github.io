@@ -18,6 +18,7 @@ window.catalogue = (() => {
     const r = record;
     return normalise([r.title, r.authors, r.venue, r.type, r.doi, r.year, r.originalTitle, r.chineseTitle,
       r.summary, r.text, r.location, r.activity, r.category, r.format, r.date, r.endDate, r.coverText, r.version, r.archiveVenue,
+      r.preprint && 'Author preprint '+r.preprint, r.fullText && 'CUHK full text '+r.fullText,
       ...aliases, ...(r.software || []).flatMap(t => [t.url,t.alternativeUrl,t.title])].join(' '));
   }
   // The catalogue contains short family names such as Li, Ma and Hu.
