@@ -41,9 +41,9 @@
 [data-theme=startup] .open-search:hover{background:#292957}
 [data-theme=startup] .site-head :focus-visible:not(.popup *),[data-theme=startup] .hero :focus-visible,[data-theme=startup] .mast .page-links a:focus-visible{outline-color:#ffca7e}
 [data-theme=startup] .brand img{filter:brightness(1.85)}
-[data-theme=startup] :is(.theme-trigger,.section-trigger,:is(#nav>a:not(.btn),#nav .section-link)):hover,[data-theme=startup] :is(#nav>a,#nav .section-link)[aria-current],[data-theme=startup] .section-trigger.active,[data-theme=startup] .section-trigger[aria-expanded=true]{color:#5effdf;background:none}
+[data-theme=startup] :is(.theme-trigger,.section-trigger,:is(#nav>a:not(.btn),#nav .section-link)):hover,[data-theme=startup] :is(#nav>a:not(.btn),#nav .section-link)[aria-current],[data-theme=startup] .section-trigger.active,[data-theme=startup] .section-trigger[aria-expanded=true]{color:#5effdf;background:none}
 [data-theme=startup] .theme-trigger[aria-expanded=true]{background:#292957}
-[data-theme=startup] :is(#nav>a,#nav .section-link)[aria-current]:after,[data-theme=startup] .section-trigger.active:after{background:#5effdf}
+[data-theme=startup] :is(#nav>a:not(.btn),#nav .section-link)[aria-current]:after,[data-theme=startup] .section-trigger.active:after{background:#5effdf}
 [data-theme=startup] .hero,[data-theme=startup] .mast{background:radial-gradient(ellipse at 70% 67%,#302479,transparent 58%),#10112b}
 [data-theme=startup] .hero-art{mix-blend-mode:screen}
 [data-theme=startup] .brain{filter:invert(1) hue-rotate(203deg) saturate(1.35)}
@@ -118,4 +118,13 @@
 }
 @media(max-height:520px){
  .theme-panel{max-height:calc(100dvh - var(--bar) - 12px);overflow:auto}
+}
+/* Windows contrast themes replace background colours and gradients. */
+@media(forced-colors:active){
+ :root[data-theme] .hero h1 em{color:CanvasText;background:none}
+ .btn,.photo,.theme-panel button,.section-trigger,.steps button,.viewer button,.eg-control,.eg-thumbnail,.view-options button{border:1px solid ButtonText}
+ #nav a[aria-current],button[aria-pressed=true],.steps button[aria-selected=true]{text-decoration:underline 2px;text-underline-offset:.22em}
+ .eg-thumbnail[aria-current]{outline:3px solid Highlight;outline-offset:-4px}
+ :focus-visible{outline-color:Highlight}
+ .hero-waves,.mast-waves{display:none}
 }

@@ -115,6 +115,10 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
   dialog.setAttribute('aria-label',event.title);
   const close = button(dialog,'eg-control eg-close','Close image','close');
   close.autofocus = true;
+  const original = make('a','original-image',dialog);
+  original.target='_blank';
+  original.rel='noopener';
+  original.innerHTML='Open original image <span aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab)</span>';
   const full = make('img','eg-full',dialog);
   const describe = i => event.alt?.[i] || event.title + ' · ' + (i+1);
   let index = 0, strip, selected, counter, modalCount;
@@ -125,6 +129,7 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     const label = count === 1 ? describe(index) : 'Photo '+(index+1)+' of '+count+' · '+describe(index);
     large.src = base + (index === 0 && event.stage || images[index]);
     large.alt = describe(index);
+    original.href = base + images[index];
     stage.setAttribute('aria-label','Enlarge '+label);
     if (dialog.open) {
       full.src = base + images[index];
@@ -196,7 +201,7 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     pair(dialog,labels,move);
     modalCount = photoStatus(dialog);
     container.addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('.event-copy')) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.target.closest('.event-copy')) return;
       const to = {ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:count-1};
       if (!Object.hasOwn(to,e.key)) return;
       e.preventDefault();

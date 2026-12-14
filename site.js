@@ -322,18 +322,22 @@ if(photos.length){
   const viewer=document.createElement('dialog');
   viewer.className='viewer';viewer.setAttribute('aria-label','Image viewer');
   viewer.innerHTML=`<button class="viewer-close" aria-label="Close image" autofocus>${icon('close')}</button>
+    <a class="original-image" target="_blank" rel="noopener">Open original image <span aria-hidden="true">↗</span><span class="sr-only"> (opens a new tab)</span></a>
     <button class="prev" aria-label="Previous image">${icon('prev')}</button><img alt="">
     <button class="next" aria-label="Next image">${icon('next')}</button>
-    <div class="photo-count" aria-live="polite"></div>`;
+    <div class="photo-count" role="status"><span aria-hidden="true"></span><span class="sr-only"></span></div>`;
   document.body.append(viewer);
   const full=$('img',viewer);
-  let index=0,start=null;
+  let index=0,start=null,opener=null;
   function show(i){
     index=(i+photos.length)%photos.length;
     full.src=photos[index].dataset.src;full.alt=$('img',photos[index]).alt;
-    $('.photo-count',viewer).textContent=`${index+1} / ${photos.length}`;
+    $('.original-image',viewer).href=full.src;
+    $('.photo-count span',viewer).textContent=`${index+1} / ${photos.length}`;
+    $('.photo-count .sr-only',viewer).textContent=`Image ${index+1} of ${photos.length}. ${full.alt}`;
   }
   photos.forEach((button,i)=>button.addEventListener('click',()=>{
+    opener=button;
     show(i);viewer.showModal();document.body.classList.add('viewing');
   }));
   $('.viewer-close',viewer).onclick=()=>viewer.close();
@@ -341,18 +345,29 @@ if(photos.length){
   $('.prev',viewer).onclick=()=>show(index-1);
   $('.next',viewer).onclick=()=>show(index+1);
   viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close();});
-  viewer.addEventListener('close',()=>document.body.classList.remove('viewing'));
-  viewer.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft')show(index-1);
-    if(e.key==='ArrowRight')show(index+1);
+  viewer.addEventListener('close',()=>{
+    start=null;
+    document.body.classList.remove('viewing');
+    opener?.focus({preventScroll:true});
   });
-  viewer.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
-  viewer.addEventListener('touchend',e=>{
-    if(!start)return;
+  viewer.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    const to={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:photos.length-1};
+    if(!Object.hasOwn(to,e.key))return;
+    e.preventDefault();
+    show(to[e.key]);
+  });
+  full.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
+  full.addEventListener('touchcancel',()=>{start=null;});
+  full.addEventListener('touchend',e=>{
+    if(!start||!e.changedTouches.length)return;
     const dx=e.changedTouches[0].clientX-start.clientX;
     const dy=e.changedTouches[0].clientY-start.clientY;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(index+(dx>0?-1:1));
     start=null;
-  },{passive:true});
+    if(Math.abs(dx)>44&&Math.abs(dx)>1.4*Math.abs(dy)){
+      if(e.cancelable)e.preventDefault();
+      show(index+(dx>0?-1:1));
+    }
+  },{passive:false});
 }
 themeState();

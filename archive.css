@@ -3,7 +3,7 @@
 [data-page=events] .tools{grid-template-columns:minmax(0,1fr) minmax(280px,auto) 145px auto}
 .field{min-width:0;color:var(--ink);font-weight:650;font-size:.92rem}
 .search,.select{display:block;position:relative;margin-top:7px;font-size:1rem;font-weight:400}
-.search input,.select select{width:100%;min-width:0;border-radius:var(--rb);border:1px solid #859ca3;color:var(--ink);background:white;min-height:52px;padding:10px 14px 10px 50px;line-height:1.4}
+.search input,.select select{width:100%;min-width:0;border-radius:var(--rb);border:1px solid #748891;color:var(--ink);background:white;min-height:52px;padding:10px 14px 10px 50px;line-height:1.4}
 .search .icon,.select .icon{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted);width:21px;height:21px;pointer-events:none}
 .search .icon{left:16px}
 .search input::placeholder{color:var(--muted);opacity:1}
@@ -23,7 +23,7 @@
 .view-options button{justify-content:center;border-radius:max(2px,var(--rb) - 3px);font-size:.93rem;font-weight:590;gap:8px;min-height:40px;padding:4px 14px;color:var(--text)}
 .view-options button:hover{background:var(--mist)}
 .view-options button[aria-pressed=true]{color:white;background:var(--accent)}
-.view-options button:focus-visible{z-index:1}
+.view-options button:focus-visible{z-index:1;outline-offset:0}
 .event-when .undated{color:var(--muted);font-weight:450}
 
 /* Condensed event rows keep the photograph and bilingual title together. */
