@@ -71,12 +71,14 @@
   if (code) code.checked = filters.code === '1';
   let member = isPaper && teamData.find(m => investigators.slug(m) === filters.author);
   let type = typeButtons.find(b => b.dataset.type === filters.type)?.dataset.type || '';
-  let view = !isPaper && filters.view === 'list' ? 'list' : 'grid';
+  const phone = matchMedia('(max-width:600px)');
+  let preference = !isPaper && ['list','grid'].includes(filters.view) ? filters.view : '';
   const locations = new Set(items.flatMap(e => (e.location || '').split(',').map(catalogue.normalise)).filter(Boolean));
   const names = category ? new Set(items.map(e => catalogue.normalise(e.category))) : new Set();
 
   function update(persist = true) {
     const input = catalogue.normalise(query.value);
+    const view = preference || (!isPaper && phone.matches ? 'list' : 'grid');
     typeButtons.forEach(b => b.setAttribute('aria-pressed', String(type === b.dataset.type)));
     views.forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
     output.classList.toggle('list-view',view === 'list');
@@ -106,12 +108,13 @@
     if (persist) {
       const values = {q:query.value, year:year.value};
       if (isPaper) Object.assign(values, {type, code:code.checked ? '1' : '', author:member ? investigators.slug(member) : ''});
-      else Object.assign(values, {category:category.value, view:view === 'list' ? 'list' : ''});
+      else Object.assign(values, {category:category.value, view:preference});
       catalogue.saveFilters(values,true);
     }
   }
   typeButtons.forEach(b => b.addEventListener('click', () => { type=b.dataset.type; update(); }));
-  views.forEach(b => b.addEventListener('click', () => { view=b.dataset.view; update(); }));
+  views.forEach(b => b.addEventListener('click', () => { preference=b.dataset.view; update(); }));
+  if (!isPaper) phone.addEventListener('change',()=>{if(!preference)update(false);});
   authorTag?.addEventListener('click', () => { member=null; update(); query.focus(); });
   form.addEventListener('submit', e => { e.preventDefault(); update(); });
   form.addEventListener('reset', e => {

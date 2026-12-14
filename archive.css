@@ -64,11 +64,18 @@ body:has(#citation[open]){overflow:hidden}
   .list-view .event-when{grid-column:1;grid-row:auto;flex-direction:row;justify-content:flex-start;text-align:left}
 }
 @media(max-width:760px){
+  .mast{padding-block:26px}
+  .mast .eyebrow{display:none}
+  .mast h1{font-size:clamp(1.8rem,8.4vw,2.35rem)}
+  .mast p{margin-top:10px;font-size:1rem;line-height:1.52}
+  .listing{padding-top:24px}
+  .search,.select{margin-top:4px}
+  .search input,.select select,.clear{min-height:46px;padding-block:8px}
   .tools{gap:12px;grid-template-columns:minmax(0,1fr) auto}
   .query-field{grid-column:1/-1}
   .paper{grid-template-columns:minmax(0,1fr)}
   .paper .sources{gap:4px 18px}
-  .result-bar{margin:20px 0 14px}
+  .result-bar{margin:14px 0 12px}
   .list-view .event-card{grid-template-columns:minmax(90px,26%) minmax(0,1fr);gap:14px;align-items:start;padding-block:20px}
   .list-view .event-card .event-preview{aspect-ratio:1.2}
   .list-view .event-card h2{font-size:1.04rem}

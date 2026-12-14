@@ -20,10 +20,36 @@ window.catalogue = (() => {
       r.summary, r.text, r.location, r.activity, r.category, r.format, r.date, r.endDate, r.coverText, r.version, r.archiveVenue,
       ...aliases, ...(r.software || []).flatMap(t => [t.url,t.alternativeUrl,t.title])].join(' '));
   }
+  // The catalogue contains short family names such as Li, Ma and Hu.
+  // Keep them distinct from letter pairs in "clinical", "image" or "human".
+  const terms = new Map([
+    ['ai',/\b(?:ai|artificial intelligence)\b/],
+    ['asr',/\b(?:asr|automatic speech recognition)\b/],
+    ['llm',/\b(?:llms?|large language models?)\b/],
+    ['mci',/\b(?:mci|mild cognitive impairment)\b/],
+    ['ncd',/\b(?:ncds?|neurocognitive disorders?)\b/],
+    ['vr',/\b(?:vr|virtual reality)\b/],
+    ['hk',/\b(?:hk|hong kong)\b/],
+    ['cuhk',/\b(?:cuhk|chinese university of hong kong)\b/],
+    ['hkust',/\b(?:hkust|hong kong university of science and technology)\b/],
+    ['polyu',/\b(?:polyu|hong kong polytechnic university)\b/]
+  ]);
+  for (const name of 'du gu ho hu iu ke li lu ma su wu xu ye yu'.split(' ')) {
+    terms.set(name,new RegExp('\\b'+name+'\\b'));
+  }
+  const abbreviations = [
+    [/\bartificial intelligence\b/g,'ai'], [/\bautomatic speech recognition\b/g,'asr'],
+    [/\b(?:llms|large language models?)\b/g,'llm'], [/\bmild cognitive impairment\b/g,'mci'],
+    [/\b(?:ncds|neurocognitive disorders?)\b/g,'ncd'], [/\bvirtual reality\b/g,'vr']
+  ];
   function isMatch(index, input) {
-    const phrase = normalise(input);
+    let phrase = normalise(input);
     if (!phrase) return true;
-    return phrase.split(' ').every(term => index.includes(term));
+    if (['ma on shan','fo tan','sha tin','hong kong'].includes(phrase)) return index.includes(phrase);
+    // A pasted title may contain a hyphenated term such as "language model-based".
+    if (phrase.includes(' ') && index.includes(phrase)) return true;
+    for (const [pattern,abbr] of abbreviations) phrase=phrase.replace(pattern,abbr);
+    return phrase.split(' ').every(term => terms.has(term) ? terms.get(term).test(index) : index.includes(term));
   }
   // Browsers can reject query changes on file URLs. In that case Back can
   // still restore the controls from the history entry, without persistent storage.

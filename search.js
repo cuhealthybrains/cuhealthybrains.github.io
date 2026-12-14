@@ -115,7 +115,7 @@
     } else {
       const groups = index.map(group => {
         const matches = group.items.filter(item => catalogue.isMatch(item.keywords,text)).map(item => ({
-          ...item,score:item.heading === text ? 3 : item.heading.startsWith(text) ? 2 : item.heading.includes(text) ? 1 : 0
+          ...item,score:item.heading === text ? 3 : !catalogue.isMatch(item.heading,text) ? 0 : item.heading.startsWith(text) ? 2 : 1
         })).sort((a,b) => b.score-a.score);
         return {label:group.label,matches};
       }).filter(group=>group.matches.length).sort((a,b)=>b.matches[0].score-a.matches[0].score);
