@@ -104,9 +104,26 @@ function orderMenu(){
 orderMenu();
 collapsedNav.addEventListener('change',orderMenu);
 
+// Keep keyboard and reading order in step with the visible layout.
+const homeSections = $('.home-sections');
+const originalSections = homeSections ? [...homeSections.children] : [];
+function arrangeHome(theme) {
+  if (!homeSections || homeSections.dataset.layout===theme) return;
+  homeSections.dataset.layout=theme;
+  const priority = theme==='academic' ? $('#latest') : theme==='startup' ? $('#highlights') : null;
+  const sections = priority ? [priority,...originalSections.filter(el=>el!==priority)] : originalSections;
+  sections.forEach((el,i) => {
+    if (el!==homeSections.children[i]) homeSections.insertBefore(el,homeSections.children[i]);
+  });
+  const actions=$('.hero-text .actions');
+  const first=theme==='academic' ? $('.secondary',actions) : $('.btn:not(.secondary)',actions);
+  if (actions.firstElementChild!==first) actions.prepend(first);
+}
+
 // File URLs may use per-document storage. Pass the selection between pages there.
 function themeState(root=document) {
   const name=document.documentElement.dataset.theme;
+  if (root===document) arrangeHome(name);
   $$('[data-choice]',root).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===name)));
   if(location.protocol==='file:'){
     $$('a[href*=".html"]',root).forEach(a=>{
@@ -154,20 +171,43 @@ $$('[data-community]').forEach(list=>{
 });
 if(page==='index'){
   const latest=publicationsData[0], award=awardsData[0];
-  const highlights=eventsData.filter(e=>!e.date);
   const meeting=eventsData.find(e=>e.date && e.category!==communityType);
-  if(meeting)highlights.push(meeting);
-  $('#updates').innerHTML=[
-    ['Publication',latest.title,latest.venue.match(/[A-Za-z]+ \d{4}$/)?.[0]||latest.year,'publications.html'],
-    ...highlights.map(e=>[e.format,e.title,dateText(e.date),'events/'+e.slug+'.html',e]),
-    ['Award',award.title,award.date,'awards.html']
-  ].map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${href}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3>${date?'<time>'+esc(date)+'</time>':''}</a>`).join('');
-  $$('.steps button').forEach(b=>b.addEventListener('click',()=>{
-    $$('.steps button').forEach(step=>{
-      step.setAttribute('aria-expanded',String(step===b));
-      $('#'+step.getAttribute('aria-controls')).hidden=step!==b;
+  const updates=[
+    ['Publication',latest.title,latest.venue.match(/[A-Za-z]+ \d{4}$/)?.[0]||latest.year,'publications.html#paper-'+latest.id],
+    ...(meeting ? [[meeting.format,meeting.title,dateText(meeting.date),'events/'+meeting.slug+'.html',meeting]] : []),
+    ['Award',award.title,award.date,'awards.html#'+award.id]
+  ];
+  const features=eventsData.filter(e=>!e.date);
+  $('#updates').innerHTML=updates.map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${esc(href)}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3><span class="update-date">${esc(date)}</span></a>`).join('')+
+    (features.length ? `<aside class="featured-links" aria-label="Featured stories"><h3>Featured stories</h3>${features.map(e=>`<a class="under" href="events/${esc(e.slug)}.html">${esc(e.title)}</a>`).join('')}</aside>` : '');
+
+  const steps=$$('.steps button');
+  function selectStep(button) {
+    for(const tab of steps){
+      const selected=tab===button;
+      tab.setAttribute('aria-selected',String(selected));
+      tab.tabIndex=selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+    }
+  }
+  steps.forEach((button,i)=>{
+    const panel=document.getElementById(button.getAttribute('aria-controls'));
+    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('aria-labelledby',button.id);
+    panel.tabIndex=0;
+    button.addEventListener('click',()=>selectStep(button));
+    button.addEventListener('keydown',event=>{
+      if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+      const move={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:steps.length-1}[event.key];
+      if(!Number.isInteger(move))return;
+      event.preventDefault();
+      const next=steps[(move+steps.length)%steps.length];
+      selectStep(next);
+      next.focus();
     });
-  }));
+  });
+  selectStep(steps.find(b=>'#'+b.getAttribute('aria-controls')===location.hash)||steps[0]);
+  $('.steps').hidden=false;
   const lines=Array.from({length:84},(_,i)=>{
     const amp=2+Math.abs(Math.sin(i*3.22)*Math.cos(i*.167))*52*Math.sin(Math.PI*i/84);
     return `<path d="M${i*4+4} ${60-amp}v${amp*2}" />`;
@@ -177,17 +217,30 @@ if(page==='index'){
   $('.analysis').innerHTML=diagram(lines+'<g fill="currentColor" opacity=".12" stroke="none"><rect x="39" width="62" y="0" height="120" rx="9"/><rect x="161" width="42" height="120" rx="9"/><rect x="245" width="60" height="120" rx="9"/></g>');
   $('.monitoring').innerHTML=diagram([0,1,2].map(i=>`<g transform="translate(${i*117},0) scale(.31,${.55+i*.17}) translate(0,${60/(.55+i*.17)-60})" stroke-width="4">${lines}</g>`).join(''));
   if('IntersectionObserver'in window&&!reduced.matches){
+    const activeAnimations=new Set();
     const io=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{
-      if(!isIntersecting)return;
+      if(!isIntersecting||reduced.matches)return;
       io.unobserve(target);
-      target.animate([{opacity:.25,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'});
+      const reveal=target.animate([{transform:'translateY(12px)'},{transform:'none'}],{duration:440,easing:'ease-out'});
+      activeAnimations.add(reveal);
+      reveal.onfinish=()=>activeAnimations.delete(reveal);
       $$('[data-count]',target).forEach(el=>{
         const t0=performance.now();
-        function tick(t){const k=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=Math.round(el.dataset.count*(1-(1-k)**3))+'%';if(k<1)requestAnimationFrame(tick);}
+        function tick(t){
+          const k=reduced.matches ? 1 : Math.max(0,Math.min(1,(t-t0)/900));
+          el.textContent=Math.round(el.dataset.count*(1-(1-k)**3))+'%';
+          if(k<1)requestAnimationFrame(tick);
+        }
         requestAnimationFrame(tick);
       });
     }),{threshold:.04});
     $$('.reveal').forEach(el=>io.observe(el));
+    reduced.addEventListener('change',()=>{
+      if(!reduced.matches)return;
+      io.disconnect();
+      activeAnimations.forEach(animation=>animation.finish());
+      $$('[data-count]').forEach(el=>el.textContent=el.dataset.count+'%');
+    });
   }
 }
 

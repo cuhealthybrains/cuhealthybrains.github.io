@@ -13,19 +13,18 @@
 [data-theme=academic] .hero h1 br:first-child{display:inline}
 [data-theme=academic] .hero h1 em{font-style:italic}
 [data-theme=academic] .hero-text p{max-width:min(93%,620px);font-size:1.09rem}
-[data-theme=academic] .hero-text .actions{flex-direction:row-reverse;justify-content:flex-end}
 [data-theme=academic] .hero-art{border-left:1px solid #cec5b6}
 [data-theme=academic] .brain{filter:grayscale(1) sepia(.55) hue-rotate(159deg) brightness(1.06);width:107%;left:1%;animation:none}
-[data-theme=academic] .hero-text .btn:first-child{background:transparent;color:var(--accent);border-color:var(--accent)}
+[data-theme=academic] .hero-text .btn:not(.secondary){background:transparent;color:var(--accent);border-color:var(--accent)}
 [data-theme=academic] .hero-text .secondary{background:var(--accent);color:white}
 [data-theme=academic] .partners{border-bottom:2px solid var(--ink)}
 [data-theme=academic] .partner-row{padding-block:23px}
-[data-theme=academic] .updates{order:-1;background:white}
+[data-theme=academic] .updates{background:white}
 [data-theme=academic] .updates .wrap{display:grid;grid-template-columns:27% auto;padding-block:60px}
 [data-theme=academic] .updates h2{grid-column:1}
 [data-theme=academic] #updates{grid-column:2;grid-row:1/span 3;margin:0}
 [data-theme=academic] .update{grid-template-columns:120px auto;gap:10px}
-[data-theme=academic] .update time{grid-column:2;text-align:left}
+[data-theme=academic] .update-date{grid-column:2;text-align:left}
 [data-theme=academic] .feature,[data-theme=academic] .event-card{border-top:3px solid var(--accent)}
 [data-theme=academic] :is(.mast,.feature,.soft){background:var(--soft)}
 [data-theme=academic] .mast .threads{opacity:.1}
@@ -56,7 +55,6 @@
 [data-theme=startup] :is(.hero,.site-head) .btn{background:#5effdf;color:#0d1b35}
 [data-theme=startup] .hero .btn.secondary{background:transparent;color:white;border-color:#abaafa}
 [data-theme=startup] .hero .btn:hover{box-shadow:0 0 24px #79ffe951}
-[data-theme=startup] .highlights{order:-1}
 [data-theme=startup] .feature:first-child{background:#262353;color:#e9eaff}
 [data-theme=startup] .feature:first-child h3{color:white}
 [data-theme=startup] .feature:first-child .icon{color:#5effdf}
@@ -102,7 +100,7 @@
  [data-theme=academic] .updates .wrap{display:block}
  [data-theme=academic] #updates{margin-top:24px}
  [data-theme=academic] .update{grid-template-columns:auto 1fr}
- [data-theme=academic] .update time{text-align:right}
+ [data-theme=academic] .update-date{text-align:right}
  [data-theme=healthy] .hero-art{width:min(95%,470px);margin-top:0;margin-bottom:36px;aspect-ratio:1.75}
  [data-theme=healthy] .healthy-photo{border-radius:100px 100px 32px 32px;object-position:50% 35%}
  [data-theme=healthy] .why-photo{order:0}

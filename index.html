@@ -71,9 +71,9 @@
     <div class="hero-waves" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>Speech &amp; AI research</div>
+        <div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>Speech &amp; AI research in Hong Kong</div>
         <h1>What can speech<br> tell us about<br> <em>cognitive health?</em></h1>
-        <p>We use artificial intelligence to study how changes in speech can help detect and monitor neurocognitive disorders in older adults.</p>
+        <p>We use artificial intelligence to study how older adults tell stories in Cantonese. Pauses, word choices and the way ideas connect may offer clues about memory and thinking.</p>
         <div class="actions">
           <a href="research.html" class="btn">Explore research</a>
           <a href="publications.html" class="btn secondary"><span data-icon="book"></span>View publications</a>
@@ -94,41 +94,54 @@
   </div>
 </section>
   <div class="home-sections">
-    <section class="wrap community-band" aria-labelledby="community-title">
-      <div><h2 id="community-title">Community study</h2><a class="under" href="technology.html">View the study</a></div>
-      <div class="study-dates" data-community></div>
-    </section>
     <section class="section wrap why reveal" id="background">
       <div class="why-photo"><img width="1881" height="836" loading="lazy" src="assets/illustrations/market.webp" alt="Illustration of a Hong Kong neighbourhood market with vegetables beneath striped awnings" style="object-position:100% center"></div>
       <div>
         <div class="eyebrow">Why it matters</div>
         <h2>Recognising changes earlier</h2>
-        <p>Changes in memory and communication can be hard to notice at first. A single clinic visit gives only a snapshot of how someone is doing. Language differences and the availability of specialists can make assessment harder.</p>
-        <p>As Hong Kong’s population ages, families and clinicians need ways to follow small changes between visits.</p>
+        <p>It can be hard to notice small changes in memory or communication. A clinic visit captures just one moment, and people may have to wait to see a specialist who speaks their language.</p>
+        <p>As Hong Kong’s population ages, could everyday conversations help families and clinicians follow changes between visits?</p>
         <div class="stats">
-          <div><strong data-count="22">22%</strong>of the global population could be 60 or older by 2050.</div>
-          <div><strong data-count="35">35%</strong>of Hong Kong’s population could be 65 or older by 2050.</div>
+          <div><strong><span aria-hidden="true" data-count="22">22%</span><span class="sr-only">22% </span></strong>of people worldwide could be aged 60 or over by 2050.</div>
+          <div><strong><span aria-hidden="true" data-count="35">35%</span><span class="sr-only">35% </span></strong>of people in Hong Kong could be aged 65 or over by 2050.</div>
         </div>
+        <p class="stat-source">Projections cited in the <a class="under" href="https://www.ugc.edu.hk/eng/rgc/funding_opport/trs/funded_research/trs9_lay_sum.html#401_19">2019/20 project summary</a> published by the Research Grants Council.</p>
       </div>
     </section>
     <section class="soft" id="method">
       <div class="section wrap method reveal">
         <div><div class="eyebrow">How it works</div>
         <h2>Listening for clues in everyday speech</h2>
-        <p>Our team is developing a way to follow cognitive health remotely. Select a step to explore the research.</p>
-        <div class="steps" aria-label="Research steps">
-          <button aria-controls="record" aria-expanded="true"><span data-icon="mic"></span>Record a conversation</button>
-          <button aria-controls="analyse" aria-expanded="false"><span data-icon="wave"></span>Analyse speech patterns</button>
-          <button aria-controls="monitor" aria-expanded="false"><span data-icon="chart"></span>Follow changes over time</button>
-        </div></div>
-        <div class="step-display" aria-live="polite">
-          <article id="record"><div class="diagram recording" aria-hidden="true"></div><h3>A familiar conversation</h3><p>Researchers record short conversations while participants plan a shopping trip. They adapt tasks to Hong Kong’s languages and culture so people can speak naturally, even when taking part remotely.</p></article>
-          <article id="analyse" hidden><div class="diagram analysis" aria-hidden="true"></div><h3>What the AI looks for</h3><p>Models measure pauses in milliseconds, track fluency and examine how ideas connect. Researchers call these features spoken language biomarkers.</p></article>
-          <article id="monitor" hidden><div class="diagram monitoring" aria-hidden="true"></div><h3>Changes over time</h3><p>Comparing a person’s conversations over time may reveal changes that a single assessment misses. The aim is to help clinicians and caregivers decide when to follow up.</p></article>
+        <p>Our team is exploring how to follow cognitive health remotely, starting with short conversations in Cantonese.</p>
+        <div class="steps" role="tablist" aria-orientation="vertical" aria-label="Research steps" hidden>
+          <button type="button" id="step-record" role="tab" aria-controls="record" aria-selected="true"><span data-icon="mic"></span>Record a conversation</button>
+          <button type="button" id="step-analyse" role="tab" aria-controls="analyse" aria-selected="false" tabindex="-1"><span data-icon="wave"></span>Analyse speech patterns</button>
+          <button type="button" id="step-monitor" role="tab" aria-controls="monitor" aria-selected="false" tabindex="-1"><span data-icon="chart"></span>Follow changes over time</button>
+        </div>
+        <p class="method-note">This website explains the research. It does not record your voice or assess your cognitive health.</p></div>
+        <div class="step-display">
+          <article id="record">
+            <div class="diagram recording" aria-hidden="true"></div>
+            <h3>What would you buy for dinner?</h3>
+            <p>In one study, participants planned a shopping trip aloud. They had to remember ingredients and find them on a shop map. Researchers recorded how each person talked through the task.</p>
+            <a class="under" href="research.html#dialogue">Explore the shopping task</a>
+          </article>
+          <article id="analyse">
+            <div class="diagram analysis" aria-hidden="true"></div>
+            <h3>What happens between words?</h3>
+            <p>Software turns speech into text and measures pauses. Researchers also look at how a speaker connects ideas. They study whether these patterns could be useful signs of cognitive change.</p>
+            <a class="under" href="research.html#screening">See how speech is analysed</a>
+          </article>
+          <article id="monitor">
+            <div class="diagram monitoring" aria-hidden="true"></div>
+            <h3>How might speech change over time?</h3>
+            <p>Comparing conversations from the same person at different times could reveal changes that a single visit misses. The team is exploring how this could help clinicians decide when to follow up.</p>
+            <a class="under" href="research.html#applications">Explore the screening apps</a>
+          </article>
         </div>
       </div>
     </section>
-    <section class="section wrap highlights reveal">
+    <section class="section wrap highlights reveal" id="highlights">
       <div class="section-head"><div><div class="eyebrow">Research achievements</div><h2>From the lab to the community</h2></div><a class="under" href="research.html">All achievements</a></div>
       <div class="three">
         <a class="feature" href="research.html#dialogue"><div class="feature-icon" data-icon="chat"></div><h3>Shopping through conversation</h3><p>A grocery shopping task helps researchers study how people plan and communicate in everyday life.</p></a>
@@ -136,8 +149,12 @@
         <a class="feature" href="technology.html"><div class="feature-icon" data-icon="wave"></div><h3>Screening in the community</h3><p>The team has piloted AI screening apps in community settings, including a mobile service vehicle.</p></a>
       </div>
     </section>
+    <section class="wrap community-band" aria-labelledby="community-title" id="community">
+      <div><h2 id="community-title">Community study</h2><a class="under" href="technology.html">View all showcases and pilots</a></div>
+      <div class="study-dates" data-community></div>
+    </section>
     <section class="soft updates" id="latest"><div class="section wrap reveal">
-      <div class="eyebrow">Latest updates</div><h2>From the project</h2>
+      <div class="eyebrow">From the project</div><h2>Latest updates</h2>
       <div id="updates"></div>
     </div></section>
   </div>
