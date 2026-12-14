@@ -55,8 +55,15 @@ function setOpen(btn,open) {
     nav.classList.toggle('open',open);
     menu.innerHTML=icon(open?'close':'menu');
     menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-    if(open) $('a',nav).focus({preventScroll:true});
-  }else $('#'+btn.getAttribute('aria-controls')).hidden=!open;
+    if(open) {
+      nav.scrollTop=0;
+      $('a',nav).focus({preventScroll:true});
+    }
+  }else {
+    const panel=document.getElementById(btn.getAttribute('aria-controls'));
+    panel.hidden=!open;
+    if(open) panel.scrollTop=0;
+  }
 }
 function closeAll() { [menu,...triggers].forEach(btn=>setOpen(btn,false)); }
 [menu,...triggers].forEach(btn=>btn.addEventListener('click',()=>{
@@ -90,16 +97,32 @@ document.addEventListener('focusin',e=>{
   }
 });
 const collapsedNav=matchMedia('(max-width:1120px)');
+let compact=collapsedNav.matches, hiddenFocus;
+// A browser may blur a newly hidden control before delivering the media
+// query's change event. Keep it only during that specific layout transition.
+nav.parentElement.addEventListener('focusout',event=>{
+  if (!event.relatedTarget && collapsedNav.matches!==compact) hiddenFocus=event.target;
+});
 function orderMenu(){
-  const focusInNav=nav.contains(document.activeElement);
+  compact=collapsedNav.matches;
+  const focused=hiddenFocus || document.activeElement;
+  hiddenFocus=null;
+  const section=focused.closest('.popup')?.closest('.disclosure')?.querySelector('button');
+  const focusInNav=nav.contains(focused);
   closeAll();
-  if (collapsedNav.matches) {
+  // Moving a focused link in the DOM normally drops focus onto the body.
+  // Keep the equivalent visible control when rotating a tablet or zooming.
+  let next;
+  if (compact) {
     menu.after(nav);
-    if (focusInNav) menu.focus({preventScroll:true});
+    if (focusInNav) next=menu;
   } else {
     $('.open-search').before(nav);
-    if (document.activeElement===menu) $('.section-link',nav).focus({preventScroll:true});
+    if (focused===menu) next=$('.section-link',nav);
+    if (focusInNav) next=focused.matches('.home-link') ? $('.site-head .brand') : section || focused;
   }
+  if (section && !focusInNav) next=section;
+  next?.focus({preventScroll:true});
 }
 orderMenu();
 collapsedNav.addEventListener('change',orderMenu);

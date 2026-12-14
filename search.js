@@ -157,6 +157,12 @@
   input.addEventListener('input',render);
   input.addEventListener('keydown',event => {
     if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key==='Escape') {
+      // Close on the first press, even when a search input has text to clear.
+      event.preventDefault();
+      dialog.close();
+      return;
+    }
     if (event.key==='ArrowDown' || (event.key==='Enter' && input.value.trim())) {
       const first = $('a',output);
       if (!first) return;
