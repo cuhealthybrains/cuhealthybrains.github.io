@@ -158,31 +158,38 @@ window.teamData = [
 ];
 window.advisorsData = [
   {
-    "name": "Professor Andrew Yao (Chairman)",
+    "honorific": "Prof.",
+    "name": "Andrew Yao (Chairman)",
     "title": "Distinguished Professor-At-Large, The Chinese University of Hong Kong and Dean of Institute for Interdisciplinary Information Sciences, Tsinghua University"
   },
   {
-    "name": "Professor Carol Brayne CBE",
+    "honorific": "Prof.",
+    "name": "Carol Brayne CBE",
     "title": "Professor of Public Health Medicine, Department of Public Health and Primary Care, University of Cambridge"
   },
   {
-    "name": "Dr. Eric Chang",
+    "honorific": "Dr.",
+    "name": "Eric Chang",
     "title": "Senior Director of Technology Strategy, Microsoft Research Asia"
   },
   {
-    "name": "Professor Thomas Hess",
+    "honorific": "Prof.",
+    "name": "Thomas Hess",
     "title": "Distinguished Professor Emeritus of Psychology, Department of Psychology, North Carolina State University"
   },
   {
-    "name": "Dr. Ching Choi Lam, SBS, JP",
+    "honorific": "Dr.",
+    "name": "Ching Choi Lam, SBS, JP",
     "title": "Chairman of the Elderly Commission and Member of the Executive Council, The Government of the Hong Kong Special Administrative Region"
   },
   {
-    "name": "Dr. Samson Tai",
+    "honorific": "Dr.",
+    "name": "Samson Tai",
     "title": "IBM Distinguished Engineer and Chief Technology Officer, IBM Hong Kong"
   },
   {
-    "name": "Mr. Ming Yam Wong, SBS, BBS, JP",
+    "honorific": "Mr.",
+    "name": "Ming Yam Wong, SBS, BBS, JP",
     "title": "Honorary Chairman, Hong Kong Electronics & Technologies Association"
   }
 ];

@@ -5,10 +5,12 @@ window.investigators = (() => {
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
   const slug = member => member.name.toLowerCase().replace(/\s+/g, '-');
-  function displayName(member) {
-    if (member.title === 'Dr.') return 'Dr. ' + member.name;
-    if (/\bProfessor\b/.test(member.title)) return 'Prof. ' + member.name;
-    return member.name;
+  function displayName({name, title, honorific}) {
+    // Board members can have a professional title unrelated to their honorific.
+    if (honorific) return honorific + ' ' + name;
+    if (title === 'Dr.') return 'Dr. ' + name;
+    if (/\bProfessor\b/.test(title)) return 'Prof. ' + name;
+    return name;
   }
   const total = n => n + (n === 1 ? ' researcher' : ' researchers');
 

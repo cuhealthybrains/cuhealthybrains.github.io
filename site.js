@@ -203,7 +203,7 @@ if(page==='about'){
   }else{
     investigators.mount($('[data-investigators]'),teamData,'main',savedFilters.discipline,
       discipline=>rememberFilters({discipline}));
-    $('.advisor-list').innerHTML=advisorsData.map(m=>`<article><h3>${esc(m.name)}</h3><p>${esc(m.title)}</p></article>`).join('');
+    $('.advisor-list').innerHTML=advisorsData.map(m=>`<article><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
   }
 }
 function codeLink(r){
@@ -253,7 +253,8 @@ function archive(data,render,singular,plural){
     category.addEventListener('change',update);
   }
   let type='';
-  const normalise=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'").replace(/[—–]/g,'-');
+  const normalise=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/[’‘]/g,"'").replace(/[—–]/g,'-').replace(/\bprof(?:essor)?\.?(?=\s|$)/g,'prof.');
   const locations=new Set(data.flatMap(r=>(r.location||'').split(',').map(place=>normalise(place.trim()))).filter(Boolean));
   const categories=new Set(data.filter(r=>r.category).map(r=>normalise(r.category)));
   const records=data.map(r=>({r,search:normalise([r.title,r.authors,r.text,r.venue,r.doi,r.type,r.date,r.year,
@@ -261,7 +262,9 @@ function archive(data,render,singular,plural){
     r.software?.map(t=>[t.url,t.alternativeUrl,t.title].join(' ')).join(' ')].join(' '))}));
   function update(){
     rememberFilters({query:q.value,year:year.value,category:category?.value,type});
-    const query=normalise(q.value.trim()).replace(/\s+/g,' ');
+    const input=normalise(q.value.trim()).replace(/\s+/g,' ');
+    // Citation author lists omit honorifics.
+    const query=page==='publications'?input.replace(/^(?:prof|dr)\. /,''):input;
     const categoryQuery=categories.has(query);
     const terms=locations.has(query)?[query]:query.split(' ');
     const results=records.filter(({r,search})=>
