@@ -15,36 +15,42 @@
   <script defer src="../data/events.js"></script>
   <script defer src="../event-gallery.js"></script>
   <script defer src="../site.js"></script>
+  <script defer src="../search.js"></script>
 </head>
 <body data-page="event" data-event="digital-health">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap topbar">
-    <a class="brand" href="../index.html"><img src="../assets/mark.svg" width="48" height="45" alt=""><span>Healthy Brain Project</span></a>
+    <a class="brand" href="../index.html" aria-label="Healthy Brain Project home"><img src="../assets/mark.svg" width="48" height="45" alt=""><span>Healthy Brain Project</span></a>
     <nav id="nav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <div class="disclosure team-links">
-        <a class="about-link" href="../about.html">About us</a>
-        <button type="button" class="section-trigger" aria-label="Team sections" aria-controls="about-links" aria-expanded="false"><span data-icon="chevron"></span></button>
+      <a class="home-link" href="../index.html">Home</a>
+      <div class="disclosure section-links">
+        <a class="section-link" href="../about.html">About us</a>
+        <button type="button" class="section-trigger" aria-label="About us sections" aria-controls="about-links" aria-expanded="false"><span data-icon="chevron"></span></button>
         <div class="popup section-popup" id="about-links" hidden>
           <a href="../about.html#investigators">Investigators</a>
           <a href="../about.html#advisors">Advisory board</a>
           <a href="../about.html#universities">Participating universities</a>
+          <a href="../about.html#funding">Project funding</a>
         </div>
       </div>
-      <div class="disclosure">
-        <button class="section-trigger" aria-controls="research-links" aria-expanded="false">Research <span data-icon="chevron"></span></button>
+      <div class="disclosure section-links">
+        <a class="section-link" href="../research.html">Research</a>
+        <button type="button" class="section-trigger" aria-label="Research sections" aria-controls="research-links" aria-expanded="false"><span data-icon="chevron"></span></button>
         <div class="popup section-popup" id="research-links" hidden>
           <a href="../research.html">Research achievements</a>
-          <a href="../technology.html">Community study</a>
           <a href="../index.html#method">How it works</a>
+          <a href="../research.html#applications">Screening apps</a>
+          <a href="../publications.html?code=1">Papers with public code</a>
         </div>
       </div>
       <a href="../publications.html">Publications</a>
-      <a href="../events.html" aria-current="page">Events</a>
+      <a href="../technology.html">Community study</a>
+      <a href="../events.html" aria-current="location">Events</a>
       <a href="../awards.html">Awards</a>
       <a class="btn compact" href="../contact.html"><span data-icon="mail"></span>Contact</a>
     </nav>
+    <button type="button" class="open-search" aria-label="Search the site" title="Search the site" aria-haspopup="dialog" hidden><span data-icon="search"></span></button>
     <div class="disclosure theme-area">
       <button class="theme-trigger" aria-label="Themes" aria-expanded="false" aria-controls="theme-panel" title="Choose a layout theme"><span data-icon="palette"></span><span>Themes</span></button>
       <div class="popup theme-panel" id="theme-panel" role="group" aria-label="Layout theme" hidden>
@@ -75,7 +81,7 @@
     <div class="foot-grid">
       <div><a class="brand" href="../index.html"><img src="../assets/mark.svg" width="48" height="45" alt=""><span>Healthy Brain Project</span></a><p>Research into speech, artificial intelligence and cognitive health in Hong Kong.</p></div>
       <div><h2>Project</h2><a href="../about.html">About us</a><a href="../research.html">Research achievements</a><a href="../publications.html">Publications</a><a href="../technology.html">Community study</a></div>
-      <div><h2>Connect</h2><a href="../events.html" aria-current="page">Events &amp; workshops</a><a href="../awards.html">Awards</a><a href="../contact.html">Contact us</a><a href="../sitemap.html">Site map</a></div>
+      <div><h2>Connect</h2><a href="../events.html" aria-current="location">Events &amp; workshops</a><a href="../awards.html">Awards</a><a href="../contact.html">Contact us</a><a href="../sitemap.html">Site map</a></div>
       <div><h2>Project contact</h2><address><strong>Prof. Helen Meng</strong><br>Room 607, William M.W. Mong Engineering Building<br>The Chinese University of Hong Kong</address><a href="tel:+85239438327">+852 3943 8327</a><a href="mailto:hmmeng@se.cuhk.edu.hk">hmmeng@se.cuhk.edu.hk</a></div>
     </div>
     <div class="foot-base"><span>© 2026 Healthy Brain Project</span><a href="#main">Back to top</a></div>

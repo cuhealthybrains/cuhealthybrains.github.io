@@ -4,7 +4,7 @@
 window.investigators = (() => {
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
-  const slug = member => member.name.toLowerCase().replace(/\s+/g, '-');
+  const slug = member => member.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function displayName({name, title, honorific}) {
     // Board members can have a professional title unrelated to their honorific.
     if (honorific) return honorific + ' ' + name;

@@ -49,6 +49,7 @@ const ext = (url,label,cls='under') => `<a class="${cls}" href="${esc(url)}" tar
 const menu=$('.toggle'), nav=$('#nav');
 const triggers=$$('.disclosure>button');
 function setOpen(btn,open) {
+  if (btn.getAttribute('aria-expanded')===String(open)) return;
   btn.setAttribute('aria-expanded',String(open));
   if(btn===menu){
     nav.classList.toggle('open',open);
@@ -64,6 +65,15 @@ function closeAll() { [menu,...triggers].forEach(btn=>setOpen(btn,false)); }
   if(btn.matches('.theme-trigger'))setOpen(menu,false);
   setOpen(btn,open);
 }));
+for (const btn of triggers) {
+  btn.addEventListener('keydown', e => {
+    if (e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+    e.preventDefault();
+    setOpen(btn,true);
+    const choices=$$('a,button',document.getElementById(btn.getAttribute('aria-controls')));
+    choices[e.key==='ArrowUp' ? choices.length-1 : 0]?.focus();
+  });
+}
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   const btn=triggers.find(b=>b.getAttribute('aria-expanded')==='true')|| (nav.classList.contains('open')&&menu);
@@ -74,16 +84,32 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('focusin',e=>{
   if (!e.target.closest('.site-head'))closeAll();
-  else triggers.forEach(b=>{if(!b.parentElement.contains(e.target))setOpen(b,false);});
+  else {
+    if(!nav.contains(e.target) && e.target!==menu) setOpen(menu,false);
+    triggers.forEach(b=>{if(!b.parentElement.contains(e.target))setOpen(b,false);});
+  }
 });
-matchMedia('(max-width:1000px)').addEventListener('change',closeAll);
+const collapsedNav=matchMedia('(max-width:1120px)');
+function orderMenu(){
+  const focusInNav=nav.contains(document.activeElement);
+  closeAll();
+  if (collapsedNav.matches) {
+    menu.after(nav);
+    if (focusInNav) menu.focus({preventScroll:true});
+  } else {
+    $('.open-search').before(nav);
+    if (document.activeElement===menu) $('.section-link',nav).focus({preventScroll:true});
+  }
+}
+orderMenu();
+collapsedNav.addEventListener('change',orderMenu);
 
 // File URLs may use per-document storage. Pass the selection between pages there.
-function themeState() {
+function themeState(root=document) {
   const name=document.documentElement.dataset.theme;
-  $$('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===name)));
+  $$('[data-choice]',root).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===name)));
   if(location.protocol==='file:'){
-    $$('a[href*=".html"]').forEach(a=>{
+    $$('a[href*=".html"]',root).forEach(a=>{
       const u=new URL(a.href);
       if(u.protocol==='file:'){u.searchParams.set('theme',name);a.href=u.href;}
     });
@@ -189,7 +215,7 @@ if(page==='about'){
   }else{
     investigators.mount($('[data-investigators]'),teamData,'main',catalogue.readFilters().discipline,
       discipline=>catalogue.saveFilters({discipline}));
-    $('.advisor-list').innerHTML=advisorsData.map(m=>`<article><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
+    $('.advisor-list').innerHTML=advisorsData.map(m=>`<article id="advisor-${investigators.slug(m)}"><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
   }
 }
 function codeLink(r){
@@ -208,10 +234,11 @@ if(page==='research'){
 }
 if(page==='technology') $('[data-trial]').href=trialData.url;
 if(page==='awards'){
-  $('.award-list').innerHTML=awardsData.map(a=>`<article class="award">
-     <div class="award-art">${icon('medal')}<span>${a.year}</span></div>
-     <div><time class="minor">${esc(a.date)}</time><h2>${esc(a.title)}</h2>
-     <p><strong>${esc(a.recipients)}</strong></p>${a.text?'<p>'+esc(a.text)+'</p>':''}</div>
+  $('.award-list').innerHTML=awardsData.map(a=>`<article class="award" id="${esc(a.id)}">
+     <div class="award-art" aria-hidden="true">${icon('medal')}<span>${a.year}</span></div>
+     <div><div class="minor">${esc(a.date)}</div><h2>${esc(a.title)}</h2>
+     <p><strong>${esc(a.recipients)}</strong></p>${a.text?'<p>'+esc(a.text)+'</p>':''}
+     <div class="sources">${(a.links||[]).map(link=>'<a class="under" href="'+esc(link.url)+'">'+esc(link.label)+'</a>').join('')}</div></div>
     </article>`).join('');
 }
 if(page==='event'){

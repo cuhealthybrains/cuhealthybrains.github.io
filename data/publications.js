@@ -35,12 +35,13 @@ window.publicationsData = [
     "id": "2026-04-kang",
     "title": "Agentic Cognitive Profiling: Realigning Automated Alzheimer's Disease Detection with Clinical Construct Validity",
     "authors": "Jiawen Kang, Kun Li, Dongrui Han, Jinchao Li, Junan Li, Lingwei Meng, Xixin Wu and Helen Meng",
-    "venue": "Proceedings of the International Conference on Cognitive Infocommunications, Hong Kong, China, 12-15 October 2026",
+    "venue": "ICLR 2026 Workshop on Lifelong Agents, Rio de Janeiro, Brazil, April 2026",
+    "archiveVenue": "Proceedings of the International Conference on Cognitive Infocommunications, Hong Kong, China, 12-15 October 2026",
     "year": 2026,
     "type": "Conference",
     "url": "assets/papers/2026-04-kang-agentic-cognitive-profiling-realigning-automated-alzheimer.pdf",
     "doi": "",
-    "version": "Lifelong Agent workshop at ICLR 2026"
+    "version": "Workshop version"
   },
   {
     "id": "2026-05-hu",
@@ -638,7 +639,7 @@ window.publicationsData = [
     "id": "2026-64-hu",
     "title": "The speculative future of conversational AI for neurocognitive disorder screening: a multi-stakeholder perspective",
     "authors": "Jiaxiong Hu, Ruowen Niu, Qiuxin Du, Chenzhuo Xiang, Yirui Zuo, Jihong Jeung and Xiaojuan Ma",
-    "venue": "International Journal of Human-Computer Studies, vol. 216 (103892)",
+    "venue": "International Journal of Human-Computer Studies, vol. 216, article 103892, November 2026",
     "year": 2026,
     "type": "Journal",
     "url": "assets/papers/2026-64-hu-the-speculative-future-of-conversational-ai.pdf",

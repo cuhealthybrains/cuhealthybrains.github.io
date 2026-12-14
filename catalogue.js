@@ -17,7 +17,7 @@ window.catalogue = (() => {
   function keywords(record, aliases = []) {
     const r = record;
     return normalise([r.title, r.authors, r.venue, r.type, r.doi, r.year, r.originalTitle, r.chineseTitle,
-      r.summary, r.text, r.location, r.activity, r.category, r.format, r.date, r.version,
+      r.summary, r.text, r.location, r.activity, r.category, r.format, r.date, r.version, r.archiveVenue,
       ...aliases, ...(r.software || []).flatMap(t => [t.url,t.alternativeUrl,t.title])].join(' '));
   }
   function isMatch(index, input) {

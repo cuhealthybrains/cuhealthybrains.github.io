@@ -16,11 +16,11 @@
 
   function paperCard(p) {
     const pdf = p.url.endsWith('.pdf');
-    const label = p.version ? 'Workshop version (PDF)' : pdf ? 'Open PDF' : 'View paper';
+    const label = p.version ? esc(p.version)+' (PDF)' : pdf ? 'Open PDF' : 'View paper';
     const doi = p.doi ? ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi)) : '';
     const preprint = p.preprint ? ext(p.preprint,'Author preprint') : '';
     const note = p.copyOf ? 'Second archive copy of the same paper.' :
-      p.version ? 'The linked PDF is the ' + p.version + ' version.' : '';
+      p.archiveVenue ? 'This citation follows the linked workshop paper. The project archive also lists the work at the International Conference on Cognitive Infocommunications in October 2026.' : '';
     return `<article class="paper" id="paper-${esc(p.id)}" tabindex="-1">
       <div class="paper-meta"><b>${p.year}</b><span>${esc(p.type)}</span></div>
       <div>
