@@ -123,7 +123,17 @@
     }
   }
   typeButtons.forEach(b => b.addEventListener('click', () => { type=b.dataset.type; update(); }));
-  views.forEach(b => b.addEventListener('click', () => { preference=b.dataset.view; update(); }));
+  views.forEach(button => button.addEventListener('click', () => {
+    // Card heights change substantially. Anchor the switch to the row the
+    // reader was viewing, so a 2023 entry does not jump to the 2025 records.
+    const pinned = form.getBoundingClientRect().bottom <= 0;
+    const middle = ($('.result-bar').getBoundingClientRect().bottom + innerHeight) / 2;
+    const anchor = pinned && button.getAttribute('aria-pressed') !== 'true' &&
+      records.find(r => !r.node.hidden && r.node.getBoundingClientRect().bottom >= middle);
+    preference = button.dataset.view;
+    update();
+    if (anchor) anchor.node.scrollIntoView({block:'center',behavior:'instant'});
+  }));
   if (!isPaper) phone.addEventListener('change',()=>{if(!preference)update(false);});
   authorTag?.addEventListener('click', () => { member=null; update(); query.focus(); });
   form.addEventListener('submit', e => { e.preventDefault(); update(); });
@@ -141,6 +151,33 @@
 
   form.hidden=false;
   $('.result-bar').hidden=false;
+  // Long lists can span dozens of screens. Keep a route back to the form
+  // without showing a second search field or covering the records.
+  if ('IntersectionObserver' in window) {
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'filter-return under';
+    back.innerHTML = '<span aria-hidden="true">↑ </span>Filters';
+    back.setAttribute('aria-label','Back to filters');
+    back.hidden = true;
+    $('.count').after(back);
+    form.tabIndex = -1;
+    let pastForm = false;
+    function sync() {
+      back.hidden = !pastForm && document.activeElement !== back;
+    }
+    const watch = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      pastForm = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      sync();
+    });
+    watch.observe(form);
+    back.addEventListener('blur',sync);
+    back.addEventListener('click',()=>{
+      form.focus({preventScroll:true});
+      form.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  }
   restore(catalogue.readFilters());
   catalogue.onRestore(restore);
   if (isPaper) {
