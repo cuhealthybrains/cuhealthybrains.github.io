@@ -123,4 +123,10 @@ dialog.eg-dialog{inset:0;margin:0;padding:62px 76px 60px;width:100%;height:100%;
 }
 @media(max-width:380px){.eg-title svg{display:none}.eg-title{font-size:.94rem}}
 @media(prefers-reduced-motion:reduce){.eg-expand{transition:none}}
-@media print{.event-layout{display:block}.eg-toolbar,.eg-expand,.eg-dialog{display:none}.eg-strip{flex-wrap:wrap;overflow:visible}.eg-stage{margin:20px 0}}
+@media print{
+  .event-layout{display:block}
+  .eg-bar,.eg-expand,.eg-dialog,.eg-video,.eg-transcript [download],.eg-time{display:none!important}
+  .eg-stage{margin:12pt auto;height:auto;max-width:120mm;aspect-ratio:auto;break-inside:avoid}
+  .eg-stage img{position:static;max-height:68mm;width:100%;object-fit:contain}
+  .eg-chapter{display:block}
+}

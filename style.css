@@ -370,7 +370,6 @@ body:has(.site-search[open]){overflow:hidden}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
 }
-@media print{.site-head,.footer,.tools,.options,.btn,.skip{display:none!important}.reveal{opacity:1!important}.paper{break-inside:avoid}}
 /* Project pages */
 .mast{position:relative;isolation:isolate;background:linear-gradient(105deg,var(--soft),var(--mist));padding-block:clamp(49px,5vw,80px);overflow:hidden}
 .mast-waves{z-index:-1;position:absolute;color:var(--teal);width:100%;height:120%;bottom:0;right:0;opacity:.2;mask-image:linear-gradient(90deg,transparent 40%,#000)}
@@ -657,4 +656,58 @@ html:not(.js) .hero-text .btn{width:auto}
 html:not(.js) .step-display{gap:8px}
 @media(max-width:1120px){
  html:not(.js) #nav{width:100%;margin:0}
+}
+
+/* Print the selected records and expanded explanations. Keep the reading
+   order and project contact, without depending on printed backgrounds. */
+@media print{
+ @page{margin:16mm}
+ html{font-size:10.5pt}
+ body,body *{color:#102a43!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+ body{overflow:visible!important}
+ .site-head,html:not(.js) .site-head{position:static;height:auto;padding:0 0 9pt;border-bottom:1px solid #aaa}
+ .topbar>:not(.brand),html:not(.js) .topbar #nav,.skip,.popup,dialog,.tools,.options,.btn,.steps,.diagram,.page-links,.study-index,.icon,.sound,.hero-waves,.mast-waves,.hero-art,.why-photo,.story-nav,.connect,.profile-hint,.people-back,.contact-options,.foot-base,.foot-grid>div:not(:last-child),[data-page=contact] .footer{display:none!important}
+ .topbar .brand{width:auto;max-width:none;font-size:14pt}
+ .topbar .brand img{width:28pt;height:27pt;filter:none!important}
+ .wrap{width:100%}
+ .section,.mast,.hero-grid,.community-band,.updates .wrap,.milestone,.footer{padding-block:12pt!important;min-height:0}
+ .hero-grid,.why,.method,.step-display,.milestone,.trial,.profile-work,.updates .wrap,.foot-grid,.contact-grid{display:block!important}
+ .hero h1 br,.trial-image,.contact-grid>img,.feature-icon,.event-story>.under,.eg-video-link{display:none!important}
+ .hero-text,.hero-text p,.mast p,.hero h1,.mast h1{max-width:none!important;text-align:left!important}
+ .hero .eyebrow,.mast .eyebrow{justify-content:start!important}
+ .hero-text .actions,.section-head>.under,.milestone details:not([open]),.event-record:not([open]),.eg-transcript:not([open]){display:none}
+ body h1{font-size:22pt!important;letter-spacing:-.02em!important;line-height:1.16!important}
+ body h2{font-size:16pt!important}
+ body h3,.person-copy .person-name{font-size:12pt!important}
+ .eyebrow{margin-bottom:4pt}
+ .section-head,.partner-row,.footer .wrap,.people-directory,.discipline-heading{margin:0 0 8pt}
+ .step-display{min-height:0;padding:0}
+ .step-display article[hidden]{display:block!important}
+ .step-display article,.feature,.study-activity,.update,.milestone,.paper,.event-card,.award,.person-card,.advisor-list article,.contact-box,.eg-chapter,.footer{break-inside:avoid}
+ .step-display article{padding-top:14pt}
+ .step-display .under,.milestone .study-link{margin-top:4pt;min-height:0}
+ .milestone figure{margin:8pt auto 0;max-width:90mm}
+ .milestone .photo img{max-height:55mm;object-fit:contain}
+ .event-grid,.study-dates,.three,.people-grid{display:block!important}
+ .event-grid .event-card:not([hidden]),.community-log .study-activity{display:grid!important;grid-template-columns:32mm 1fr!important;gap:3pt 12pt;padding:9pt 0!important;border:0;border-top:1px solid #aaa}
+ .event-grid .event-card>div{display:block!important;padding:0}
+ .event-grid .event-card .event-zh{margin:3pt 0}
+ .community-log .study-activity>:not(.event-preview){grid-column:2!important}
+ .community-band .study-activity{display:block;padding:5pt 0;border:0}
+ .community-log .study-activity .study-summary{margin:0}
+ .event-card .event-preview,.community-log .study-activity .event-preview{aspect-ratio:1.5!important;margin:0;grid-row:1/6!important}
+ .event-grid .event-card .event-when{display:flex;flex-wrap:wrap;flex-direction:row;text-align:left;gap:6pt;margin-top:4pt}
+ .event-card h2{font-size:13pt!important;margin:4pt 0 0}
+ .paper,.advisor-list article{display:block;padding-block:11pt}
+ .paper .paper-meta{flex-direction:row;align-items:baseline;gap:6pt;margin-bottom:4pt}
+ .paper .sources{margin-top:5pt}
+ .paper .sources>a:not([href^="https://doi.org/"]),.paper .sources details{display:none}
+ .paper .sources>a[href^="https://doi.org/"]{min-height:0;padding:0}
+ .people-grid .person-card{padding:8pt 0;grid-template-columns:21mm 1fr}
+ .people-grid .person-photo{width:21mm;height:21mm}
+ .person-copy p{margin-top:2pt}
+ .footer{margin-top:16pt;border-top:1px solid #aaa}
+ .foot-grid>div:last-child{gap:2pt}
+ .foot-grid h2{font-size:11pt!important;margin:0}
+ .foot-grid a{font-weight:620}
 }
