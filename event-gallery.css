@@ -1,0 +1,92 @@
+/* A fixed frame keeps the list in place as each preview loads. */
+.event-preview{
+  display:block;position:relative;overflow:hidden;isolation:isolate;
+  width:100%;aspect-ratio:1.6;border-radius:9px;
+  background:var(--soft,var(--wash,#edf1ea));color:var(--green,var(--dark,#156c62))
+}
+.event-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.event-preview.preview-document img{object-fit:contain}
+.event-preview.preview-illustration{display:grid;place-items:center;background:var(--mist,var(--wash,#e3f0e9))}
+.event-preview.preview-illustration svg{width:49%;height:72%;stroke-width:2.5}
+.preview-count{position:absolute;bottom:7px;right:7px;padding:3px 8px;border-radius:5px;background:#071e2cd9;color:#fff;font:550 .75rem/1.45 Inter,Arial,sans-serif;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .event-preview:not(.preview-document) img{transition:transform .27s ease}
+  a:is(:hover,:focus-visible) .event-preview:not(.preview-document) img{transform:scale(1.035)}
+}
+/* Event detail pages */
+.event-layout{
+  --eg-green:var(--teal,var(--green,#007e76));
+  --eg-rule:var(--line,var(--rule,#dce7e8));
+  --eg-light:var(--soft,#f0f6f5);
+  --eg-round:var(--r,12px);
+  display:grid;grid-template-columns:minmax(0, .76fr) minmax(0,1.24fr);
+  gap:clamp(26px,3vw,42px) clamp(30px,4.5vw,75px);align-items:center;
+  margin:clamp(25px,2.6vw,42px) 0 0;
+}
+.event-layout>*{min-width:0}
+.event-layout .event-copy{margin:0;overflow-wrap:anywhere}
+.event-layout .event-copy h1{font-size:clamp(1.95rem,2.72vw,2.75rem);line-height:1.16;letter-spacing:-.035em;text-wrap:pretty;max-width:none;margin:18px 0}
+.event-layout.long-title .event-copy h1{font-size:clamp(1.63rem,2.13vw,2.19rem)}
+.event-layout #story{font-size:1.025rem}
+.event-layout .eg-video,.eg-stage{width:100%;border-radius:var(--eg-round);overflow:hidden}
+.eg-video{display:block;aspect-ratio:16/9;background:#102a43}
+.eg-video-link{display:inline-block;margin-top:16px;font-weight:600;text-decoration:underline}
+.eg-stage{display:grid;place-items:center;position:relative;cursor:zoom-in;touch-action:pan-y pinch-zoom;background:var(--eg-light)}
+.eg-stage img{width:100%;max-height:min(620px,68vh);object-fit:contain}
+.eg-multiple .eg-stage img{aspect-ratio:1.5}
+.eg-expand{position:absolute;right:14px;bottom:14px;width:44px;height:44px;background:#102a43dc;color:white;border-radius:50%;display:grid;place-items:center;transition:background .18s}
+.eg-stage:hover .eg-expand{background:var(--eg-green)}
+.eg-control svg,.eg-expand svg,.eg-title svg{height:21px;width:21px}
+.eg-toolbar,.eg-title{display:flex;align-items:center;gap:10px}
+.eg-bar{grid-column:1/-1;min-width:0;border-top:1px solid var(--eg-rule);padding-top:18px}
+.eg-toolbar{margin-bottom:14px}
+.eg-title{font:650 1.12rem/1.4 var(--font,Inter,Arial,sans-serif);letter-spacing:-.025em;color:var(--ink)}
+.eg-title svg{color:var(--eg-green);width:23px;height:23px}
+.eg-status{font:600 .95rem/1.3 var(--font,Inter,Arial,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:.025em}
+.eg-toolbar .eg-status{margin-left:auto;margin-right:10px;color:var(--muted,#39554e)}
+.eg-control{width:44px;height:44px;min-height:44px;display:inline-grid;place-items:center;border-radius:50%;border:1px solid var(--eg-rule);color:var(--ink);background:var(--card,white)}
+.eg-control:hover{background:var(--eg-light);border-color:var(--eg-green)}
+.eg-strip{position:relative;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;padding:1px 0 12px;scrollbar-width:auto;scrollbar-color:var(--eg-green) var(--eg-light)}
+.eg-strip::-webkit-scrollbar{height:10px}
+.eg-strip::-webkit-scrollbar-track{background:var(--eg-light);border-radius:8px}
+.eg-strip::-webkit-scrollbar-thumb{border-radius:8px;background:var(--eg-green)}
+.eg-thumbnail{flex:0 0 clamp(100px,10vw,148px);aspect-ratio:1.46;position:relative;border:2px solid transparent;padding:3px;border-radius:10px;overflow:hidden;display:block}
+.eg-thumbnail img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:5px}
+.eg-thumbnail:hover{border-color:var(--eg-rule)}
+.eg-thumbnail[aria-current]{border-color:var(--eg-green);background:white}
+.eg-thumbnail:focus-visible{outline:3px solid #cc7000;outline-offset:-4px}
+body:has(.eg-dialog[open]){overflow:hidden}
+dialog.eg-dialog{inset:0;margin:0;padding:62px 76px 60px;width:100%;height:100%;max-height:none;max-width:none;position:fixed;overflow:hidden;background:#061522fa;color:white;border:0;animation:none}
+.eg-dialog::backdrop{background:#071625}
+.eg-dialog[open]{display:flex;align-items:center;justify-content:center}
+.eg-dialog .eg-full{width:auto;height:auto;min-width:min(100%,1080px);max-width:100%;max-height:100%;object-fit:contain;touch-action:pan-y pinch-zoom}
+.eg-dialog .eg-control{position:absolute;border-color:#ffffff60;background:#ffffff10;color:white}
+.eg-dialog .eg-control:hover{background:#ffffff38}
+.eg-dialog .eg-prev{left:16px}
+.eg-dialog .eg-next{right:16px}
+.eg-dialog .eg-close{top:12px;right:16px}
+.eg-dialog .eg-status{position:absolute;bottom:21px;left:50%;transform:translateX(-50%)}
+@media(max-width:1000px){
+  .event-layout{grid-template-columns:minmax(0, .95fr) minmax(0,1.05fr);column-gap:25px}
+  .event-layout .event-copy h1{font-size:clamp(1.62rem,3.18vw,2rem)}
+  .event-layout.long-title .event-copy h1{font-size:1.46rem}
+  .event-layout #story{font-size:1rem}
+}
+@media(max-width:800px){
+  .event-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+  .event-layout .event-copy h1{font-size:clamp(1.6rem,5.3vw,2.15rem);margin:12px 0 14px}
+  .event-layout.long-title .event-copy h1{font-size:clamp(1.35rem,4.7vw,1.8rem)}
+  .eg-title{font-size:1rem;gap:7px}
+  .eg-bar{padding-top:12px}
+  .eg-toolbar{gap:6px;margin-bottom:9px}
+  .eg-toolbar .eg-status{font-size:.85rem;margin-right:4px}
+  .eg-strip{gap:5px}
+  .eg-thumbnail{flex-basis:clamp(94px,23vw,125px)}
+  .eg-expand{bottom:8px;right:8px;width:36px;height:36px}
+  dialog.eg-dialog{padding:62px 0 80px}
+  .eg-dialog .eg-prev,.eg-dialog .eg-next{bottom:12px}
+  .eg-dialog .eg-status{bottom:24px}
+}
+@media(max-width:380px){.eg-title svg{display:none}.eg-title{font-size:.94rem}}
+@media(prefers-reduced-motion:reduce){.eg-expand{transition:none}}
+@media print{.event-layout{display:block}.eg-toolbar,.eg-expand,.eg-dialog{display:none}.eg-strip{flex-wrap:wrap;overflow:visible}.eg-stage{margin:20px 0}}

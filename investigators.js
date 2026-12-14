@@ -1,0 +1,111 @@
+'use strict';
+
+// Both editions use classic scripts so the directory works directly from disk.
+window.investigators = (() => {
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, char =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+  const slug = member => member.name.toLowerCase().replace(/\s+/g, '-');
+  const name = member => member.title === 'Dr.' ? 'Dr. ' + member.name : member.name;
+  const total = n => n + (n === 1 ? ' researcher' : ' researchers');
+
+  function portrait(member) {
+    return `<img class="person-photo" width="120" height="120" decoding="async"
+      src="${safe(member.image)}" alt="Portrait of ${safe(member.name)}"
+      style="object-position:${safe(member.portraitPosition || '50% 25%')}">`;
+  }
+
+  function identity(member, heading, href) {
+    const label = safe(name(member));
+    return `<${heading} class="person-name"${href ? '' : ' tabindex="-1"'}>${href ? `<a href="${safe(href)}">${label}</a>` : label}</${heading}>
+      ${member.role ? `<span class="person-role">${safe(member.role)}</span>` : ''}
+      ${member.title === 'Dr.' ? '' : `<p class="person-title">${safe(member.title)}</p>`}
+      <p class="person-university">${safe(member.university)}</p>`;
+  }
+
+  function facts(member) {
+    return `<dl class="person-facts">
+      <dt>Department</dt><dd>${safe(member.department)}</dd>
+      <dt>Research discipline</dt><dd>${safe(member.discipline)}</dd>
+    </dl>`;
+  }
+
+  function card(member, index, edition) {
+    const href = edition === 'stories' ? '#person/' + index : 'about.html?person=' + encodeURIComponent(slug(member));
+    return `<article class="person-card">
+      ${portrait(member)}
+      <div class="person-copy">
+        ${identity(member, edition === 'stories' ? 'h3' : 'h4', href)}
+        <details class="person-more">
+          <summary><span class="show-person">View details</span><span class="hide-person">Hide details</span>
+            <span class="person-sr"> for ${safe(member.name)}</span><span class="person-toggle" aria-hidden="true"></span>
+          </summary>
+          ${facts(member)}
+        </details>
+      </div>
+    </article>`;
+  }
+
+  function mount(root, data, edition, active = '') {
+    const groups = [...new Set(data.map(member => member.discipline))];
+    const heading = edition === 'stories' ? 'h2' : 'h3';
+    const labels = ['All disciplines', ...groups];
+    const buttons = edition === 'main' ? `<div class="options investigator-buttons" role="group" aria-label="Filter by discipline">
+      ${labels.map(label => `<button type="button">${safe(label)}</button>`).join('')}</div>` : '';
+    root.classList.add('people-directory');
+    root.innerHTML = `<div class="people-controls">
+        ${buttons}
+        <select id="discipline" aria-label="Research discipline">
+          ${labels.map((label,n) => `<option value="${n ? n - 1 : ''}">${safe(label)}</option>`).join('')}
+        </select>
+        <p class="people-count" role="status"></p>
+      </div>
+      ${groups.map((discipline,i) => {
+        const members = data.filter(member => member.discipline === discipline);
+        return `<section class="discipline-group" aria-labelledby="discipline-${i}">
+          <div class="discipline-heading">
+            <${heading} id="discipline-${i}">${safe(discipline)}</${heading}>
+            <span>${total(members.length)}</span>
+          </div>
+          <div class="people-grid">${members.map(member => card(member, data.indexOf(member), edition)).join('')}</div>
+        </section>`;
+      }).join('')}`;
+
+    const select = root.querySelector('select');
+    const filters = root.querySelectorAll('button');
+    const sections = root.querySelectorAll('.discipline-group');
+    const status = root.querySelector('.people-count');
+    function filter(value) {
+      select.value = value;
+      filters.forEach((button,i) => button.setAttribute('aria-pressed', String(i === select.selectedIndex)));
+      let count = 0;
+      sections.forEach((section,i) => {
+        section.hidden = value !== '' && i !== Number(value);
+        if (!section.hidden) count += section.querySelectorAll('article').length;
+      });
+      // In a single section its visible heading already includes the count.
+      status.classList.toggle('person-sr', value !== '');
+      status.textContent = total(count) + (value === '' ? ' across ' + groups.length + ' disciplines' : '');
+    }
+    filters.forEach((button,i) => button.addEventListener('click', () => filter(select.options[i].value)));
+    select.addEventListener('change', () => filter(select.value));
+    filter(groups[active] ? String(active) : '');
+  }
+
+  function profile(member, returnURL, contactURL) {
+    const links = [
+      member.projectContact && contactURL && `<a href="${safe(contactURL)}">Project contact details</a>`,
+      member.profileUrl && `<a href="${safe(member.profileUrl)}" target="_blank" rel="noopener">CUHK profile <span aria-hidden="true">↗</span></a>`
+    ].filter(Boolean);
+    return `<article class="individual-person">
+      <a class="people-back" href="${safe(returnURL)}"><span aria-hidden="true">← </span>All researchers</a>
+      <div class="person-card">
+        ${portrait(member)}
+        <div class="person-copy">
+          ${identity(member, 'h1')}${facts(member)}
+          ${links.length ? `<div class="person-links">${links.join('')}</div>` : ''}
+        </div>
+      </div>
+    </article>`;
+  }
+  return { mount, profile, slug };
+})();

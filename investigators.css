@@ -1,0 +1,125 @@
+/* Shared portrait directory. Keep the surrounding edition's type and colours. */
+.people-directory,.individual-person{
+  --people-accent:var(--green,var(--accent,#007e76));
+  --people-muted:var(--muted,#4a615a);
+  --people-rule:var(--line,var(--rule,#dce7e8));
+  --portrait:120px;
+  color:var(--ink);
+}
+.people-directory{margin-bottom:clamp(44px,5vw,80px)}
+#investigators .people-directory{margin:26px 0 0}
+.people-controls{display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px;margin-bottom:32px}
+.people-controls .investigator-buttons{gap:7px}
+.people-controls .investigator-buttons button{padding-inline:13px;font-size:.91rem}
+.people-controls select{
+  max-width:100%;min-width:0;min-height:48px;cursor:pointer;
+  color:var(--ink);background-color:var(--card,white);font:inherit;
+  border:1px solid var(--people-muted);border-radius:var(--rb,6px);padding:10px 14px
+}
+.people-count{margin:0;font-size:.945rem;color:var(--people-muted)}
+.discipline-group[hidden]{display:none}
+.discipline-group:not([hidden])+.discipline-group{margin-top:clamp(34px,4vw,58px)}
+.discipline-heading{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;
+  gap:8px 22px;padding-bottom:14px;border-bottom:1px solid #80bdb5;
+  border-color:color-mix(in srgb,var(--people-accent) 54%,var(--people-rule))
+}
+.discipline-heading :is(h2,h3){
+  font-size:clamp(1.48rem,2.05vw,1.94rem);line-height:1.22;letter-spacing:-.032em;
+  margin:0;color:var(--ink)
+}
+.discipline-heading span{color:var(--people-accent);font-size:.93rem;line-height:1.5;font-weight:580;white-space:nowrap}
+.people-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:clamp(32px,5vw,76px);align-items:start
+}
+.person-card{
+  display:grid;grid-template-columns:var(--portrait) minmax(0,1fr);
+  gap:clamp(20px,2vw,30px);align-items:start;padding:30px 0 22px
+}
+.people-grid>.person-card:nth-child(n+3){border-top:1px solid var(--people-rule)}
+.people-grid>.person-card:only-child{grid-column:1/-1}
+.person-photo{
+  width:var(--portrait);height:var(--portrait);object-fit:cover;display:block;
+  border-radius:14px;background:var(--soft,var(--wash,#f0f5ef))
+}
+.person-copy{min-width:0;overflow-wrap:anywhere}
+.person-copy .person-name{
+  font-family:var(--heading,Inter,Arial,sans-serif);font-weight:var(--weight,650);
+  font-size:clamp(1.28rem,1.64vw,1.53rem);line-height:1.2;
+  margin:0;color:var(--ink);letter-spacing:-.031em;text-wrap:pretty
+}
+[data-theme=academic] .person-name,[data-theme=hong-kong] .person-name{font-family:Georgia,serif;font-weight:500}
+.person-name a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.16em;color:var(--people-accent)}
+.person-role{
+  display:table;margin:7px 0 0;background:var(--mist,var(--wash,#e2f1e9));
+  color:var(--dark,var(--people-accent));font-weight:620;
+  font-size:.8rem;line-height:1.45;border-radius:5px;padding:3px 8px
+}
+.person-copy p{font-size:.955rem;line-height:1.5;margin:7px 0 0}
+.person-copy .person-title{font-weight:540;color:var(--text,var(--ink))}
+.person-copy .person-university{margin-top:5px;color:var(--people-muted)}
+.person-copy .person-more{margin:4px 0 0}
+.person-more summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:9px;width:fit-content;
+  min-height:44px;padding:5px 0;color:var(--people-accent);font-weight:620;font-size:.93rem;line-height:1.4
+}
+.person-more summary::-webkit-details-marker{display:none}
+.person-toggle{position:relative;width:14px;height:14px;flex:none}
+.person-toggle::before,.person-toggle::after{content:"";position:absolute;inset:6px 0;background:currentColor;border-radius:1px}
+.person-toggle::after{transform:rotate(90deg)}
+.person-more[open] .person-toggle::after{transform:rotate(0)}
+.person-more[open] .show-person,.person-more:not([open]) .hide-person{display:none}
+.person-more summary:hover span:first-child,.person-more summary:hover .hide-person{text-decoration:underline;text-underline-offset:3px}
+.person-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.person-facts{font-size:.94rem;line-height:1.5;border-left:2px solid var(--people-rule);padding:0 0 0 14px;margin:6px 0}
+.person-facts dt{color:var(--people-accent);font-size:.83rem;font-weight:650}
+.person-facts dd{margin:3px 0 0}
+.person-facts dd+dt{margin-top:12px}
+.people-directory :is(button,summary,a,select):focus-visible,.individual-person a:focus-visible{outline:3px solid #a05903;outline-offset:4px}
+.individual-person{max-width:850px}
+.people-back,.person-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--people-accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.person-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px}
+.individual-person .person-card{margin-top:24px;border-top:1px solid var(--people-rule)}
+.individual-person .person-name{max-width:none;font-size:clamp(1.8rem,3vw,2.9rem);text-shadow:none}
+.individual-person .person-facts{margin-top:22px}
+@media(min-width:1180px){
+  .people-controls .investigator-buttons+select{display:none}
+}
+@media(max-width:1179px){
+  .people-controls .investigator-buttons{display:none}
+}
+@media(max-width:1024px){
+  .people-directory,.individual-person{--portrait:96px}
+  .person-card{gap:16px;padding:24px 0 16px}
+  .people-grid{column-gap:26px}
+  .person-copy p,.person-facts{font-size:.91rem}
+  .person-photo{border-radius:12px}
+}
+@media(max-width:759px){
+  .people-directory,.individual-person{--portrait:80px}
+  .people-controls{margin-bottom:26px;gap:12px}
+  .people-controls select{width:100%;font-size:1rem}
+  .people-grid{grid-template-columns:minmax(0,1fr)}
+  .people-grid>.person-card+.person-card{border-top:1px solid var(--people-rule)}
+  .person-card{gap:15px}
+  .discipline-heading{gap:6px 16px;padding-bottom:10px}
+  .discipline-heading :is(h2,h3){font-size:1.4rem}
+  .discipline-heading span{font-size:.875rem}
+  .person-copy .person-name{font-size:1.24rem}
+  .individual-person .person-name{font-size:1.65rem}
+  .person-facts{padding-left:10px}
+}
+@media(max-width:400px){
+  .people-directory .people-controls select{
+    padding-inline:7px;font-size:clamp(.8125rem,4.05vw,1rem);letter-spacing:-.012em
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+  .person-toggle::after{transition:transform .18s ease}
+}
+@media print{
+  .people-controls,.person-more summary{display:none}
+  .person-card{break-inside:avoid}
+  .discipline-heading{break-after:avoid}
+}
