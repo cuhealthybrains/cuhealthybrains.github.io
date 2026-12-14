@@ -62,15 +62,27 @@
 </header>
 <main id="main">
   <header class="mast"><div class="mast-waves" aria-hidden="true"></div>
-    <div class="wrap"><div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>About us</div><h1>Our research team</h1><p>Researchers from three Hong Kong universities bring together expertise in AI, language, psychology, medicine and ageing.</p></div>
+    <div class="wrap team-lead">
+      <div>
+        <div class="eyebrow"><svg viewBox="0 0 34 26" class="sound" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 11v4m5-8v12m5-16v20m5-16v12m5-14v16m5-12v8m5-6v4"/></svg>About us</div>
+        <h1>Our research team</h1>
+        <p>Prof. Helen Meng leads a team of 17 investigators at three Hong Kong universities. Together they study how language, memory and thinking change as people age.</p>
+        <nav class="page-links" aria-label="About the project">
+          <a href="#investigators">Investigators</a>
+          <a href="#advisors">Advisory board</a>
+          <a href="#universities">Universities</a>
+          <a href="#funding">Funding</a>
+        </nav>
+      </div>
+      <img width="1881" height="836" src="assets/illustrations/market.webp" alt="Illustration of a Hong Kong street market like those that inspired the shopping task">
+    </div>
   </header>
-  <section class="wrap section team-intro">
-    <div><div class="eyebrow">Our collaboration</div>
-    <h2>One question, five disciplines</h2><p>Can a conversation help us recognise changes in cognitive health? The team combines clinical assessment with speech research and machine learning to study how people speak, remember and interact.</p>
-    <p>The project focuses on Hong Kong, where linguistic and cultural differences matter when designing a cognitive assessment.</p>
-    <div class="actions"><a class="under" href="#investigators">Investigators</a><a class="under" href="#advisors">Advisory board</a></div></div>
-    <figure><img src="assets/illustrations/market.webp" alt="An illustrated street market in Sheung Wan, Hong Kong" style="aspect-ratio:1.3;object-fit:cover;object-position:100% center"><figcaption>Everyday settings like a Hong Kong market inspire the team’s conversation tasks.</figcaption></figure>
+  <section class="wrap section" id="investigators">
+    <h2>Investigators</h2>
+    <p class="affiliation-note">Roles and affiliations reflect the project team listing. Select a name to see the researcher’s profile.</p>
+    <div data-investigators></div>
   </section>
+  <section class="soft" id="advisors"><div class="wrap section"><h2>Advisory board</h2><div class="advisor-list"></div></div></section>
   <section class="partners" id="universities" aria-label="Participating universities">
   <div class="wrap partner-row">
     <h2>Participating<br> universities</h2>
@@ -79,10 +91,18 @@
     <div class="uni"><img src="assets/logos/hkust.png" width="840" height="300" alt="The Hong Kong University of Science and Technology"></div>
   </div>
 </section>
-  <section class="wrap section" id="investigators"><h2>Investigators</h2>
-    <div data-investigators></div>
+  <section class="wrap section project-funding" id="funding" aria-labelledby="funding-title">
+    <div>
+      <div class="eyebrow">Project funding</div>
+      <h2 id="funding-title">Theme-based Research Scheme</h2>
+      <p>This project received support from the Research Grants Council of Hong Kong in the 2019/20 funding round. The Chinese University of Hong Kong coordinates the collaboration with The Hong Kong Polytechnic University and The Hong Kong University of Science and Technology.</p>
+    </div>
+    <div class="grant">
+      <h3>Project T45-407/19N</h3>
+      <p>Research and Development of Artificial Intelligence in Extraction and Identification of Spoken Language Biomarkers for Screening and Monitoring of Neurocognitive Disorders</p>
+      <a class="under" href="https://www.ugc.edu.hk/eng/rgc/funding_opport/trs/funded_research/trs9_lay_sum.html">Read the project summary at the Research Grants Council <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
-  <section class="soft" id="advisors"><div class="wrap section"><h2>Advisory board</h2><div class="advisor-list"></div></div></section>
 </main>
 <footer class="footer">
   <div class="wrap">

@@ -116,8 +116,9 @@ const eventDate=e=>e.date?`<time datetime="${e.date}">${dateText(e.date)}</time>
 const chineseHeading=e=>e.chineseTitle?`<p class="event-zh" lang="zh-Hant">${esc(e.chineseTitle)}</p>`:'';
 $$('[data-community]').forEach(list=>{
   const compact=page==='index';
-  const activities=eventsData.filter(e=>e.category===communityType && (!compact||e.date))
-    .sort((a,b)=>b.date.localeCompare(a.date));
+  const activities=eventsData.filter(e=>e.category===communityType && (!compact||e.date) &&
+    (!list.dataset.community || e.format===list.dataset.community))
+    .sort((a,b)=>(b.date || '').localeCompare(a.date || ''));
   list.innerHTML=activities.map(e=>`<a class="study-activity" href="events/${e.slug}.html">
     ${compact?icon(e.symbol):eventPreview(e)}${eventDate(e)}
     <h3>${esc(e.title)}</h3>
@@ -205,11 +206,7 @@ if(page==='research'){
     `<p><strong>${esc(manuscript.date)}</strong><br>${esc(manuscript.title)}<br>${esc(manuscript.authors)}</p>
      <div class="sources">${codeLink(manuscript)}</div>`);
 }
-if(page==='technology'){
-  $('.trial').innerHTML=`<div class="trial-image"><img src="assets/illustrations/speech.webp" width="1881" height="836" alt="Illustration of a ferry on Victoria Harbour in Hong Kong"></div>
-   <div><div class="eyebrow">Community pilot</div><h2>Screening outside the clinic</h2><p>The team tested speech-based screening apps in the Jockey Club Charles Kao Brain Health Services mobile vehicle.</p>
-   <div class="actions">${ext(trialData.url,'View the trial on Facebook','btn')}<a class="under" href="research.html#community">Research background</a></div></div>`;
-}
+if(page==='technology') $('[data-trial]').href=trialData.url;
 if(page==='awards'){
   $('.award-list').innerHTML=awardsData.map(a=>`<article class="award">
      <div class="award-art">${icon('medal')}<span>${a.year}</span></div>

@@ -98,7 +98,7 @@ window.investigators = (() => {
     }
     filters.forEach((button,i) => button.addEventListener('click', () => selectDiscipline(select.options[i].value)));
     select.addEventListener('change', () => selectDiscipline(select.value));
-    filter(groups[active] ? String(active) : '');
+    filter(groups.some((_,i) => String(i) === String(active)) ? String(active) : '');
   }
 
   function profile(member, returnURL, contactURL, entries = 0) {
