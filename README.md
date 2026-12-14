@@ -1,0 +1,38 @@
+# Healthy Brain Project
+
+This English-language research site uses static HTML, CSS and classic JavaScript. It includes the project’s fonts, illustrations, photographs, presentation and locally available papers.
+
+## Open the site
+
+Unpack the complete folder before opening [index.html](index.html). Keep `assets`, `data` and `events` beside it. No installation, build step or server is required. External research, video, GitHub and university links need an internet connection.
+
+Use **Themes** in the header to try Professional, Academic, Startup or Healthy. A `theme` query parameter such as `index.html?theme=academic` selects a specific layout. The site stores the selected theme in this browser when possible. Search and filtering run locally.
+
+## Edit content
+
+| Area | Where to edit |
+| --- | --- |
+| Introduction and research | [Home](index.html), [research achievements](research.html) and [community study](technology.html) |
+| Investigators and advisory board | [Team data](data/team.js). Keep names separate from titles. Use `authorNames` only for verified byline variants. |
+| Publications | [Paper data](data/publications.js). Preserve the `id` used in links. Use `copyOf` for another file of the same work, so exports count it once. |
+| Code and community trials | [Transfer data](data/transfer.js). The `paperUrl` value must match the URL of the corresponding publication. |
+| Events | [Event data](data/events.js) and the corresponding page in [events](events/). See below. |
+| Awards | [Award data](data/awards.js). Keep the original `id` for links. Use `startDate` for the date and `date` for the visible wording. |
+| Contact | [Contact page](contact.html), [contact card](assets/helen-meng.vcf), project metadata in `index.html`, shared footers and team data. |
+
+The HTML includes readable copies of the lists, profiles and reports for visitors without scripts. When a record changes, update its HTML copy as well as its data file. Keep introductory text, dates, counts and related links in sync across the homepage and section pages. The header and footer are repeated in each document. Links inside `events/` start with `../` when they point back to the main folder.
+
+### Add an event
+
+1. Copy a similar entry in `data/events.js` and choose a unique, permanent lowercase `slug`. Keep dated events in newest-first order. Leave an unknown date empty. Use `postDate` when a report date differs from the activity date.
+2. Choose an existing category. For `Community study`, use the format `Pilot` or `Showcase`. Include the Traditional Chinese title when supplied.
+3. Place approved images in `assets/events/`. Give each image an accurate description at the same position in `alt`. Smaller `preview`, `stage` and `strip` files are optional. Remove copied paths that do not belong to the new event.
+4. Copy a similar HTML page in `events/`. Match its file name and `data-event` to the slug. Update its title, description, sharing metadata, article, image links and neighbouring event links.
+5. Add the entry to the static [events list](events.html), [site map](sitemap.html) and [XML site map](sitemap.xml). Check the homepage and Community study if relevant.
+
+## Before publishing
+
+- Open a nested event, a researcher, a filtered publication search and a gallery. Test the keyboard, narrow screens and a second theme.
+- Check that paths match the exact case of the files. Upload the complete static folder and retain the font licences. Configure the host to serve WebP, WOFF2, PDF, vCard and MP4 files with their usual media types.
+- The canonical URLs, sharing metadata, project data and XML site map use `https://williamcuse.github.io/tbr-website/`. Replace that base address throughout the HTML and XML when moving to another domain. Retain its trailing slash.
+- Confirm permissions for photographs, presentation materials and paper copies before a new public release.
