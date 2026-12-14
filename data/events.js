@@ -7,7 +7,7 @@ window.eventsData = [
     "slug": "mos-shopping-showcase",
     "title": "Sha Tin Primary Healthcare Day: “AI for Health”",
     "chineseTitle": "沙田基層健康日「AI健康同行」",
-    "category": "Community Study",
+    "category": "Community study",
     "format": "Showcase",
     "date": "2026-10-25",
     "location": "MOSTown, Ma On Shan",
@@ -28,7 +28,7 @@ window.eventsData = [
     "title": "“Brain Health Action”",
     "originalTitle": "“Brain Health Action”: Cognitive Health Screening and Education Programme for Older Adults",
     "chineseTitle": "「健腦行動」長者認知健康篩查及教育計劃",
-    "category": "Community Study",
+    "category": "Community study",
     "format": "Pilot",
     "date": "2026-10-17",
     "location": "Fo Tan",
@@ -48,11 +48,11 @@ window.eventsData = [
     "slug": "macau-demo",
     "title": "Older Adults’ Health Check Day 2026",
     "chineseTitle": "長者健康檢查日2026",
-    "category": "Community Study",
-    "format": "Demonstration",
+    "category": "Community study",
+    "format": "Showcase",
     "date": "2026-09-26",
     "location": "Macau",
-    "activity": "Macau demo event",
+    "activity": "Macau showcase",
     "symbol": "demo",
     "summary": "The team helped older adults complete cognitive screening at Green Poplar in Macau.",
     "text": "The team ran a cognitive screening station at Green Poplar (綠楊花園休憩區) in Macau as part of a community health event supported by the Macau Alzheimer’s Disease Association (MADA). The team helped local older adults complete the screening and raised awareness of cognitive health.",
@@ -67,8 +67,8 @@ window.eventsData = [
   {
     "slug": "cuhk-beat-service",
     "title": "CUHK BEAT Service — Mobile Outreach",
-    "category": "Community Study",
-    "format": "Outreach",
+    "category": "Community study",
+    "format": "Pilot",
     "date": "",
     "symbol": "truck",
     "text": "The team supported cognitive screening through the CUHK BEAT Service mobile truck, bringing screening services directly to local communities.",
@@ -264,7 +264,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Panel",
     "date": "2025-11-07",
-    "text": "Professor Meng, \"The Importance of Early Detection of MCI\", Panel Speaker, Empower Your Future - Embrace Healthy, organized by the Ageing Pacific Institute of Healthy Ageing, 7 November 2025",
+    "text": "Professor Meng, \"The Importance of Early Detection of MCI\", Panel Speaker, Empower Your Future - Embrace Healthy Ageing, organized by the Asia Pacific Institute of Healthy Ageing, 7 November 2025",
     "links": [],
     "images": [
       "assets/events/healthy-ageing-01.webp",
@@ -304,8 +304,8 @@ window.eventsData = [
     "slug": "sha-tin-healthcare-day-2025",
     "title": "Sha Tin Primary Healthcare Day",
     "chineseTitle": "沙田基層健康日",
-    "category": "Community Study",
-    "format": "Screening",
+    "category": "Community study",
+    "format": "Showcase",
     "date": "2025-09-21",
     "location": "MOSTown, Ma On Shan",
     "symbol": "tablet",
@@ -322,7 +322,7 @@ window.eventsData = [
     "category": "Talks & lectures",
     "format": "Lecture",
     "date": "2025-08-22",
-    "text": "Professor Man-Wai Mak, Towards Efficient Speaker Representation Learning”, , China, August 2025",
+    "text": "Professor Man-Wai Mak, “Towards Efficient Speaker Representation Learning”, China, August 2025",
     "links": [
       {
         "label": "View lecture slides",
@@ -542,7 +542,7 @@ window.eventsData = [
       "assets/events/digital-health-10.webp",
       "assets/events/digital-health-01.webp"
     ],
-    "originalTitle": "Invited Speaker, The International Soceity for Digital Health",
+    "originalTitle": "Invited Speaker, The International Society for Digital Health",
     "summary": "Professor Helen Meng gave an invited talk on how AI can analyse speech and language to detect signs of neurocognitive disorders.",
     "alt": [
       "Lecturer presenting to an audience seated at desks",
@@ -862,7 +862,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Conference",
     "date": "2022-10-15",
-    "text": "Professor Helen Meng, \"AI for Dementia Detection”, Grand Challenge Speaker, COLING 2022 (The 29th International Conference on Computation Linguistics), Gyeongju, Korea, 15 October 2022",
+    "text": "Professor Helen Meng, “AI for Dementia Detection”, Grand Challenge Speaker, COLING 2022 (The 29th International Conference on Computational Linguistics), Gyeongju, Korea, 15 October 2022",
     "links": [
       {
         "label": "View speaker details",
@@ -872,7 +872,7 @@ window.eventsData = [
     "images": [
       "assets/events/coling-2022-01.webp"
     ],
-    "originalTitle": "Grand Challenge Speaker, COLING 2022 (The 29th International Conference on Computation Linguistics)",
+    "originalTitle": "Grand Challenge Speaker, COLING 2022 (The 29th International Conference on Computational Linguistics)",
     "summary": "Professor Helen Meng gave a Grand Challenge talk on AI for dementia detection in Gyeongju, Korea, at the 29th International Conference on Computational Linguistics.",
     "alt": [
       "COLING conference programme listing the invited speakers"
@@ -903,12 +903,12 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Forum",
     "date": "2022-07-01",
-    "text": "Professor Xiaojuan Ma, \"Manifesting Socially Intelligent Conversational AI: A Theory-Grounded, Data-Driven Approach\", Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), , organized by China Society of Image and Graphics, and Shandong Computer Federation, July 2022",
+    "text": "Professor Xiaojuan Ma, \"Manifesting Socially Intelligent Conversational AI: A Theory-Grounded, Data-Driven Approach\", Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), organized by China Society of Image and Graphics, and Shandong Computer Federation, July 2022",
     "links": [],
     "images": [
       "assets/events/interaction-vr-01.webp"
     ],
-    "originalTitle": "Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), , organized by China Society of Image and Graphics, and Shandong Computer Federation",
+    "originalTitle": "Invited Speaker, Intelligent Interaction and Virtual Reality Technology Forum (智能交互與虛擬現實技術論壇), organized by China Society of Image and Graphics, and Shandong Computer Federation",
     "summary": "Professor Xiaojuan Ma spoke about using theory and data to design socially intelligent conversational AI. The China Society of Image and Graphics and the Shandong Computer Federation organised the forum (智能交互與虛擬現實技術論壇).",
     "alt": [
       "Conference speaker profile with a portrait and bilingual name"
@@ -938,8 +938,8 @@ window.eventsData = [
     "title": "Human–robot interaction at the Frontier Technologies Seminars",
     "category": "Workshops & seminars",
     "format": "Seminar",
-    "date": "2022-02-02",
-    "text": "Professor Xiaojun Ma, \"Towards a Future of Human-Engaged AI: Social Manifestation of Human-Robot Interaction\", Invited Talk, HKUST-Bright Dream Robotics Joint Research Institute (HBJRI), HBJRI Frontier Technologies Seminars (2022 February sessions), 2 February 2022",
+    "date": "2022-02-22",
+    "text": "Professor Xiaojuan Ma, \"Towards a Future of Human-Engaged AI: Social Manifestation of Human-Robot Interaction\", Invited Talk, HKUST-Bright Dream Robotics Joint Research Institute (HBJRI), HBJRI Frontier Technologies Seminars (2022 February sessions), 22 February 2022",
     "links": [
       {
         "label": "View seminar details",
@@ -1163,7 +1163,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Symposium",
     "date": "2020-01-12",
-    "text": "Professor Vincent Mok, \"Diagnosing Early Alzheimer’s Disease using AI\", Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium, 12 January 2022",
+    "text": "Professor Vincent Mok, \"Diagnosing Early Alzheimer’s Disease using AI\", Invited Talk, Dr. Stanley Ho Medical Development Foundation Symposium, 12 January 2020",
     "links": [
       {
         "label": "View symposium programme",

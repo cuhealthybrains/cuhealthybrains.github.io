@@ -5,17 +5,21 @@ window.investigators = (() => {
   const safe = value => String(value ?? '').replace(/[&<>"']/g, char =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
   const slug = member => member.name.toLowerCase().replace(/\s+/g, '-');
-  const name = member => member.title === 'Dr.' ? 'Dr. ' + member.name : member.name;
+  function displayName(member) {
+    if (member.title === 'Dr.') return 'Dr. ' + member.name;
+    if (/\bProfessor\b/.test(member.title)) return 'Prof. ' + member.name;
+    return member.name;
+  }
   const total = n => n + (n === 1 ? ' researcher' : ' researchers');
 
   function portrait(member) {
     return `<img class="person-photo" width="120" height="120" decoding="async"
-      src="${safe(member.image)}" alt="Portrait of ${safe(member.name)}"
+      src="${safe(member.image)}" alt="Portrait of ${safe(displayName(member))}"
       style="object-position:${safe(member.portraitPosition || '50% 25%')}">`;
   }
 
   function identity(member, heading, href) {
-    const label = safe(name(member));
+    const label = safe(displayName(member));
     return `<${heading} class="person-name"${href ? '' : ' tabindex="-1"'}>${href ? `<a href="${safe(href)}">${label}</a>` : label}</${heading}>
       ${member.role ? `<span class="person-role">${safe(member.role)}</span>` : ''}
       ${member.title === 'Dr.' ? '' : `<p class="person-title">${safe(member.title)}</p>`}
@@ -37,7 +41,7 @@ window.investigators = (() => {
         ${identity(member, edition === 'stories' ? 'h3' : 'h4', href)}
         <details class="person-more">
           <summary><span class="show-person">View details</span><span class="hide-person">Hide details</span>
-            <span class="person-sr"> for ${safe(member.name)}</span><span class="person-toggle" aria-hidden="true"></span>
+            <span class="person-sr"> for ${safe(displayName(member))}</span><span class="person-toggle" aria-hidden="true"></span>
           </summary>
           ${facts(member)}
         </details>
@@ -45,7 +49,7 @@ window.investigators = (() => {
     </article>`;
   }
 
-  function mount(root, data, edition, active = '') {
+  function mount(root, data, edition, active = '', onChange) {
     const groups = [...new Set(data.map(member => member.discipline))];
     const heading = edition === 'stories' ? 'h2' : 'h3';
     const labels = ['All disciplines', ...groups];
@@ -86,8 +90,12 @@ window.investigators = (() => {
       status.classList.toggle('person-sr', value !== '');
       status.textContent = total(count) + (value === '' ? ' across ' + groups.length + ' disciplines' : '');
     }
-    filters.forEach((button,i) => button.addEventListener('click', () => filter(select.options[i].value)));
-    select.addEventListener('change', () => filter(select.value));
+    function selectDiscipline(value) {
+      filter(value);
+      onChange?.(value);
+    }
+    filters.forEach((button,i) => button.addEventListener('click', () => selectDiscipline(select.options[i].value)));
+    select.addEventListener('change', () => selectDiscipline(select.value));
     filter(groups[active] ? String(active) : '');
   }
 
@@ -107,5 +115,5 @@ window.investigators = (() => {
       </div>
     </article>`;
   }
-  return { mount, profile, slug };
+  return { mount, profile, slug, displayName };
 })();

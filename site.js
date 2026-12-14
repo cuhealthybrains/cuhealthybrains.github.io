@@ -93,7 +93,7 @@ $$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
   try{localStorage.setItem('hbp-theme',name);}catch{}
   if(location.search.includes('theme=')){
     const loc=new URL(location.href);loc.searchParams.set('theme',name);
-    try {history.replaceState(null,'',loc);}catch{}
+    try {history.replaceState(history.state,'',loc);}catch{}
   }
   themeState();closeAll();$('.theme-trigger').focus({preventScroll:true});
 }));
@@ -108,8 +108,8 @@ function threads(target){
   target.innerHTML=`<svg class="threads" aria-hidden="true" viewBox="0 0 1440 300" fill="none" stroke="currentColor" stroke-width="0.85" preserveAspectRatio="none">${paths}</svg>`;
 }
 $$('.hero-waves,.mast-waves').forEach(threads);
-// The homepage, Community Study and event archive all use the same activity records.
-const communityType='Community Study';
+// The homepage, Community study and event archive all use the same activity records.
+const communityType='Community study';
 const eventDate=e=>e.date?`<time datetime="${e.date}">${dateText(e.date)}</time>`:'';
 const chineseHeading=e=>e.chineseTitle?`<p class="event-zh" lang="zh-Hant">${esc(e.chineseTitle)}</p>`:'';
 $$('[data-community]').forEach(list=>{
@@ -164,6 +164,11 @@ if(page==='index'){
 
 themeState();
 // Data is held in separate classic scripts so the archive also works from disk.
+// Store filters on this history entry so Back can restore the matching results.
+const savedFilters=history.state?.[page]||{};
+function rememberFilters(filters){
+  try {history.replaceState({...history.state,[page]:filters},'');} catch {}
+}
 function choiceGroup(labels,changed){
   const group=$('.options');
   group.innerHTML=labels.map((label,i)=>`<button type="button" aria-pressed="${i===0}">${esc(label)}</button>`).join('');
@@ -173,18 +178,31 @@ function choiceGroup(labels,changed){
     changed(index?labels[index]:'');
   }
   buttons.forEach((button,i)=>button.addEventListener('click',()=>choose(i)));
-  return ()=>choose(0);
+  return value=>choose(Math.max(0,labels.indexOf(value)));
+}
+if(page==='sitemap'){
+  function directory(items,group,link){
+    return [...new Set(items.map(item=>item[group]))].map(key=>
+      `<section><h3>${esc(key)}</h3><ul>${items.filter(item=>item[group]===key).map(item=>
+        `<li>${link(item)}</li>`).join('')}</ul></section>`).join('');
+  }
+  $('#map-people').innerHTML=directory(teamData,'discipline',member=>
+    `<a href="about.html?person=${encodeURIComponent(investigators.slug(member))}">${esc(investigators.displayName(member))}</a>`);
+  $('#map-events').innerHTML=directory(eventsData,'category',e=>
+    `<a href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+esc(dateText(e.date)):''}</a>`);
 }
 if(page==='about'){
   const id=new URLSearchParams(location.search).get('person');
   const member=teamData.find(m=>investigators.slug(m)===id);
   if(member){
-    document.title=member.name+' | Healthy Brain Project';
-    $('meta[name="description"]').content=[member.name,member.department,member.university].join(' · ');
+    const displayName=investigators.displayName(member);
+    document.title=displayName+' | Healthy Brain Project';
+    $('meta[name="description"]').content=[displayName,member.department,member.university].join(' · ');
     $('#main').classList.add('wrap','section');
     $('#main').innerHTML=investigators.profile(member,'about.html#investigators','contact.html');
   }else{
-    investigators.mount($('[data-investigators]'),teamData,'main');
+    investigators.mount($('[data-investigators]'),teamData,'main',savedFilters.discipline,
+      discipline=>rememberFilters({discipline}));
     $('.advisor-list').innerHTML=advisorsData.map(m=>`<article><h3>${esc(m.name)}</h3><p>${esc(m.title)}</p></article>`).join('');
   }
 }
@@ -214,10 +232,11 @@ function paperItem(item){
 function eventItem(e){
   const count=e.images?.length||0;
   const media=e.video?icon('film')+'Video':count>1?icon('album')+count+' photos':'';
+  const category=e.category===communityType?e.category+' · '+e.format:e.category;
   return `<a class="event-card" href="events/${e.slug}.html">
     ${eventPreview(e)}
     <div>
-      <div class="event-meta"><span class="event-kind">${esc(e.category)}</span>${media?'<span class="event-media">'+media+'</span>':''}</div>
+      <div class="event-meta"><span class="event-kind">${esc(category)}</span>${media?'<span class="event-media">'+media+'</span>':''}</div>
       <h2>${esc(e.title)}</h2>${chineseHeading(e)}
       ${e.date||e.location?`<div class="event-when">${eventDate(e)}${e.location?'<span>'+esc(e.location)+'</span>':''}</div>`:''}
     </div></a>`;
@@ -236,28 +255,35 @@ function archive(data,render,singular,plural){
   let type='';
   const normalise=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’‘]/g,"'").replace(/[—–]/g,'-');
   const locations=new Set(data.flatMap(r=>(r.location||'').split(',').map(place=>normalise(place.trim()))).filter(Boolean));
+  const categories=new Set(data.filter(r=>r.category).map(r=>normalise(r.category)));
   const records=data.map(r=>({r,search:normalise([r.title,r.authors,r.text,r.venue,r.doi,r.type,r.date,r.year,
     r.activity,r.format,r.category?.includes('&')?'':r.category,r.originalTitle,r.chineseTitle,r.location,r.summary,r.date&&dateText(r.date),
     r.software?.map(t=>[t.url,t.alternativeUrl,t.title].join(' ')).join(' ')].join(' '))}));
   function update(){
+    rememberFilters({query:q.value,year:year.value,category:category?.value,type});
     const query=normalise(q.value.trim()).replace(/\s+/g,' ');
+    const categoryQuery=categories.has(query);
     const terms=locations.has(query)?[query]:query.split(' ');
     const results=records.filter(({r,search})=>
       (!year.value||year.value===getYear(r))&&(!type||r.type===type)&&
-      (!category?.value||category.value===r.category)&&terms.every(term=>search.includes(term)));
+      (!category?.value||category.value===r.category)&&
+      (categoryQuery?normalise(r.category)===query:terms.every(term=>search.includes(term))));
     const n=results.length;
     $('.count').textContent=n?`${n} ${n===1?singular:plural}`:'No matches. Try another search or reset the filters.';
     output.innerHTML=results.map(({r})=>render(r)).join('');
     themeState();
   }
-  const resetType=category?update:choiceGroup(['All papers','Conference','Journal'],value=>{
+  const selectType=category?update:choiceGroup(['All papers','Conference','Journal'],value=>{
     type=value;
     update();
   });
   form.addEventListener('submit',e=>{e.preventDefault(); update();});
-  form.addEventListener('reset',e=>{e.preventDefault();q.value='';year.value='';if(category)category.value='';resetType();q.focus();});
+  form.addEventListener('reset',e=>{e.preventDefault();q.value='';year.value='';if(category)category.value='';selectType();q.focus();});
   q.addEventListener('input',update);year.addEventListener('change',update);
-  update();
+  q.value=savedFilters.query||'';
+  year.value=savedFilters.year||'';
+  if(category)category.value=savedFilters.category||'';
+  selectType(savedFilters.type);
 }
 if(page==='publications'){
   const papers=publicationsData.map(p=>({...p,software:transferData.filter(t=>t.paperUrl===p.url)}));

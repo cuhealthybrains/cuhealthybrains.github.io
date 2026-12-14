@@ -40,9 +40,9 @@
 [data-theme=startup] .site-head{background:#10112b;border-color:#ffffff26}
 [data-theme=startup] .brand,[data-theme=startup] nav,[data-theme=startup] .theme-trigger,[data-theme=startup] .toggle{color:white}
 [data-theme=startup] .brand img{filter:brightness(1.85)}
-[data-theme=startup] :is(.theme-trigger,.research-trigger,nav>a:not(.btn)):hover,[data-theme=startup] nav>a[aria-current],[data-theme=startup] .research-trigger.active,[data-theme=startup] .research-trigger[aria-expanded=true]{color:#5effdf;background:none}
+[data-theme=startup] :is(.theme-trigger,.section-trigger,:is(nav>a:not(.btn),nav .about-link)):hover,[data-theme=startup] :is(nav>a,nav .about-link)[aria-current],[data-theme=startup] .section-trigger.active,[data-theme=startup] .section-trigger[aria-expanded=true]{color:#5effdf;background:none}
 [data-theme=startup] .theme-trigger[aria-expanded=true]{background:#292957}
-[data-theme=startup] nav>a[aria-current]:after,[data-theme=startup] .research-trigger.active:after{background:#5effdf}
+[data-theme=startup] :is(nav>a,nav .about-link)[aria-current]:after,[data-theme=startup] .section-trigger.active:after{background:#5effdf}
 [data-theme=startup] .hero,[data-theme=startup] .mast{background:radial-gradient(ellipse at 70% 67%,#302479,transparent 58%),#10112b}
 [data-theme=startup] .hero-art{mix-blend-mode:screen}
 [data-theme=startup] .brain{filter:invert(1) hue-rotate(203deg) saturate(1.35)}
