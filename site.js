@@ -124,7 +124,11 @@ function arrangeHome(theme) {
 let carryTheme=location.protocol==='file:' || new URLSearchParams(location.search).has('theme');
 function themeState(root=document) {
   const name=document.documentElement.dataset.theme;
-  if (root===document) arrangeHome(name);
+  if (root===document) {
+    arrangeHome(name);
+    const bar=$('meta[name="theme-color"]');
+    if (bar) bar.content=name==='startup' ? '#10112b' : '#ffffff';
+  }
   $$('[data-choice]',root).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===name)));
   if(carryTheme){
     $$('a[href*=".html"]',root).forEach(a=>{
@@ -281,10 +285,23 @@ if(page==='sitemap'){
 if(page==='about'){
   const id=new URLSearchParams(location.search).get('person');
   const member=teamData.find(m=>investigators.slug(m)===id);
+  // About and all 17 profile URLs share one document. Give each valid
+  // profile its own canonical URL, without theme and filter parameters.
+  const shareURL=$('meta[property="og:url"]');
+  const url=new URL(shareURL.content);
+  if(member) url.searchParams.set('person',investigators.slug(member));
+  const canonical=document.createElement('link');
+  canonical.rel='canonical';
+  canonical.href=url.href;
+  document.head.append(canonical);
   if(member){
     const displayName=investigators.displayName(member);
     document.title=displayName+' | Healthy Brain Project';
-    $('meta[name="description"]').content=[displayName,member.department,member.university].join(' · ');
+    const description=[displayName,member.department,member.university].join(' · ');
+    $('meta[name="description"]').content=description;
+    $('meta[property="og:description"]').content=description;
+    $('meta[property="og:title"]').content=displayName;
+    shareURL.content=url.href;
     $('#main').classList.add('wrap','section');
     const papers=publicationsData.filter(p=>catalogue.membersOf(p,[member]).length);
     const work=investigators.contributions(member,papers,eventsData,awardsData,eventPeriod);
