@@ -2,9 +2,13 @@
 // Use YYYY-MM-DD or YYYY-MM, or leave the date empty for undated items.
 // Use previewFit "contain" for posters and slides that need the entire image visible.
 // Short titles appear in lists. The full English and Chinese titles appear in the article.
+// Optional preview, stage and strip paths point to smaller local copies.
+// Omit them when adding an event to use the full image everywhere.
 window.eventsData = [
   {
     "slug": "mos-shopping-showcase",
+    "preview": "assets/previews/cards/mos-shopping-showcase-01.webp",
+    "stage": "assets/previews/stage/mos-shopping-showcase-01.webp",
     "title": "Sha Tin Primary Healthcare Day: “AI for Health”",
     "chineseTitle": "沙田基層健康日「AI健康同行」",
     "category": "Community study",
@@ -25,6 +29,7 @@ window.eventsData = [
   },
   {
     "slug": "pongs-pilot-test",
+    "preview": "assets/previews/cards/pongs-pilot-test-01.webp",
     "title": "“Brain Health Action”",
     "originalTitle": "“Brain Health Action”: Cognitive Health Screening and Education Programme for Older Adults",
     "chineseTitle": "「健腦行動」長者認知健康篩查及教育計劃",
@@ -46,6 +51,7 @@ window.eventsData = [
   },
   {
     "slug": "macau-demo",
+    "preview": "assets/previews/cards/macau-demo-01.webp",
     "title": "Older Adults’ Health Check Day 2026",
     "chineseTitle": "長者健康檢查日2026",
     "category": "Community study",
@@ -66,6 +72,7 @@ window.eventsData = [
   },
   {
     "slug": "cuhk-beat-service",
+    "preview": "assets/previews/cards/cuhk-beat-service-01.webp",
     "title": "CUHK BEAT Service — Mobile Outreach",
     "category": "Community study",
     "format": "Pilot",
@@ -82,6 +89,7 @@ window.eventsData = [
   },
   {
     "slug": "tvb-ai-cognispeak",
+    "preview": "assets/previews/cards/tvb-ai-cognispeak-01.webp",
     "title": "TVB Media Feature — AI CogniSpeak",
     "category": "Media",
     "format": "Media feature",
@@ -98,6 +106,8 @@ window.eventsData = [
   },
   {
     "slug": "ai-symposium",
+    "preview": "assets/previews/cards/ai-symposium-02.webp",
+    "strip": "assets/previews/strip/",
     "title": "Symposium on AI and spoken language biomarkers",
     "category": "Conferences & symposia",
     "format": "Symposium",
@@ -222,13 +232,13 @@ window.eventsData = [
       "Small groups discussing the research during a break",
       "Participants looking at a laptop together",
       "Attendees talking near the research displays",
-      "Attendees talking near the research displays",
+      "Two attendees greet each other beside a research display",
       "Attendees talking near the research displays",
       "Attendees listening in the front rows",
       "Attendees listening in the front rows",
       "Audience members holding phones towards the stage",
       "Participants seated during a talk",
-      "Participants seated during a talk",
+      "Two attendees greet each other beside a research display",
       "Participants seated during a talk",
       "Researcher presenting with a laptop and microphone",
       "Researcher presenting with a laptop and microphone",
@@ -260,6 +270,8 @@ window.eventsData = [
   },
   {
     "slug": "healthy-ageing",
+    "preview": "assets/previews/cards/healthy-ageing-01.webp",
+    "strip": "assets/previews/strip/",
     "title": "Empower Your Future – Embrace Healthy Ageing",
     "category": "Talks & lectures",
     "format": "Panel",
@@ -279,6 +291,7 @@ window.eventsData = [
   },
   {
     "slug": "iros-2025",
+    "preview": "assets/previews/cards/iros-2025-01.webp",
     "previewFit": "contain",
     "title": "Conversational AI at the IEEE/RSJ IROS 2025 workshop",
     "category": "Workshops & seminars",
@@ -302,6 +315,8 @@ window.eventsData = [
   },
   {
     "slug": "sha-tin-healthcare-day-2025",
+    "preview": "assets/previews/cards/sha-tin-healthcare-day-2025-01.webp",
+    "stage": "assets/previews/stage/sha-tin-healthcare-day-2025-01.webp",
     "title": "Sha Tin Primary Healthcare Day",
     "chineseTitle": "沙田基層健康日",
     "category": "Community study",
@@ -317,6 +332,7 @@ window.eventsData = [
   },
   {
     "slug": "apsipa-msra",
+    "preview": "assets/previews/cards/apsipa-msra-01.webp",
     "previewFit": "contain",
     "title": "APSIPA distinguished lecture at Microsoft Research Asia",
     "category": "Talks & lectures",
@@ -340,6 +356,7 @@ window.eventsData = [
   },
   {
     "slug": "apsipa-lecture",
+    "preview": "assets/previews/cards/apsipa-lecture-01.webp",
     "previewFit": "contain",
     "title": "APSIPA distinguished lecture at Duke Kunshan University",
     "category": "Talks & lectures",
@@ -363,6 +380,7 @@ window.eventsData = [
   },
   {
     "slug": "icassp-2025",
+    "preview": "assets/previews/cards/icassp-2025-01.webp",
     "previewFit": "contain",
     "title": "Multi-talker speech recognition at ICASSP 2025",
     "category": "Conferences & symposia",
@@ -382,6 +400,8 @@ window.eventsData = [
   },
   {
     "slug": "trs-symposium",
+    "preview": "assets/previews/cards/trs-symposium-02.webp",
+    "strip": "assets/previews/strip/",
     "title": "Theme-based Research Scheme Public Symposium",
     "category": "Conferences & symposia",
     "format": "Symposium",
@@ -496,6 +516,7 @@ window.eventsData = [
   },
   {
     "slug": "apsipa-women",
+    "preview": "assets/previews/cards/apsipa-women-01.webp",
     "previewFit": "contain",
     "title": "Women in Engineering at the APSIPA Forum",
     "category": "Talks & lectures",
@@ -519,6 +540,8 @@ window.eventsData = [
   },
   {
     "slug": "digital-health",
+    "preview": "assets/previews/cards/digital-health-02.webp",
+    "strip": "assets/previews/strip/",
     "title": "International Society for Digital Health lecture",
     "category": "Talks & lectures",
     "format": "Lecture",
@@ -559,6 +582,7 @@ window.eventsData = [
   },
   {
     "slug": "geneva",
+    "preview": "assets/previews/cards/geneva-01.webp",
     "title": "Silver medal at the Geneva inventions exhibition",
     "category": "Exhibitions & visits",
     "format": "Exhibition",
@@ -576,6 +600,8 @@ window.eventsData = [
   },
   {
     "slug": "innovation-week",
+    "preview": "assets/previews/cards/innovation-week-02.webp",
+    "strip": "assets/previews/strip/",
     "title": "CUHK Medical Centre Innovation Week",
     "category": "Exhibitions & visits",
     "format": "Exhibition",
@@ -613,6 +639,8 @@ window.eventsData = [
   },
   {
     "slug": "rgc-review",
+    "preview": "assets/previews/cards/rgc-review-02.webp",
+    "strip": "assets/previews/strip/",
     "title": "Second Research Grants Council review visit",
     "category": "Exhibitions & visits",
     "format": "Review visit",
@@ -689,6 +717,8 @@ window.eventsData = [
   },
   {
     "slug": "mini-workshop",
+    "preview": "assets/previews/cards/mini-workshop-01.webp",
+    "strip": "assets/previews/strip/",
     "title": "AI and cognitive health mini-workshop",
     "category": "Workshops & seminars",
     "format": "Workshop",
@@ -724,6 +754,7 @@ window.eventsData = [
   },
   {
     "slug": "as4san",
+    "preview": "assets/previews/cards/as4san-01.webp",
     "previewFit": "contain",
     "title": "“I Age in Ways I Find Meaningful”",
     "category": "Conferences & symposia",
@@ -747,6 +778,7 @@ window.eventsData = [
   },
   {
     "slug": "ncku",
+    "preview": "assets/previews/cards/ncku-01.webp",
     "previewFit": "contain",
     "title": "Culturally sensitive care at National Cheng Kung University",
     "category": "Talks & lectures",
@@ -770,6 +802,7 @@ window.eventsData = [
   },
   {
     "slug": "women-leaders",
+    "preview": "assets/previews/cards/women-leaders-01.webp",
     "previewFit": "contain",
     "title": "Equity in speech and language technology",
     "category": "Talks & lectures",
@@ -788,6 +821,7 @@ window.eventsData = [
   },
   {
     "slug": "ieee-deep-learning",
+    "preview": "assets/previews/cards/ieee-deep-learning-01.webp",
     "previewFit": "contain",
     "title": "IEEE Workshop on Deep Learning",
     "category": "Workshops & seminars",
@@ -811,6 +845,7 @@ window.eventsData = [
   },
   {
     "slug": "innovation-china",
+    "preview": "assets/previews/cards/innovation-china-01.webp",
     "previewFit": "contain",
     "title": "Innovation China’s second Hong Kong forum",
     "category": "Conferences & symposia",
@@ -834,6 +869,7 @@ window.eventsData = [
   },
   {
     "slug": "srrw-2022",
+    "preview": "assets/previews/cards/srrw-2022-01.webp",
     "previewFit": "contain",
     "title": "Speaker recognition research in Xinjiang",
     "category": "Conferences & symposia",
@@ -857,6 +893,7 @@ window.eventsData = [
   },
   {
     "slug": "coling-2022",
+    "preview": "assets/previews/cards/coling-2022-01.webp",
     "previewFit": "contain",
     "title": "AI for dementia detection at COLING 2022",
     "category": "Conferences & symposia",
@@ -880,6 +917,7 @@ window.eventsData = [
   },
   {
     "slug": "icreate",
+    "preview": "assets/previews/cards/icreate-01.webp",
     "previewFit": "contain",
     "title": "Speech biomarkers at i-CREATe 2022",
     "category": "Conferences & symposia",
@@ -898,6 +936,7 @@ window.eventsData = [
   },
   {
     "slug": "interaction-vr",
+    "preview": "assets/previews/cards/interaction-vr-01.webp",
     "previewFit": "contain",
     "title": "Intelligent Interaction and Virtual Reality Technology Forum",
     "category": "Conferences & symposia",
@@ -916,6 +955,7 @@ window.eventsData = [
   },
   {
     "slug": "ieee-progress",
+    "preview": "assets/previews/cards/ieee-progress-01.webp",
     "previewFit": "contain",
     "title": "IEEE PROGRESS plenary on cognitive screening",
     "category": "Talks & lectures",
@@ -934,6 +974,7 @@ window.eventsData = [
   },
   {
     "slug": "robotics-seminar",
+    "preview": "assets/previews/cards/robotics-seminar-01.webp",
     "previewFit": "contain",
     "title": "Human–robot interaction at the Frontier Technologies Seminars",
     "category": "Workshops & seminars",
@@ -957,6 +998,7 @@ window.eventsData = [
   },
   {
     "slug": "asia-sdgs",
+    "preview": "assets/previews/cards/asia-sdgs-01.webp",
     "previewFit": "contain",
     "title": "Preparing for ageing at the Asia SDGs webinar",
     "category": "Workshops & seminars",
@@ -980,6 +1022,7 @@ window.eventsData = [
   },
   {
     "slug": "future-health",
+    "preview": "assets/previews/cards/future-health-01.webp",
     "title": "Future Health for You & Me",
     "category": "Workshops & seminars",
     "format": "Seminar",
@@ -1002,6 +1045,7 @@ window.eventsData = [
   },
   {
     "slug": "hkstp",
+    "preview": "assets/previews/cards/hkstp-01.webp",
     "title": "AI for cognitive health at HKSTP",
     "category": "Talks & lectures",
     "format": "Talk",
@@ -1024,6 +1068,7 @@ window.eventsData = [
   },
   {
     "slug": "golden-age",
+    "preview": "assets/previews/cards/golden-age-01.webp",
     "previewFit": "contain",
     "title": "Sixth Golden Age Expo & Summit",
     "category": "Exhibitions & visits",
@@ -1047,6 +1092,7 @@ window.eventsData = [
   },
   {
     "slug": "acl-2021",
+    "preview": "assets/previews/cards/acl-2021-01.webp",
     "previewFit": "contain",
     "title": "Speech and language equity at ACL–IJCNLP 2021",
     "category": "Conferences & symposia",
@@ -1070,6 +1116,7 @@ window.eventsData = [
   },
   {
     "slug": "afeka",
+    "preview": "assets/previews/cards/afeka-01.webp",
     "title": "Afeka annual conference on speech processing",
     "category": "Conferences & symposia",
     "format": "Conference",
@@ -1092,6 +1139,7 @@ window.eventsData = [
   },
   {
     "slug": "icassp-2021",
+    "preview": "assets/previews/cards/icassp-2021-01.webp",
     "previewFit": "contain",
     "title": "Speech technology and equity at ICASSP 2021",
     "category": "Conferences & symposia",
@@ -1115,6 +1163,7 @@ window.eventsData = [
   },
   {
     "slug": "rgc-lecture",
+    "preview": "assets/previews/cards/rgc-lecture-01.webp",
     "title": "Research Grants Council public lecture on AI and cognitive health",
     "category": "Talks & lectures",
     "format": "Lecture",
@@ -1137,6 +1186,7 @@ window.eventsData = [
   },
   {
     "slug": "ho-symposium-2020",
+    "preview": "assets/previews/cards/ho-symposium-2020-01.webp",
     "title": "Spoken language biomarkers at the Dr. Stanley Ho Symposium",
     "category": "Conferences & symposia",
     "format": "Symposium",
@@ -1159,6 +1209,7 @@ window.eventsData = [
   },
   {
     "slug": "ho-symposium",
+    "preview": "assets/previews/cards/ho-symposium-01.webp",
     "title": "Early Alzheimer’s diagnosis at the Dr. Stanley Ho Symposium",
     "category": "Conferences & symposia",
     "format": "Symposium",

@@ -1,7 +1,6 @@
 'use strict';
 
-// Preview links use the same local files as the event viewer. The enclosing
-// link supplies the event name, so the thumbnail is decorative in the list.
+// The enclosing link supplies the event name. Keep full photos for enlargement.
 window.eventPreview = function eventPreview(event, showCount = false) {
   const box = document.createElement('span');
   box.className = 'event-preview';
@@ -12,7 +11,7 @@ window.eventPreview = function eventPreview(event, showCount = false) {
     image.decoding = 'async';
     image.alt = event.alt?.[0] || '';
     image.setAttribute('aria-hidden', 'true');
-    image.src = images[0];
+    image.src = event.preview || images[0];
     if (event.previewFit === 'contain') box.classList.add('preview-document');
     box.append(image);
     if (showCount && (images.length > 1 || event.video)) {
@@ -86,11 +85,11 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
   function select(n, focus = false) {
     index = (n + count) % count;
     const label = count === 1 ? describe(index) : 'Photo '+(index+1)+' of '+count+' · '+describe(index);
-    large.src = base + images[index];
+    large.src = base + (index === 0 && event.stage || images[index]);
     large.alt = describe(index);
     stage.setAttribute('aria-label','Enlarge '+label);
     if (dialog.open) {
-      full.src = large.src;
+      full.src = base + images[index];
       full.alt = large.alt;
     }
     if (!strip) return;
@@ -101,8 +100,10 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     selected = thumbs[index];
     selected.tabIndex = 0;
     selected.setAttribute('aria-current','true');
-    counter.textContent = (index + 1)+' / '+count;
-    modalCount.textContent = (index + 1)+' / '+count;
+    for (const status of [counter, modalCount]) {
+      status.firstElementChild.textContent = (index + 1)+' / '+count;
+      status.lastElementChild.textContent = label;
+    }
     if (focus) selected.focus({preventScroll:true});
     // Move only the horizontal strip, so a visitor never loses their reading position.
     const begin = selected.offsetLeft, end = begin + selected.offsetWidth;
@@ -113,6 +114,13 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
   }
 
   const move = delta => select(index+delta);
+  function photoStatus(parent) {
+    const status = make('span','eg-status',parent);
+    status.setAttribute('role','status');
+    make('span','',status).setAttribute('aria-hidden','true');
+    make('span','sr-only',status);
+    return status;
+  }
   function pair(parent, names, action) {
     const prev = button(parent,'eg-control eg-prev',names[0],'previous');
     const next = button(parent,'eg-control eg-next',names[1],'next');
@@ -127,8 +135,7 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     const toolbar = make('div','eg-toolbar',bar);
     const title = make('h2','eg-title',toolbar);
     title.innerHTML = icon('photos') + 'Event photos';
-    counter = make('span','eg-status',toolbar);
-    counter.setAttribute('role','status');
+    counter = photoStatus(toolbar);
     const labels = ['Previous photo','Next photo'];
     pair(toolbar,labels,move);
     strip = make('div','eg-strip',bar);
@@ -139,26 +146,17 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
       thumb.tabIndex = -1;
       const img = make('img','',thumb);
       img.alt = '';
-      img.loading = i < 9 ? 'eager' : 'lazy';
+      img.loading = 'lazy';
       img.decoding = 'async';
       img.draggable = false;
-      img.src = base + src;
+      const small = event.strip && event.strip + src.split('/').pop().replace(/\.[^.]+$/,'.webp');
+      img.src = base + (small || src);
       thumb.onclick = () => select(i);
       thumbs.push(thumb);
     });
-    // A regular mouse wheel can scroll along the photographs. At either end
-    // page scrolling resumes. Native touch and trackpad scrolling stay intact.
-    strip.addEventListener('wheel', e => {
-      if (e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-      const max = strip.scrollWidth-strip.clientWidth;
-      if (max<=0 || (e.deltaY>0 ? strip.scrollLeft>=max-1 : strip.scrollLeft<=1)) return;
-      e.preventDefault();
-      strip.scrollLeft += e.deltaY * (e.deltaMode===1 ? 32 : e.deltaMode===2 ? strip.clientWidth : 1);
-    },{passive:false});
-
+    // Leave vertical wheel and trackpad gestures to the page.
     pair(dialog,labels,move);
-    modalCount = make('span','eg-status',dialog);
-    modalCount.setAttribute('role','status');
+    modalCount = photoStatus(dialog);
     container.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('.event-copy')) return;
       const to = {ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:count-1};
@@ -185,7 +183,7 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
     }
   }
   stage.onclick = () => {
-    full.src = large.src;
+    full.src = base + images[index];
     full.alt = large.alt;
     dialog.showModal();
   };

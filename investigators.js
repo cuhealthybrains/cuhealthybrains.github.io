@@ -14,8 +14,8 @@ window.investigators = (() => {
   }
   const total = n => n + (n === 1 ? ' researcher' : ' researchers');
 
-  function portrait(member) {
-    return `<img class="person-photo" width="120" height="120" decoding="async"
+  function portrait(member, loading = 'lazy') {
+    return `<img class="person-photo" width="120" height="120" loading="${loading}" decoding="async"
       src="${safe(member.image)}" alt="Portrait of ${safe(displayName(member))}"
       style="object-position:${safe(member.portraitPosition || '50% 25%')}">`;
   }
@@ -109,7 +109,7 @@ window.investigators = (() => {
     return `<article class="individual-person">
       <a class="people-back" href="${safe(returnURL)}"><span aria-hidden="true">← </span>All researchers</a>
       <div class="person-card">
-        ${portrait(member)}
+        ${portrait(member, 'eager')}
         <div class="person-copy">
           ${identity(member, 'h1')}${facts(member)}
           ${links.length ? `<div class="person-links">${links.join('')}</div>` : ''}
