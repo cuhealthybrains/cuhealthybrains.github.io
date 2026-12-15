@@ -104,7 +104,7 @@
       const matches = (!year.value || year.value === getYear(item)) &&
         (!type || type === item.type) &&
         (!category?.value || category.value === item.category) &&
-        (!code?.checked || item.software.some(t => !t.unavailable || t.alternativeUrl)) &&
+        (!code?.checked || item.software.some(t => codeAccess(t).isPublic)) &&
         (!member || item.members.includes(member)) &&
         (names.has(input) ? catalogue.normalise(item.category) === input :
           locations.has(input) ? index.includes(input) : catalogue.isMatch(index,input));

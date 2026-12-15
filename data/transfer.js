@@ -41,6 +41,7 @@ window.transferData = [
     "year": 2024,
     "date": "September 2024",
     "url": "https://github.com/cuhealthybrains/Whisper-Sidecar-CU",
+    "variant": "CU-MARVEL",
     "unavailable": true,
     "paperUrl": "assets/papers/2024-18-meng-empowering-whisper-as-a-joint-multi.pdf"
   },
@@ -60,6 +61,7 @@ window.transferData = [
     "year": 2023,
     "date": "June 2023",
     "url": "https://github.com/cuhealthybrains/SupMarginCon.git",
+    "alternativeUrl": "https://github.com/lizhepolyu/SupMarginCon",
     "unavailable": true,
     "paperUrl": "assets/papers/2023-37-li-discriminative-speaker-representation-via-contrastive-learning.pdf"
   },
@@ -96,4 +98,26 @@ window.transferData = [
 window.trialData = {
   "title": "Community trial in the Jockey Club Charles Kao Brain Health Services mobile vehicle",
   "url": "https://www.facebook.com/CharlesKaoFdn/posts/944613438936900/"
+};
+
+// Only verified repositories qualify for the public-code filter.
+// For other entries, offer an enquiry without assuming private access is available.
+window.codeAccess = function (record) {
+  const repository = record.url.split('/').pop().replace(/\.git$/, '');
+  const publicUrl = record.alternativeUrl || (!record.unavailable && record.url);
+  if (publicUrl) {
+    const source = record.alternativeUrl ? 'Author’s code' : 'GitHub';
+    return { url: publicUrl, label: source + ' · ' + repository, isPublic: true };
+  }
+  const subject = 'Code access request for ' + repository;
+  const message = [
+    'Dear Prof. Meng,', '',
+    'Could you let me know whether access to ' + repository + ' is possible and how I can apply?',
+    '', 'Related research', record.title, '', 'Thank you.'
+  ].join('\r\n');
+  const label = record.variant ? 'Request code access by email · ' + record.variant : 'Request code access by email';
+  return {
+    url: 'mailto:hmmeng@se.cuhk.edu.hk?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message),
+    label, isPublic: false
+  };
 };

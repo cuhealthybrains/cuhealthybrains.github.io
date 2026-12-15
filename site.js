@@ -409,13 +409,10 @@ if(page==='about'){
     $('.advisor-list').innerHTML=advisorsData.map(m=>`<article id="advisor-${investigators.slug(m)}"><h3>${esc(investigators.displayName(m))}</h3><p>${esc(m.title)}</p></article>`).join('');
   }
 }
-function codeLink(r){
-  const label=esc(r.url.split('/').pop().replace(/\.git$/,''));
-  const original=ext(r.url,'GitHub · '+label);
-  if(!r.unavailable)return original;
-  const alternative=r.alternativeUrl?ext(r.alternativeUrl,'Author’s code · '+label):'';
-  return alternative+`<details><summary>${label} · original link unavailable</summary>
-    <p>The project link may be private or have moved. ${original}</p></details>`;
+function codeLink(record){
+  const access=codeAccess(record);
+  if(access.isPublic)return ext(access.url,esc(access.label));
+  return `<a class="under" href="${esc(access.url)}" aria-label="${esc(access.label)} for ${esc(record.title)}">${esc(access.label)}</a>`;
 }
 if(page==='technology') $('[data-trial]').href=trialData.url;
 function awardTimeline(awards,members){
