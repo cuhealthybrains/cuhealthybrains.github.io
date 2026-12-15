@@ -1,4 +1,8 @@
-# Healthy Brain Project
+# AI for Cognitive Health
+
+Spoken Language Biomarkers for Screening and Monitoring
+
+The website name is separate from the full research title in [Project funding](about.html#funding).
 
 This English-language research site uses static HTML, CSS and classic JavaScript. It includes the project’s fonts, illustrations, photographs, presentation and locally available papers.
 

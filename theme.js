@@ -1,6 +1,20 @@
 // Run before CSS paints. The URL also carries the choice when opened as local files.
 (function () {
   document.documentElement.classList.add('js');
+  // Anonymous font preloads are blocked for file URLs. CSS loads the same
+  // local fonts directly when someone opens the downloaded site.
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    for (const family of ['Manrope', 'Inter']) {
+      const font = document.createElement('link');
+      font.rel = 'preload';
+      font.as = 'font';
+      font.type = 'font/woff2';
+      font.crossOrigin = 'anonymous';
+      font.href = new URL('assets/fonts/' + family + '.woff2', document.currentScript.src).href;
+      document.head.append(font);
+    }
+  }
+
   const names = ['professional', 'academic', 'startup', 'healthy'];
   const params = new URLSearchParams(location.search);
   // A profile shares about.html with the directory. Keep the directory's

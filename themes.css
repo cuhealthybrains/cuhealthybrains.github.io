@@ -30,7 +30,7 @@
 [data-theme=academic] .mast .threads{opacity:.1}
 [data-theme=academic] .mast h1{font-weight:500}
 [data-theme=academic] .paper h3{font-size:1.45rem}
-[data-theme=academic] .hero-text .eyebrow{letter-spacing:.16em}
+[data-theme=academic] .hero-text .eyebrow{letter-spacing:0}
 
 :root[data-theme=startup]{
  --ink:#141338;--text:#4c4d6a;--teal:#5141d9;--accent:#5138d6;--dark:#3521a8;--mist:#ebeaff;--soft:#f5f5ff;--line:#e1e1f1;

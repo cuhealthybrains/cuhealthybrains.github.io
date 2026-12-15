@@ -31,7 +31,7 @@
     ['Publications','publications.html','papers citations journals conferences DOI'],
     ['Events & workshops','events.html','archive community workshops talks conferences photos'],
     ['Contact Prof. Helen Meng','contact.html','contact CUHK email telephone enquiries collaborations office project coordinator'],
-    ['Home','index.html','healthy brain project speech AI Hong Kong'],
+    ['AI for Cognitive Health','index.html','home healthy brain project speech Hong Kong spoken language biomarkers screening monitoring'],
     ['How it works','index.html#method','methodology recording analysis cognitive monitoring'],
     ['Record a conversation','index.html#record','recording method shopping task Cantonese'],
     ['Analyse speech patterns','index.html#analyse','transcription pauses word choices method'],

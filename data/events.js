@@ -97,7 +97,7 @@ window.eventsData = [
     "category": "Conferences & symposia",
     "format": "Symposium",
     "date": "2025-12-17",
-    "text": "The Healthy Brain Project team organised a symposium on how AI can identify features of speech that may help researchers screen for neurocognitive disorders and monitor changes over time.",
+    "text": "The research team organised a symposium on how AI can identify features of speech that may help researchers screen for neurocognitive disorders and monitor changes over time.",
     "links": [],
     "images": [
       "assets/events/ai-symposium-02.webp",

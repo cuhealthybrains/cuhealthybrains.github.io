@@ -337,7 +337,7 @@ if(page==='about'){
   if(member){
     $$('a[aria-current="page"][href^="about.html"]').forEach(a=>a.setAttribute('aria-current','location'));
     const displayName=investigators.displayName(member);
-    document.title=displayName+' | Healthy Brain Project';
+    document.title=displayName+' | AI for Cognitive Health';
     const description=[displayName,member.department,member.university].join(' · ');
     $('meta[name="description"]').content=description;
     $('meta[property="og:description"]').content=description;
@@ -394,7 +394,7 @@ if(page==='event'){
   if(e && window.eventReport){
     const article=eventReport(e,index);
     const intro=$('.story-intro'), layout=intro.parentElement;
-    document.title=e.title+' | Healthy Brain Project';
+    document.title=e.title+' | AI for Cognitive Health';
     intro.innerHTML=article.intro;
     const fallback=$('.event-fallback',layout);
     if (e.images?.length && window.mountEventGallery){
