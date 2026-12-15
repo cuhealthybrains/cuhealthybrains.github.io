@@ -24,7 +24,7 @@ The HTML includes readable copies of the lists, profiles and reports for visitor
 
 ### Add an event
 
-1. Copy a similar entry in `data/events.js` and choose a unique, permanent lowercase `slug`. Keep dated events in newest-first order. Leave an unknown date empty. Use `postDate` when a report date differs from the activity date.
+1. Copy a similar entry in `data/events.js` and choose a unique, permanent lowercase `slug`. Keep dated events in newest-first order. Use `YYYY-MM` if only the month is known. Leave an unknown date empty. Set `featured` to `true` to keep a dated story in the homepage highlights. Use `postDate` when a report date differs from the activity date.
 2. Choose an existing category. For `Community study`, use the format `Pilot` or `Showcase`. Include the Traditional Chinese title when supplied.
 3. Place approved images in `assets/events/`. Give each image an accurate description at the same position in `alt`. Smaller `preview`, `stage` and `strip` files are optional. Remove copied paths that do not belong to the new event.
 4. Copy a similar HTML page in `events/`. Match its file name and `data-event` to the slug. Update its title, description, sharing metadata, article, image links and neighbouring event links.

@@ -204,7 +204,7 @@ $$('[data-community]').forEach(list=>{
   const activities=eventsData.filter(e=>e.category===communityType && (!compact||e.date) &&
     (!list.dataset.community || e.format===list.dataset.community))
     .sort((a,b)=>(b.date || '').localeCompare(a.date || ''));
-  list.innerHTML=activities.map(e=>`<a class="study-activity" href="events/${e.slug}.html">
+  list.innerHTML=(compact ? activities.slice(0,4) : activities).map(e=>`<a class="study-activity" href="events/${e.slug}.html">
     ${compact?icon(e.symbol):eventPreview(e)}${eventDate(e)}
     <h3>${esc(e.title)}</h3>
     ${compact?'':chineseHeading(e)}
@@ -219,9 +219,9 @@ if(page==='index'){
     ...(meeting ? [[meeting.format,meeting.title,eventPeriod(meeting),'events/'+meeting.slug+'.html',meeting]] : []),
     ['Award',award.title,award.date,'awards.html#'+award.id]
   ];
-  const features=eventsData.filter(e=>!e.date);
+  const features=eventsData.filter(e=>e.featured || !e.date);
   $('#updates').innerHTML=updates.map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${esc(href)}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3><span class="update-date">${esc(date)}</span></a>`).join('')+
-    (features.length ? `<aside class="featured-links" aria-label="Featured stories"><h3>Featured stories</h3>${features.map(e=>`<a class="under" href="events/${esc(e.slug)}.html">${esc(e.title)}</a>`).join('')}</aside>` : '');
+    (features.length ? `<aside class="featured-links" aria-label="Featured stories"><h3>${features.length===1?'Featured story':'Featured stories'}</h3>${features.map(e=>`<a class="under" href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+eventDate(e):''}</a>`).join('')}</aside>` : '');
 
   const steps=$$('.steps button');
   function selectStep(button, persist=false) {

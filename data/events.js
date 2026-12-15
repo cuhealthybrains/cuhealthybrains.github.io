@@ -78,7 +78,7 @@ window.eventsData = [
     "title": "CUHK BEAT Service — Mobile Outreach",
     "category": "Community study",
     "format": "Pilot",
-    "date": "",
+    "date": "2026-06",
     "symbol": "truck",
     "text": "The team supported cognitive screening through the CUHK BEAT Service mobile truck, bringing screening services directly to local communities.",
     "links": [],
@@ -87,23 +87,6 @@ window.eventsData = [
     ],
     "alt": [
       "A staff member guides a visitor towards the steps of the yellow CUHK BEAT Service mobile truck"
-    ]
-  },
-  {
-    "slug": "tvb-ai-cognispeak",
-    "preview": "assets/previews/cards/tvb-ai-cognispeak-01.webp",
-    "title": "TVB Media Feature — AI CogniSpeak",
-    "category": "Media",
-    "format": "Media feature",
-    "date": "",
-    "symbol": "film",
-    "text": "TVB featured AI CogniSpeak in a segment that included an interview with Prof. Helen Meng and an on-camera demonstration. The host tried the platform’s word-recall task, showing viewers how participants complete this part of the cognitive screening.",
-    "links": [],
-    "images": [
-      "assets/events/tvb-ai-cognispeak-01.png"
-    ],
-    "alt": [
-      "Still from the TVB feature showing the host speaking into a microphone across the desk from Prof. Helen Meng"
     ]
   },
   {
@@ -415,6 +398,24 @@ window.eventsData = [
     ],
     "location": "Hyderabad, India",
     "endDate": "2025-04-11"
+  },
+  {
+    "slug": "tvb-ai-cognispeak",
+    "preview": "assets/previews/cards/tvb-ai-cognispeak-01.webp",
+    "title": "TVB Media Feature — AI CogniSpeak",
+    "category": "Media",
+    "format": "Media feature",
+    "date": "2025-01",
+    "featured": true,
+    "symbol": "film",
+    "text": "TVB featured AI CogniSpeak in a segment that included an interview with Prof. Helen Meng and an on-camera demonstration. The host tried the platform’s word-recall task, showing viewers how participants complete this part of the cognitive screening.",
+    "links": [],
+    "images": [
+      "assets/events/tvb-ai-cognispeak-01.png"
+    ],
+    "alt": [
+      "Still from the TVB feature showing the host speaking into a microphone across the desk from Prof. Helen Meng"
+    ]
   },
   {
     "slug": "trs-symposium",
