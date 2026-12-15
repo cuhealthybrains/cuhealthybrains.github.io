@@ -37,7 +37,8 @@
     ['Analyse speech patterns','index.html#analyse','transcription pauses word choices method'],
     ['Follow changes over time','index.html#monitor','monitoring follow up method'],
     ['Why it matters','index.html#background','ageing populations worldwide statistics Hong Kong 2050'],
-    ['Latest updates','index.html#latest','news media'],
+    ['Latest updates','index.html#latest','news'],
+    ['In the media','index.html#media','featured press coverage interviews'],
     ['About us','about.html','researchers collaboration'],
     ['Advisory board','about.html#advisors','members advisers'],
     ['Participating universities','about.html#universities','partners CUHK HKUST PolyU'],
@@ -92,7 +93,7 @@
     for (const m of advisorsData) people.push(entry(investigators.displayName(m),
       'about.html#advisor-'+investigators.slug(m),'Advisory board',m.title));
     const events = eventsData.map(e => entry(e.title,'events/'+e.slug+'.html',
-      [e.format,eventPeriod(e),e.location].filter(Boolean).join(' · '),catalogue.keywords(e)));
+      [e.publisher,e.format,eventPeriod(e),e.location].filter(Boolean).join(' · '),catalogue.keywords(e)));
     const papers = publicationsData.map(p => {
       const software = transferData.filter(t => t.paperUrl===p.url);
       const authors = catalogue.membersOf(p,teamData).map(m => m.name);

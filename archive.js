@@ -41,7 +41,8 @@
   }
   function eventCard(e) {
     const count = e.images?.length || 0;
-    const media = e.video ? icon('film')+'Video' : count > 1 ? icon('album')+count+' photos' : '';
+    const media = e.publisherZh ? '<span lang="zh-Hant">'+esc(e.publisherZh)+'</span>' :
+      e.publisher ? esc(e.publisher) : e.video ? icon('film')+'Video' : count > 1 ? icon('album')+count+' photos' : '';
     const kind = e.category === communityType ? e.category+' · '+e.format : e.category;
     return `<a class="event-card" href="events/${esc(e.slug)}.html">
       ${eventPreview(e)}

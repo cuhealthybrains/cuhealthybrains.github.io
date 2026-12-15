@@ -18,6 +18,12 @@ Use **Research** for publications and papers with public code. **Applications & 
 
 Keep the four menu groups in sync with the footer and the [site map](sitemap.html). The search dialog uses the menu headings to label its page results. The links to filtered archives use the same category and code filters as the controls on those pages.
 
+## In the media
+
+The homepage cards use the three most recent Media entries marked `featured: true` in `data/events.js`. Use `publisher`, `format`, `date` and an image with descriptive `alt` text. Optional fields include `publisherZh`, `journalist`, `cardTitle` and a space-separated `keywords` string for multilingual search. Keep the English summary in `text` and the original Chinese headline in `chineseTitle`. Use a month when no exact day is available.
+
+Both articles use locally drawn SVG illustrations. Their publisher links need an internet connection. Update the HTML copies in the homepage, archive, site map and event pages when changing this content. Keep all media out of the academic paper count.
+
 ## Edit content
 
 | Area | Where to edit |
@@ -34,7 +40,7 @@ The HTML includes readable copies of the lists, profiles and reports for visitor
 
 ### Add an event
 
-1. Copy a similar entry in `data/events.js` and choose a unique, permanent lowercase `slug`. Keep dated events in newest-first order. Use `YYYY-MM` if only the month is known. Leave an unknown date empty. Set `featured` to `true` to keep a dated story in the homepage highlights. Use `postDate` when a report date differs from the activity date.
+1. Copy a similar entry in `data/events.js` and choose a unique, permanent lowercase `slug`. Keep dated events in newest-first order. Use `YYYY-MM` if only the month is known. Leave an unknown date empty. Mark a Media record as `featured` to include it in the homepage selection. Use `postDate` when a report date differs from the activity date.
 2. Choose an existing category. For `Community study`, use the format `Pilot` or `Showcase`. Include the Traditional Chinese title when supplied.
 3. Place approved images in `assets/events/`. Give each image an accurate description at the same position in `alt`. Smaller `preview`, `stage` and `strip` files are optional. Remove copied paths that do not belong to the new event.
 4. Copy a similar HTML page in `events/`. Match its file name and `data-event` to the slug. Update its title, description, sharing metadata, article, image links and neighbouring event links.

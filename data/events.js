@@ -404,18 +404,26 @@ window.eventsData = [
     "preview": "assets/previews/cards/tvb-ai-cognispeak-01.webp",
     "title": "TVB Media Feature — AI CogniSpeak",
     "category": "Media",
-    "format": "Media feature",
+    "format": "Television interview",
     "date": "2025-01",
     "featured": true,
     "symbol": "film",
     "text": "TVB featured AI CogniSpeak in a segment that included an interview with Prof. Helen Meng and an on-camera demonstration. The host tried the platform’s word-recall task, showing viewers how participants complete this part of the cognitive screening.",
-    "links": [],
+    "links": [
+      {
+        "url": "../research.html#applications",
+        "label": "Explore screening app research"
+      }
+    ],
     "images": [
       "assets/events/tvb-ai-cognispeak-01.png"
     ],
     "alt": [
       "Still from the TVB feature showing the host speaking into a microphone across the desk from Prof. Helen Meng"
-    ]
+    ],
+    "publisher": "TVB",
+    "cardTitle": "AI CogniSpeak",
+    "keywords": "TVB 無綫電視 蒙美玲 認知障礙 AI CogniSpeak"
   },
   {
     "slug": "trs-symposium",
@@ -598,6 +606,74 @@ window.eventsData = [
       "Eight people stand in a row between screens bearing the digital health society logo",
       "A group poses in front of screens announcing a talk on digital health and artificial intelligence",
       "Eight people pose at the front of the lecture theatre between two blue screens"
+    ]
+  },
+  {
+    "slug": "nature-speech-ai",
+    "title": "Rebuilding speech with help from artificial intelligence",
+    "category": "Media",
+    "format": "Partner feature",
+    "date": "2024-07",
+    "publisher": "Nature Research Custom",
+    "featured": true,
+    "symbol": "book",
+    "text": "How can a computer help someone make themselves understood? In this partner feature, Prof. Helen Meng describes how her team at The Chinese University of Hong Kong uses AI to make speech clearer for people with dysarthria. The researchers are developing tools for both Cantonese and English.\n\nThe team also studies what the rhythm of a conversation can reveal about cognitive health. They are investigating whether changes in fluency, such as hesitations and pauses filled with sounds like “um”, could help with screening and monitoring over time.",
+    "keywords": "Nature partner content interview CUHK speech reconstruction Cantonese Alzheimer’s dementia speech biomarkers Helen Meng 蒙美玲 廣東話 認知障礙 人工智能 構音障礙",
+    "relatedPaper": "2023-33-ke",
+    "links": [
+      {
+        "label": "Read the Nature partner feature",
+        "url": "https://www.nature.com/articles/d42473-024-00225-w"
+      },
+      {
+        "label": "CUHK news archive",
+        "url": "https://bdda.cuhk.edu.hk/news-1"
+      },
+      {
+        "url": "../research.html#screening",
+        "label": "How AI analyses conversation"
+      }
+    ],
+    "images": [
+      "assets/events/nature-speech-ai.svg"
+    ],
+    "alt": [
+      "A studio microphone surrounded by undulating waves of speech and fine acoustic signals."
+    ]
+  },
+  {
+    "slug": "hkej-cantonese-ai",
+    "title": "Developing Cantonese AI for Early Detection of Cognitive Decline",
+    "chineseTitle": "研廣東話系統 防老人癡呆症 AI專家蒙美玲：香港要自己照顧自己",
+    "category": "Media",
+    "format": "Magazine interview",
+    "date": "2024-06-03",
+    "publisher": "Hong Kong Economic Journal Monthly",
+    "publisherZh": "信報財經月刊",
+    "journalist": "李潤茵",
+    "featured": true,
+    "symbol": "book",
+    "text": "In an interview with Hong Kong Economic Journal Monthly, Prof. Helen Meng discussed the development of an AI-powered cognitive screening platform tailored to Hong Kong’s Cantonese-speaking population.\n\nThe feature explores the team’s work in collecting speech recordings from older adults, developing locally relevant assessment methods and bringing together researchers across multiple disciplines.",
+    "keywords": "HKEJ 信報 信報月刊 信報財經月刊 李潤茵 蒙美玲 廣東話 粵語 認知障礙 認知障礙症 人工智能 老人癡呆症 長者 篩查 CUHK dementia",
+    "links": [
+      {
+        "label": "Read the HKEJ excerpt in Chinese",
+        "url": "https://www.hkej.com/editorchoice/article?id=3777114"
+      },
+      {
+        "label": "CUHK news archive",
+        "url": "https://www.cpr.cuhk.edu.hk/tc/inthenews/%e7%a0%94%e5%bb%a3%e6%9d%b1%e8%a9%b1%e7%b3%bb%e7%b5%b1-%e9%98%b2%e8%80%81%e4%ba%ba%e7%99%a1%e5%91%86%e7%97%87-ai%e5%b0%88%e5%ae%b6%e8%92%99%e7%be%8e%e7%8e%b2%ef%bc%9a%e9%a6%99%e6%b8%af%e8%a6%81/"
+      },
+      {
+        "url": "../research.html#recordings",
+        "label": "How we recorded everyday Cantonese"
+      }
+    ],
+    "images": [
+      "assets/events/hkej-cantonese-ai.svg"
+    ],
+    "alt": [
+      "A green and cream Star Ferry crossing Victoria Harbour beneath the Hong Kong skyline at sunset."
     ]
   },
   {

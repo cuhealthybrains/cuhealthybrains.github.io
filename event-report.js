@@ -32,9 +32,12 @@ window.eventReport = function eventReport(e,index) {
     ext(l.url.startsWith('assets/') ? '../'+l.url : l.url,esc(l.label)));
   if (community) links.push(local('../technology.html#'+(e.format==='Pilot'?'pilots':'showcases'),
     e.format==='Pilot'?'All community pilots':'All community showcases'));
+  const outlet = e.publisher ? '<p class="story-source">'+esc(e.publisher)+
+    (e.publisherZh ? ' <span lang="zh-Hant">（'+esc(e.publisherZh)+'）</span>' : '')+'</p>' : '';
+  const byline = e.journalist ? '<p class="story-byline">Interview by <span lang="zh-Hant">'+esc(e.journalist)+'</span></p>' : '';
   const intro = `<div class="story-meta"><span class="event-kind">${esc(e.format)}</span>${eventDate(e)}
-    ${e.location ? '<span>'+esc(e.location)+'</span>' : ''}</div>
-    <h1>${esc(title)}</h1>${chineseHeading(e)}
+    ${e.location ? '<span>'+esc(e.location)+'</span>' : ''}</div>${outlet}
+    <h1>${esc(title)}</h1>${chineseHeading(e)}${byline}
     <div id="story">${chinese(lead)}${archive}
       ${links.length ? '<div class="sources">'+links.join('')+'</div>' : ''}
     </div>`;

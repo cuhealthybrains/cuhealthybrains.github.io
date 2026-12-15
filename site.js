@@ -61,6 +61,7 @@ function markSection(){
   let key=destinations.has(base+hash) ? base+hash : base;
   if(page==='index' && ['#record','#analyse','#monitor'].includes(hash))key='index.html#method';
   if(page==='about' && !destinations.has(key))key=hash.startsWith('#advisor-') ? 'about.html#advisors' : 'about.html#investigators';
+  if(page==='index' && hash==='#media')key='events.html?category=Media';
   if(page==='event'){
     const report=eventsData.find(item=>item.slug===document.body.dataset.event);
     key=report?.category==='Media' ? 'events.html?category=Media' : 'events.html';
@@ -268,15 +269,13 @@ $$('[data-community]').forEach(list=>{
 });
 if(page==='index'){
   const latest=publicationsData[0], award=awardsData[0];
-  const meeting=eventsData.find(e=>e.date && e.category!==communityType);
+  const meeting=eventsData.find(e=>e.date && e.category!==communityType && e.category!=='Media');
   const updates=[
     ['Publication',latest.title,latest.venue.match(/[A-Za-z]+ \d{4}$/)?.[0]||latest.year,'publications.html#paper-'+latest.id],
     ...(meeting ? [[meeting.format,meeting.title,eventPeriod(meeting),'events/'+meeting.slug+'.html',meeting]] : []),
     ['Award',award.title,award.date,'awards.html#'+award.id]
   ];
-  const features=eventsData.filter(e=>e.featured || !e.date);
-  $('#updates').innerHTML=updates.map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${esc(href)}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3><span class="update-date">${esc(date)}</span></a>`).join('')+
-    (features.length ? `<aside class="featured-links" aria-label="Featured stories"><h3>${features.length===1?'Featured story':'Featured stories'}</h3>${features.map(e=>`<a class="under" href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+eventDate(e):''}</a>`).join('')}</aside>` : '');
+  $('#updates').innerHTML=updates.map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${esc(href)}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3><span class="update-date">${esc(date)}</span></a>`).join('');
 
   const steps=$$('.steps button');
   function selectStep(button, persist=false) {

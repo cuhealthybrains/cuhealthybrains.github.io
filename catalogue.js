@@ -17,7 +17,7 @@ window.catalogue = (() => {
   function keywords(record, aliases = []) {
     const r = record;
     return normalise([r.title, r.authors, r.venue, r.type, r.doi, r.year, r.originalTitle, r.chineseTitle,
-      r.summary, r.text, r.location, r.activity, r.category, r.format, r.date, r.endDate, r.coverText, r.version, r.archiveVenue,
+      r.summary, r.text, r.publisher, r.publisherZh, r.journalist, r.keywords, r.location, r.activity, r.category, r.format, r.date, r.endDate, r.coverText, r.version, r.archiveVenue,
       r.preprint && 'Author preprint '+r.preprint, r.fullText && 'CUHK full text '+r.fullText,
       ...aliases, ...(r.software || []).flatMap(t => [t.url,t.alternativeUrl,t.title])].join(' '));
   }

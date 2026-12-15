@@ -207,9 +207,6 @@ body:has(.site-search[open]){overflow:hidden}
 .feature-icon{width:44px;height:44px;color:var(--accent);margin-bottom:24px}
 .feature p{margin-top:12px}
 #updates{margin-top:36px}
-.featured-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 30px;padding-top:26px;border-top:1px solid var(--line)}
-.featured-links h3{font-family:var(--font);font-size:1rem;font-weight:650;letter-spacing:normal}
-.featured-links .under{flex:0 1 auto}
 .update{display:grid;grid-template-columns:150px auto 190px;gap:20px;align-items:baseline;border-top:1px solid var(--line);padding:25px 0}
 .update h3{font-size:1.27rem}
 .update.event-update{align-items:center}
@@ -341,8 +338,6 @@ body:has(.site-search[open]){overflow:hidden}
  .steps button{padding:13px}
  .steps button[aria-selected=true]::after{transform:rotate(135deg)}
  .method .method-note{margin-top:12px}
- .featured-links{display:grid}
- .featured-links .under{padding-block:6px}
  .update{grid-template-columns:auto 1fr;gap:10px;align-items:center}
  .update-date{grid-area:1/2;text-align:right}
  .update h3{grid-column:1/-1;font-size:1.14rem}
@@ -541,6 +536,10 @@ details p+.under{display:inline-block;margin-top:17px}
 .event-zh{font-family:"PingFang HK","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;font-size:1rem;line-height:1.6;letter-spacing:.02em;color:var(--muted);text-wrap:pretty}
 .event-card .event-zh{margin:-14px 0 22px}
 .story-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:var(--muted);font-weight:560;font-size:.95rem}
+.story-source{margin-top:22px;font-size:1.04rem;font-weight:700;line-height:1.5;color:var(--dark)}
+.story-source [lang]{display:inline-block}
+.story-source~.event-zh{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.story-byline{margin:0 0 18px;font-size:.96rem;font-weight:570;color:var(--muted)}
 .story-meta time+span{border-left:1px solid var(--line);padding-left:14px}
 .story-intro .event-zh{margin:-12px 0 26px;color:var(--dark);font-size:clamp(1.1rem,1.6vw,1.38rem)}
 .event-content .story-intro h1{font-size:clamp(1.8rem,3.3vw,3.1rem);text-wrap:pretty}
