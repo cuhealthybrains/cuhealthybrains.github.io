@@ -25,7 +25,7 @@
   const input = $('input',dialog), status = $('[role=status]',dialog), output = $('.find-results',dialog);
   let index, loading;
   const pages = [
-    ['Research achievements','research.html','speech technology project research methods findings'],
+    ['Key research achievements','research.html','speech technology project research methods findings'],
     ['Investigators','about.html#investigators','about team research people researchers faculty professors'],
     ['Community study','technology.html','community pilot showcase screening service Hong Kong Macau'],
     ['Publications','publications.html','papers citations journals conferences DOI'],
@@ -43,12 +43,12 @@
     ['Advisory board','about.html#advisors','members advisers'],
     ['Participating universities','about.html#universities','partners CUHK HKUST PolyU'],
     ['Project funding','about.html#funding','RGC grant T45-407/19N Theme-based Research Scheme'],
-    ['Recording everyday Cantonese','research.html#recordings','speech corpus dataset'],
-    ['Grocery shopping task','research.html#dialogue','HK-GSDT grocery shopping dialog conversation memory assessment'],
-    ['Speech and brain imaging','research.html#imaging','Cantonese movie film fMRI'],
-    ['Speech analysis','research.html#screening','automatic AI models pause storytelling biomarker'],
-    ['Screening app research','research.html#applications','screening apps TalkTive conversational agent mobile app'],
-    ['Taking screening into the community','research.html#community','applications community pilots'],
+    ['Building the CU-MARVEL speech corpus','research.html#recordings','recording everyday Cantonese speech corpus dataset CU MARVEL'],
+    ['Developing the Hong Kong Grocery Shopping Dialog Task','research.html#dialogue','HK-GSDT grocery shopping task dialog conversation memory assessment'],
+    ['Linking speech and cognitive function through fMRI','research.html#imaging','brain imaging Cantonese movie film fMRI'],
+    ['Automating cognitive screening through speech analysis','research.html#screening','speech analysis automatic AI models pause storytelling biomarker'],
+    ['Developing screening apps with analytical and generative AI','research.html#applications','screening app research screening apps AI CogniSpeak word recall TalkTive TVB conversational agent mobile app'],
+    ['Screening pilots and showcases in the community','research.html#community','community study applications screening pilots showcases Fo Tan CUHK BEAT Service Macau MOSTown outreach'],
     ['Papers with public code','publications.html?code=1','software GitHub'],
     ['Community showcases','technology.html#showcases','public health days'],
     ['Screening pilots','technology.html#pilots','community screening'],

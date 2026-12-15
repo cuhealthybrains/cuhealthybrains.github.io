@@ -497,6 +497,19 @@ figcaption{font-size:.89rem;color:var(--muted);margin-top:10px}
 .milestone:nth-child(even) figure{order:-1}
 .milestone:last-child{padding-bottom:0}
 .milestone:target{scroll-margin-top:0}
+.milestone-text{min-width:0}
+.milestone-text h2{overflow-wrap:anywhere}
+.study-source{display:inline-flex;min-height:44px;align-items:center;font-size:.94rem;margin-top:10px}
+.study-visits{margin:19px 0 0;line-height:1.5;font-size:.96rem}
+.study-visits>div{display:flex;align-items:baseline;gap:0 18px;border-top:1px solid var(--line);padding:6px 0}
+.study-visits dt{color:var(--ink);min-width:6em;font-weight:700}
+.study-visits dd{display:flex;flex-wrap:wrap;gap:0 18px;margin:0}
+.study-visits a{display:inline-flex;align-items:center;min-height:44px}
+.study-visits+details{margin-top:0}
+@media(max-width:1120px){
+ .study-visits>div{display:block;padding:13px 0 4px}
+}
+
 details{margin-top:20px}
 details summary{color:var(--accent);font-weight:620;line-height:1.5;padding-block:7px}
 details p{margin-top:10px}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 800" width="1160" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">A spoken task on a tablet</title>
+  <desc id="desc">An illustration of a speech bubble, a microphone and the waveform of a spoken response.</desc>
+  <defs>
+    <linearGradient id="sky" x1=".08" y1=".05" x2=".8" y2="1">
+      <stop stop-color="#e4f8f1"/><stop offset=".56" stop-color="#b3e3df"/><stop offset="1" stop-color="#70bfbe"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".35" y2="1">
+      <stop stop-color="#f9fffd"/><stop offset=".9" stop-color="#edf8fa"/>
+    </linearGradient>
+    <linearGradient id="case" x1="0" y1=".18" x2=".92" y2=".9">
+      <stop stop-color="#325971"/><stop offset=".65" stop-color="#102a43"/><stop offset="1" stop-color="#0c2337"/>
+    </linearGradient>
+    <linearGradient id="mic" x2=".8" y2="1"><stop stop-color="#10b6a4"/><stop offset="1" stop-color="#00655f"/></linearGradient>
+    <linearGradient id="speech"><stop stop-color="#fff6dd"/><stop offset="1" stop-color="#ffda9f"/></linearGradient>
+    <linearGradient id="line"><stop stop-color="#77d9cd"/><stop offset=".45" stop-color="#008479"/><stop offset="1" stop-color="#3189ac"/></linearGradient>
+    <filter id="shade" x="-.4" y="-.5" width="1.9" height="2"><feDropShadow dx="2" dy="22" stdDeviation="21" flood-color="#003748" flood-opacity=".24"/></filter>
+    <pattern id="dots" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.7" fill="#fff" opacity=".65"/></pattern>
+  </defs>
+  <rect width="1160" height="800" fill="url(#sky)"/>
+  <circle cx="164" cy="707" r="304" fill="#82c9c0" opacity=".28"/>
+  <circle cx="1000" cy="110" r="318" fill="#fff" opacity=".22"/>
+  <path d="M0 179Q197 450 474 285T1160 220M0 204Q204 453 481 310T1160 241M0 230Q208 462 487 335T1160 260" fill="none" stroke="#fff" stroke-width="2" opacity=".47"/>
+  <path d="M0 663Q160 527 474 614T1160 537M0 690Q189 531 480 634T1160 556M0 718Q209 539 492 653T1160 577" fill="none" stroke="#effffc" stroke-width="2.5" opacity=".6"/>
+  <path d="M50 54h288v114H50zm784 569h230v114H834z" fill="url(#dots)"/>
+  <g transform="rotate(-6 582 398)">
+    <g filter="url(#shade)">
+      <rect x="207" y="144" width="748" height="518" fill="#36657c" rx="48"/>
+      <rect x="207" y="134" width="748" height="518" fill="url(#case)" stroke="#13364a" stroke-width="4" rx="48"/>
+      <rect x="234" y="160" width="694" height="465" fill="url(#glass)" rx="27"/>
+      <circle cx="580" cy="146.5" r="5" fill="#7593a4"/>
+      <rect x="488" y="635" width="187" height="6" fill="#77919e" rx="3"/>
+    </g>
+    <g fill="none" stroke="#9bded8" stroke-width="3">
+      <circle cx="580" cy="340" r="140" opacity=".35"/>
+      <circle cx="580" cy="340" r="116" opacity=".6"/>
+    </g>
+    <circle cx="580" cy="340" r="94" fill="url(#mic)"/>
+    <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round">
+      <rect x="558" y="283" width="44" height="72" rx="22"/>
+      <path d="M536 334a44 44 0 0 0 88 0m-44 44v22m-21 0h42"/>
+    </g>
+    <path d="M282 534H875" stroke="#bde3e2" stroke-width="3"/>
+    <path d="M300 530v8M314 526v16M328 528v12M342 523v22M356 511v46M370 521v26M384 528v12M398 522v24M412 510v48M426 494v80M440 503v62M454 516v36M468 506v56M482 521v26M496 526v16M510 522v24M524 508v52M538 488v92M552 503v62M566 513v42M580 496v76M594 474v120M608 489v90M622 506v56M636 515v38M650 522v24M664 506v56M678 512v44M692 525v18M706 517v34M720 508v52M734 496v76M748 507v54M762 522v24M776 525v18M790 522v24M804 514v40M818 524v20M832 530v8M846 526v16M860 530v8" fill="none" stroke="url(#line)" stroke-linecap="round" stroke-width="8"/>
+  </g>
+  <g filter="url(#shade)" transform="rotate(7 919 222)">
+    <path d="M863 126h141a73 73 0 0 1 0 146h-59l-58 49a6 6 0 0 1-10-6l12-43h-26a73 73 0 1 1 0-146" fill="url(#speech)" stroke="#fff2ce" stroke-width="4"/>
+    <g fill="#8c5928"><circle cx="881" cy="199" r="14"/><circle cx="934" cy="199" r="14"/><circle cx="987" cy="199" r="14"/></g>
+  </g>
+  <path d="M114 411h11m15-23v46m20-63v80m20-61v42m816-16v16m19-34v52m19-78v104m19-78v52m19-34v16" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+</svg>
