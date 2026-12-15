@@ -1,13 +1,5 @@
-// paperUrl connects software to its matching paper. The manuscript under review is linked from Research.
+// Each paperUrl matches a publication URL in data/publications.js.
 window.transferData = [
-  {
-    "title": "Dissecting Interaction Gulfs: Conversational Agent-administered Neurocognitive Disorder Screening via Dialog Tasks",
-    "authors": "Dingdong Liu, Lueyang Zhang, Jiaxiong Hu",
-    "year": 2026,
-    "date": "Under review, 2026",
-    "url": "https://github.com/Q-Puzzler/NCDproject.git",
-    "unavailable": true
-  },
   {
     "title": "Disentangling Speakers in Multi-Talker Speech Recognition with Speaker-Aware CTC",
     "authors": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu, Helen Meng",

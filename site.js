@@ -417,12 +417,6 @@ function codeLink(r){
   return alternative+`<details><summary>${label} · original link unavailable</summary>
     <p>The project link may be private or have moved. ${original}</p></details>`;
 }
-if(page==='research'){
-  const manuscript=transferData.find(t=>!t.paperUrl);
-  if(manuscript)$('#applications details').insertAdjacentHTML('beforeend',
-    `<p><strong>${esc(manuscript.date)}</strong><br>${esc(manuscript.title)}<br>${esc(manuscript.authors)}</p>
-     <div class="sources">${codeLink(manuscript)}</div>`);
-}
 if(page==='technology') $('[data-trial]').href=trialData.url;
 function awardTimeline(awards,members){
   const recipient = name => {
