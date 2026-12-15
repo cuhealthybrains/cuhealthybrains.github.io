@@ -23,8 +23,7 @@
     const doi = p.doi ? ext('https://doi.org/'+p.doi,'DOI '+esc(p.doi)) : '';
     const preprint = p.preprint ? ext(p.preprint,'Author preprint') : '';
     const fullText = p.fullText ? ext(p.fullText,icon('pdf')+'CUHK full text (PDF)<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>') : '';
-    const note = p.copyOf ? 'Second archive copy of the same paper.' :
-      p.archiveVenue ? 'This citation follows the linked workshop paper. The project archive also lists the work at the International Conference on Cognitive Infocommunications in October 2026.' : '';
+    const note = p.archiveVenue ? 'This citation follows the linked workshop paper. The project archive also lists the work at the International Conference on Cognitive Infocommunications in October 2026.' : '';
     return `<article class="paper" id="paper-${esc(p.id)}" tabindex="-1">
       <div class="paper-meta"><b>${p.year}</b><span>${esc(p.type)}</span></div>
       <div>
@@ -186,6 +185,10 @@
   catalogue.onRestore(restore);
   if (isPaper) {
     citations.mount(output,items,exportButton,()=>results);
+    // Keep bookmarks to the retired copy of Hu et al. working.
+    if (location.hash === '#paper-2022-49-hu') {
+      history.replaceState(history.state, '', '#paper-2022-44-hu');
+    }
     // Hash navigation can run before a classic deferred script fills the list.
     const target = document.getElementById(location.hash.slice(1));
     if (target?.matches('.paper:not([hidden])')) {

@@ -1,5 +1,5 @@
 // Keep existing IDs stable. Research pages link to publications.html#paper-{id}.
-// startPage skips a cover sheet. version identifies the linked edition. copyOf connects duplicate archive entries.
+// startPage skips a cover sheet. version identifies the linked edition. Keep one record per paper and check its DOI before adding a new entry.
 window.publicationsData = [
   {
     "id": "2026-01-kang",
@@ -486,17 +486,6 @@ window.publicationsData = [
     "type": "Conference",
     "url": "assets/papers/2022-48-zheng-multi-channel-speaker-diarization-using-spatial.pdf",
     "doi": "10.1109/ICASSP43922.2022.9747343"
-  },
-  {
-    "id": "2022-49-hu",
-    "title": "Exploiting Cross domain Acoustic-to-articulatory Inverted Features for Disordered Speech Recognition",
-    "authors": "Shujie Hu, Shansong Liu, Xurong Xie, Mengzhe Geng, Tianzi Wang, Shoukang Hu, Mingyu Cui, Xunying Liu, Helen Meng",
-    "venue": "IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP), Singapore, pp. 6747-6751, May 2022",
-    "year": 2022,
-    "type": "Conference",
-    "url": "assets/papers/2022-49-hu-exploiting-cross-domain-acoustic-to-articulatory.pdf",
-    "doi": "10.1109/ICASSP43922.2022.9746989",
-    "copyOf": "2022-44-hu"
   },
   {
     "id": "2022-50-ding",

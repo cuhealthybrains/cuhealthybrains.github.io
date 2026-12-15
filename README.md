@@ -32,7 +32,7 @@ Both articles use locally drawn SVG illustrations. Their publisher links need an
 | --- | --- |
 | Introduction and research | [Home](index.html), [research achievements](research.html) and [community study](technology.html) |
 | Investigators and advisory board | [Team data](data/team.js). Keep names separate from titles. Use `authorNames` only for verified byline variants. |
-| Publications | [Paper data](data/publications.js). Preserve the `id` used in links. Use `copyOf` for another file of the same work, so exports count it once. |
+| Publications | [Paper data](data/publications.js). Preserve the `id` used in links. Check existing DOIs and titles before adding a paper. Keep one entry per work. |
 | Code and community trials | [Transfer data](data/transfer.js). The `paperUrl` value must match the URL of the corresponding publication. |
 | Events | [Event data](data/events.js) and the corresponding page in [events](events/). See below. |
 | Awards | [Award data](data/awards.js). Keep the original `id` for links. Use `startDate` for the date and `date` for the visible wording. |
