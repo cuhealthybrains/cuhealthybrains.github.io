@@ -88,6 +88,7 @@
   const names = category ? new Set(items.map(e => catalogue.normalise(e.category))) : new Set();
 
   function update(persist = true) {
+    markSection();
     const input = catalogue.normalise(query.value);
     const view = preference || (!isPaper && phone.matches ? 'list' : 'grid');
     typeButtons.forEach(b => b.setAttribute('aria-pressed', String(type === b.dataset.type)));

@@ -12,6 +12,12 @@ Unpack the complete folder before opening [index.html](index.html). Keep `assets
 
 Use **Themes** in the header to try Professional, Academic, Startup or Healthy. A `theme` query parameter such as `index.html?theme=academic` selects a specific layout. The site stores the selected theme in this browser when possible. Search and filtering run locally.
 
+## Navigation
+
+Use **Research** for publications and papers with public code. **Applications & outreach** links to screening app research and community activities. **Events & awards** includes [media coverage](events.html?category=Media) and the full event archive. The homepage also links directly to the publication library.
+
+Keep the four menu groups in sync with the footer and the [site map](sitemap.html). The search dialog uses the menu headings to label its page results. The links to filtered archives use the same category and code filters as the controls on those pages.
+
 ## Edit content
 
 | Area | Where to edit |

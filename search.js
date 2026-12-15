@@ -46,12 +46,13 @@
     ['Grocery shopping task','research.html#dialogue','HK-GSDT grocery shopping dialog conversation memory assessment'],
     ['Speech and brain imaging','research.html#imaging','Cantonese movie film fMRI'],
     ['Speech analysis','research.html#screening','automatic AI models pause storytelling biomarker'],
-    ['Screening apps','research.html#applications','TalkTive conversational agent mobile app'],
+    ['Screening app research','research.html#applications','screening apps TalkTive conversational agent mobile app'],
     ['Taking screening into the community','research.html#community','applications community pilots'],
     ['Papers with public code','publications.html?code=1','software GitHub'],
     ['Community showcases','technology.html#showcases','public health days'],
     ['Screening pilots','technology.html#pilots','community screening'],
     ['Mobile outreach','technology.html#outreach','Charles Kao vehicle'],
+    ['Media coverage','events.html?category=Media','TVB interview television media features'],
     ['Awards','awards.html','recognition honours'],
     ['Site map','sitemap.html','navigation index directory']
   ];
@@ -79,7 +80,12 @@
       return {title,url,subtitle,heading:catalogue.normalise(title),
         keywords:catalogue.normalise([title,subtitle,terms].join(' '))};
     }
-    const group = pages.map(([title,url,words]) => entry(title,url,'',words));
+    // Reuse the visible menu names so a section search also finds its pages.
+    const group = pages.map(([title,url,words]) => {
+      const section=destinations.get(url)?.closest('.section-links');
+      const label=section ? $('.section-trigger',section).textContent.trim() : '';
+      return entry(title,url,label,words);
+    });
     const people = teamData.map(m => entry(investigators.displayName(m),
       'about.html?person='+investigators.slug(m),m.discipline,
       [m.title,m.department,m.university,m.role,...(m.authorNames || [])].join(' ')));

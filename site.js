@@ -48,6 +48,39 @@ const ext = (url,label,cls='under') => `<a class="${cls}" href="${esc(url)}" tar
 // Header disclosures share one close behaviour across mouse, touch and keyboard.
 const menu=$('.toggle'), nav=$('#nav');
 const triggers=$$('.disclosure>button');
+
+// Cache destinations before themeState adds theme parameters to local links.
+function menuLinks(container){
+  return new Map($$('a[href*=".html"]',container)
+    .map(a=>[a.getAttribute('href').replace(/^\.\.\//,''),a]));
+}
+const destinations=menuLinks(nav), footerLinks=menuLinks($('.footer'));
+function markSection(){
+  const hash=location.hash;
+  const base=page+'.html';
+  let key=destinations.has(base+hash) ? base+hash : base;
+  if(page==='index' && ['#record','#analyse','#monitor'].includes(hash))key='index.html#method';
+  if(page==='about' && !destinations.has(key))key=hash.startsWith('#advisor-') ? 'about.html#advisors' : 'about.html#investigators';
+  if(page==='event'){
+    const report=eventsData.find(item=>item.slug===document.body.dataset.event);
+    key=report?.category==='Media' ? 'events.html?category=Media' : 'events.html';
+  }
+  if(page==='events' && $('#category').value==='Media')key='events.html?category=Media';
+  if(page==='publications' && $('#code').checked)key='publications.html?code=1';
+  const target=destinations.get(key), current=$('a[aria-current]',nav);
+  if(current===target)return;
+  $('.footer a[aria-current]')?.removeAttribute('aria-current');
+  current?.removeAttribute('aria-current');
+  const value=key===base ? 'page' : 'location';
+  target?.setAttribute('aria-current',value);
+  footerLinks.get(key)?.setAttribute('aria-current',value);
+  for(const button of $$('.section-trigger',nav)){
+    button.classList.toggle('active',button.parentElement.contains(target ?? null));
+  }
+}
+markSection();
+window.addEventListener('hashchange',markSection);
+
 function setOpen(btn,open) {
   if (btn.getAttribute('aria-expanded')===String(open)) return;
   btn.setAttribute('aria-expanded',String(open));
@@ -62,7 +95,15 @@ function setOpen(btn,open) {
   }else {
     const panel=document.getElementById(btn.getAttribute('aria-controls'));
     panel.hidden=!open;
-    if(open) panel.scrollTop=0;
+    if(open){
+      panel.scrollTop=0;
+      if(nav.contains(btn) && nav.classList.contains('open')){
+        // Keep the selected heading and as many of its links as possible in view.
+        const group=btn.parentElement.getBoundingClientRect(), box=nav.getBoundingClientRect();
+        if(group.top<box.top || group.bottom>box.bottom)
+          nav.scrollTop+=Math.min(group.top-box.top-4,group.bottom-box.bottom+4);
+      }
+    }
   }
 }
 function closeAll() { [menu,...triggers].forEach(btn=>setOpen(btn,false)); }
@@ -74,28 +115,42 @@ function closeAll() { [menu,...triggers].forEach(btn=>setOpen(btn,false)); }
 }));
 for (const btn of triggers) {
   btn.addEventListener('keydown', e => {
-    if (e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+    if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowDown','ArrowUp'].includes(e.key)) return;
     e.preventDefault();
+    for(const other of triggers)if(other!==btn)setOpen(other,false);
     setOpen(btn,true);
     const choices=$$('a,button',document.getElementById(btn.getAttribute('aria-controls')));
     choices[e.key==='ArrowUp' ? choices.length-1 : 0]?.focus();
   });
 }
+nav.addEventListener('keydown',event=>{
+  if(event.altKey || event.metaKey || event.ctrlKey || event.shiftKey)return;
+  const panel=event.target.closest('.section-popup');
+  if(!panel)return;
+  const links=$$('a',panel),i=links.indexOf(event.target);
+  const next={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:links.length-1}[event.key];
+  if(!Number.isInteger(next))return;
+  event.preventDefault();
+  links[(next+links.length)%links.length].focus();
+});
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
   const btn=triggers.find(b=>b.getAttribute('aria-expanded')==='true')|| (nav.classList.contains('open')&&menu);
   if(btn){setOpen(btn,false);btn.focus();}
 });
 document.addEventListener('click',e=>{
-  const inHeader=e.composedPath().includes($('.site-head'));
+  const path=e.composedPath(), inHeader=path.includes($('.site-head'));
   if(inHeader && (e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;
-  if(!inHeader||e.target.closest('a'))closeAll();
+  if(!inHeader || e.target.closest('a') || (!path.includes(menu) && !e.target.closest('.disclosure,#nav')))closeAll();
 });
 document.addEventListener('focusin',e=>{
   if (!e.target.closest('.site-head'))closeAll();
   else {
     if(!nav.contains(e.target) && e.target!==menu) setOpen(menu,false);
-    triggers.forEach(b=>{if(!b.parentElement.contains(e.target))setOpen(b,false);});
+    // A pointer press can focus the next heading before click fires. Collapsing
+    // a tall accordion here would move the intended tap target away.
+    if(!nav.classList.contains('open') || !nav.contains(e.target) || e.target.matches(':focus-visible'))
+      triggers.forEach(b=>{if(!b.parentElement.contains(e.target))setOpen(b,false);});
   }
 });
 const collapsedNav=matchMedia('(max-width:1120px)');
@@ -120,8 +175,8 @@ function orderMenu(){
     if (focusInNav) next=menu;
   } else {
     $('.open-search').before(nav);
-    if (focused===menu) next=$('.section-link',nav);
-    if (focusInNav) next=focused.matches('.home-link') ? $('.site-head .brand') : section || focused;
+    if (focused===menu) next=$('.home-link',nav);
+    if (focusInNav) next=section || focused;
   }
   if (section && !focusInNav) next=section;
   next?.focus({preventScroll:true});
@@ -182,7 +237,7 @@ window.addEventListener('pageshow',e=>{
       if($$('[data-choice]').some(button=>button.dataset.choice===saved))document.documentElement.dataset.theme=saved;
     }catch{}
   }
-  closeAll(); themeState();
+  closeAll(); themeState(); markSection();
 });
 
 function threads(target){
@@ -234,7 +289,7 @@ if(page==='index'){
     if(persist){
       const hash='#'+button.getAttribute('aria-controls');
       if(hash!==location.hash){
-        try{history.replaceState(history.state,'',hash);}catch{}
+        try{history.replaceState(history.state,'',hash);markSection();}catch{}
       }
     }
   }
