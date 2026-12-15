@@ -610,6 +610,26 @@ window.eventsData = [
   },
   {
     "slug": "nature-speech-ai",
+    "pressPdf": {
+      "pdf": "assets/media/nature-speech-ai.pdf",
+      "source": "https://www.nature.com/articles/d42473-024-00225-w.pdf",
+      "size": "1.2 MB",
+      "credit": "Nature Research Custom · Partner feature · July 2024",
+      "pages": [
+        {
+          "label": "left page",
+          "alt": "Opening page of the feature with a blue illustration of a human head and electronic circuits.",
+          "image": "assets/media/nature-speech-ai-1.jpg",
+          "thumb": "assets/media/nature-speech-ai-1-thumb.jpg"
+        },
+        {
+          "label": "right page",
+          "alt": "Second page showing Prof. Helen Meng and William Leung working with speech recordings at CUHK.",
+          "image": "assets/media/nature-speech-ai-2.jpg",
+          "thumb": "assets/media/nature-speech-ai-2-thumb.jpg"
+        }
+      ]
+    },
     "title": "Rebuilding speech with help from artificial intelligence",
     "category": "Media",
     "format": "Partner feature",

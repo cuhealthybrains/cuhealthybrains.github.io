@@ -22,6 +22,8 @@ Keep the four menu groups in sync with the footer and the [site map](sitemap.htm
 
 The homepage cards use the three most recent Media entries marked `featured: true` in `data/events.js`. Use `publisher`, `format`, `date` and an image with descriptive `alt` text. Optional fields include `publisherZh`, `journalist`, `cardTitle` and a space-separated `keywords` string for multilingual search. Keep the English summary in `text` and the original Chinese headline in `chineseTitle`. Use a month when no exact day is available.
 
+The [July 2024 Nature partner feature](https://www.nature.com/articles/d42473-024-00225-w) includes the [original PDF](assets/media/nature-speech-ai.pdf) and separate left and right page images. The local edition opens the PDF in a new tab for viewing or saving. The hosted edition offers a direct download. The optional `pressPdf` field in `data/events.js` records the [publisher PDF](https://www.nature.com/articles/d42473-024-00225-w.pdf), credit, file size, thumbnails and full-size images.
+
 Both articles use locally drawn SVG illustrations. Their publisher links need an internet connection. Update the HTML copies in the homepage, archive, site map and event pages when changing this content. Keep all media out of the academic paper count.
 
 ## Edit content
