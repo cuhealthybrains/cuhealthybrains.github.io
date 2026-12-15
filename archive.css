@@ -13,8 +13,7 @@
 .clear:hover{color:var(--ink)}
 .filter-options{grid-column:1/-1;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
 .filter-options .options{width:auto}
-.code-filter,.author-filter{display:inline-flex;align-items:center;gap:9px;font-weight:570;font-size:.95rem;min-height:44px;cursor:pointer}
-.code-filter input{width:19px;height:19px;accent-color:var(--accent);margin:0}
+.author-filter{display:inline-flex;align-items:center;gap:9px;font-weight:570;font-size:.95rem;min-height:44px;cursor:pointer}
 .author-filter{border-radius:var(--rb);background:var(--mist);color:var(--dark);padding:8px 14px}
 .result-bar,.view-options,.view-options button{display:flex;align-items:center}
 .result-bar{justify-content:space-between;flex-wrap:wrap;gap:14px;margin:24px 0 18px}

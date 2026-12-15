@@ -3,6 +3,14 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const page = document.body.dataset.page;
+const publicCodeView = page === 'publications' && new URLSearchParams(location.search).get('code') === '1';
+if (publicCodeView) {
+  const heading = 'Papers with public code';
+  $('.mast h1').textContent = heading;
+  $('.mast p').innerHTML = '<a class="under" href="publications.html">View all publications</a>';
+  document.title = heading + ' | AI for Cognitive Health';
+  $('meta[property="og:title"]').content = document.title;
+}
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const icons = {
   list:'M3 5h3v3H3zM10 6.5h11M3 11h3v3H3zM10 12.5h11M3 17h3v3H3zM10 18.5h11',
@@ -67,7 +75,7 @@ function markSection(){
     key=report?.category==='Media' ? 'events.html?category=Media' : 'events.html';
   }
   if(page==='events' && $('#category').value==='Media')key='events.html?category=Media';
-  if(page==='publications' && $('#code').checked)key='publications.html?code=1';
+  if(publicCodeView)key='publications.html?code=1';
   const target=destinations.get(key), current=$('a[aria-current]',nav);
   if(current===target)return;
   $('.footer a[aria-current]')?.removeAttribute('aria-current');

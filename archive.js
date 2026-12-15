@@ -5,7 +5,7 @@
   const isPaper = page === 'publications';
   const form = $('.tools'), output = $('.papers,.event-grid');
   const query = $('#q'), year = $('#year'), category = $('#category');
-  const typeButtons = $$('.options [data-type]'), code = $('#code');
+  const typeButtons = $$('.options [data-type]');
   const views = $$('[data-view]'), authorTag = $('.author-filter');
   const exportButton = $('[data-export]');
   let results;
@@ -13,7 +13,8 @@
     ...p,
     software:transferData.filter(t => t.paperUrl === p.url),
     members:catalogue.membersOf(p,teamData)
-  })).sort((a,b) => b.year-a.year) : eventsData;
+  })).filter(p => !publicCodeView || p.software.some(t => codeAccess(t).isPublic))
+    .sort((a,b) => b.year-a.year) : eventsData;
 
   function paperCard(p) {
     const pdf = p.url.endsWith('.pdf');
@@ -77,7 +78,6 @@
     query.value = filters.q || '';
     setChoice(year,filters.year);
     if (category) setChoice(category,filters.category);
-    if (code) code.checked = filters.code === '1';
     member = isPaper && teamData.find(m => investigators.slug(m) === filters.author);
     type = typeButtons.find(b => b.dataset.type === filters.type)?.dataset.type || '';
     preference = !isPaper && ['list','grid'].includes(filters.view) ? filters.view : '';
@@ -103,7 +103,6 @@
       const matches = (!year.value || year.value === getYear(item)) &&
         (!type || type === item.type) &&
         (!category?.value || category.value === item.category) &&
-        (!code?.checked || item.software.some(t => codeAccess(t).isPublic)) &&
         (!member || item.members.includes(member)) &&
         (names.has(input) ? catalogue.normalise(item.category) === input :
           locations.has(input) ? index.includes(input) : catalogue.isMatch(index,input));
@@ -120,7 +119,7 @@
     $('.count').textContent = count ? count+' '+noun+duplicates : 'No matches. Try another search or reset the filters.';
     if (persist) {
       const values = {q:query.value, year:year.value};
-      if (isPaper) Object.assign(values, {type, code:code.checked ? '1' : '', author:member ? investigators.slug(member) : ''});
+      if (isPaper) Object.assign(values, {type, author:member ? investigators.slug(member) : ''});
       else Object.assign(values, {category:category.value, view:preference});
       catalogue.saveFilters(values,true);
     }
@@ -144,13 +143,12 @@
     e.preventDefault();
     query.value = year.value = type = '';
     if (category) category.value = '';
-    if (code) code.checked = false;
     member=null;
     update();
     query.focus();
   });
   query.addEventListener('input', () => update());
-  for (const control of [year,category,code]) control?.addEventListener('change', () => update());
+  for (const control of [year,category]) control?.addEventListener('change', () => update());
 
   form.hidden=false;
   $('.result-bar').hidden=false;
