@@ -14,9 +14,9 @@ Use **Themes** in the header to try Professional, Academic, Startup or Healthy. 
 
 ## Navigation
 
-Use **Research** for publications and papers with public code. **Applications & outreach** links to screening app research and community activities. **Events & awards** includes [media coverage](events.html?category=Media) and the full event archive. The homepage also links directly to the publication library.
+Use **Research** for publications, research methods and achievements. **Applications & outreach** links to screening app research and community activities. **Events & awards** includes [media coverage](events.html?category=Media) and the full event archive. The homepage also links directly to the publication library.
 
-Keep the four menu groups in sync with the footer and the [site map](sitemap.html). The search dialog uses the menu headings to label its page results. The **Papers with public code** menu link opens its own view of the archive. Select **View all publications** to return to the full list.
+Keep the four menu groups in sync with the footer and the [site map](sitemap.html). The search dialog uses the menu headings to label its page results.
 
 ## In the media
 

@@ -13,8 +13,7 @@
     ...p,
     software:transferData.filter(t => t.paperUrl === p.url),
     members:catalogue.membersOf(p,teamData)
-  })).filter(p => !publicCodeView || p.software.some(t => codeAccess(t).isPublic))
-    .sort((a,b) => b.year-a.year) : eventsData;
+  })).sort((a,b) => b.year-a.year) : eventsData;
 
   function paperCard(p) {
     const pdf = p.url.endsWith('.pdf');

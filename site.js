@@ -3,13 +3,13 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const page = document.body.dataset.page;
-const publicCodeView = page === 'publications' && new URLSearchParams(location.search).get('code') === '1';
-if (publicCodeView) {
-  const heading = 'Papers with public code';
-  $('.mast h1').textContent = heading;
-  $('.mast p').innerHTML = '<a class="under" href="publications.html">View all publications</a>';
-  document.title = heading + ' | AI for Cognitive Health';
-  $('meta[property="og:title"]').content = document.title;
+// Old bookmarks should open the ordinary archive and preserve other search terms.
+if (page === 'publications') {
+  const url = new URL(location.href);
+  if (url.searchParams.has('code')) {
+    url.searchParams.delete('code');
+    try { history.replaceState(history.state, '', url); } catch {}
+  }
 }
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const icons = {
@@ -75,7 +75,6 @@ function markSection(){
     key=report?.category==='Media' ? 'events.html?category=Media' : 'events.html';
   }
   if(page==='events' && $('#category').value==='Media')key='events.html?category=Media';
-  if(publicCodeView)key='publications.html?code=1';
   const target=destinations.get(key), current=$('a[aria-current]',nav);
   if(current===target)return;
   $('.footer a[aria-current]')?.removeAttribute('aria-current');

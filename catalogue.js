@@ -19,7 +19,7 @@ window.catalogue = (() => {
     return normalise([r.title, r.authors, r.venue, r.type, r.doi, r.year, r.originalTitle, r.chineseTitle,
       r.summary, r.text, r.publisher, r.publisherZh, r.journalist, r.keywords, r.location, r.activity, r.category, r.format, r.date, r.endDate, r.coverText, r.version, r.archiveVenue,
       r.preprint && 'Author preprint '+r.preprint, r.fullText && 'CUHK full text '+r.fullText,
-      ...aliases, ...(r.software || []).flatMap(t => [t.url,t.alternativeUrl,t.title])].join(' '));
+      ...aliases].join(' '));
   }
   // The catalogue contains short family names such as Li, Ma and Hu.
   // Keep them distinct from letter pairs in "clinical", "image" or "human".

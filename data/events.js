@@ -383,7 +383,7 @@ window.eventsData = [
     "text": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu, Helen Meng, “Disentangling speakers in multi-talker speech recognition with speaker-aware CTC”, ICASSP 2025, 6–11 April, Hyderabad, India",
     "links": [
       {
-        "label": "Paper and code",
+        "label": "View paper",
         "url": "../publications.html#paper-2025-11-kang"
       }
     ],

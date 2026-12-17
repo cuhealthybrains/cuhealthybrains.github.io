@@ -49,7 +49,6 @@
     ['Automating cognitive screening through speech analysis','research.html#screening','speech analysis automatic AI models pause storytelling biomarker'],
     ['Developing screening apps with analytical and generative AI','research.html#applications','screening app research screening apps AI CogniSpeak word recall TalkTive TVB conversational agent mobile app'],
     ['Screening pilots and showcases in the community','research.html#community','community study applications screening pilots showcases Fo Tan CUHK BEAT Service Macau MOSTown outreach'],
-    ['Papers with public code','publications.html?code=1','software GitHub'],
     ['Community showcases','technology.html#showcases','public health days'],
     ['Screening pilots','technology.html#pilots','community screening'],
     ['Mobile outreach','technology.html#outreach','Charles Kao vehicle'],
@@ -74,8 +73,7 @@
       loadScript('teamData','data/team'),
       loadScript('eventsData','data/events'),
       loadScript('awardsData','data/awards'),
-      loadScript('publicationsData','data/publications'),
-      loadScript('transferData','data/transfer')
+      loadScript('publicationsData','data/publications')
     ]);
     function entry(title,url,subtitle,terms = '') {
       return {title,url,subtitle,heading:catalogue.normalise(title),
@@ -95,11 +93,10 @@
     const events = eventsData.map(e => entry(e.title,'events/'+e.slug+'.html',
       [e.publisher,e.format,eventPeriod(e),e.location].filter(Boolean).join(' · '),catalogue.keywords(e)));
     const papers = publicationsData.map(p => {
-      const software = transferData.filter(t => t.paperUrl===p.url);
       const authors = catalogue.membersOf(p,teamData).map(m => m.name);
       return entry(p.title,'publications.html#paper-'+p.id,
         [p.year,p.type,catalogue.splitAuthors(p.authors)[0]+' et al.'].join(' · '),
-        catalogue.keywords({...p,software},authors));
+        catalogue.keywords(p,authors));
     });
     const awards = awardsData.map(a => entry(a.title,'awards.html#'+a.id,a.date,a.text+' '+a.recipients));
     index = [

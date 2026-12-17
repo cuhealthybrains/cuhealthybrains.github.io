@@ -100,7 +100,7 @@ window.trialData = {
   "url": "https://www.facebook.com/CharlesKaoFdn/posts/944613438936900/"
 };
 
-// Only verified repositories qualify for the public-code filter.
+// Attach each verified link to its paper in the publication archive.
 // For other entries, offer an enquiry without assuming private access is available.
 window.codeAccess = function (record) {
   const repository = record.url.split('/').pop().replace(/\.git$/, '');
