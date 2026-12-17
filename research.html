@@ -22,8 +22,10 @@
   <script src="theme.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="research-gallery.css">
   
   <script defer src="site.js"></script>
+  <script defer src="research-gallery.js"></script>
   <script defer src="search.js"></script>
 </head>
 <body data-page="research">
@@ -113,7 +115,7 @@
     <article class="milestone" id="recordings" aria-labelledby="recordings-title">
       <div class="milestone-text">
         <div class="eyebrow"><span aria-hidden="true">01</span> Speech collection</div>
-        <h2 id="recordings-title">Building the CU-MARVEL speech corpus</h2>
+        <h2 id="recordings-title">Building the <span class="corpus-name">CU-MARVEL</span> speech corpus</h2>
         <p>CU-MARVEL is a collection of speech recordings from older adults with different levels of cognitive function. In a 2023 study, the team checked recordings from 585 Cantonese speakers aged 60 or above. Participants described pictures, recalled information and talked through a shopping trip.</p>
         <details>
           <summary>How were the recordings used?</summary>
@@ -121,7 +123,12 @@
         </details>
         <a class="study-link under" href="publications.html#paper-2023-28-meng"><span data-icon="book"></span>Recording study · Meng et al. (2023)</a>
       </div>
-      <figure><a class="photo" href="assets/illustrations/speech.webp"><span class="sr-only">Enlarge image. </span><img src="assets/illustrations/speech.webp" alt="The Hong Kong skyline reflected in Victoria Harbour echoes the shape of a speech waveform" style="aspect-ratio:1.35;object-position:100% center" loading="lazy"><span data-icon="zoom"></span></a></figure>
+      <figure class="research-figure">
+        <a class="research-zoom" href="assets/illustrations/research/01-recordings.webp" aria-label="Enlarge illustration. Recording speech">
+          <img src="assets/illustrations/research/01-recordings.webp" width="1536" height="1024" loading="eager" decoding="async" alt="A tabletop microphone, a distant microphone array and a phone feed a collection of speech recordings.">
+        </a>
+        <figcaption><span>Illustration</span> Researchers recorded Cantonese speech with microphones at different distances.</figcaption>
+      </figure>
     </article>
     <article class="milestone" id="dialogue" aria-labelledby="dialogue-title">
       <div class="milestone-text">
@@ -134,7 +141,13 @@
         </details>
         <a class="study-link under" href="publications.html#paper-2022-75-gong"><span data-icon="book"></span>Shopping study · Gong et al. (2022)</a>
       </div>
-      <figure><a class="photo contain" href="assets/research/task.png"><span class="sr-only">Enlarge image. </span><img src="assets/previews/research/task.webp" alt="Grocery store layout and food prompts used in the dialogue task" loading="lazy"><span data-icon="zoom"></span></a></figure>
+      <figure class="research-figure">
+        <a class="research-zoom" href="assets/illustrations/research/02-dialogue.webp" aria-label="Enlarge illustration. Planning a shopping trip">
+          <img src="assets/illustrations/research/02-dialogue.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A bowl of soup, ingredients and a route through supermarket aisles illustrate the spoken shopping task.">
+        </a>
+        <figcaption><span>Illustration</span> Participants explained which ingredients they needed and where to find them.
+          <a class="research-original" href="assets/research/task.png" data-alt="A bilingual supermarket floor plan and the bowl of soup shown to participants." aria-label="View original research diagram. Planning a shopping trip">View original research diagram</a></figcaption>
+      </figure>
     </article>
     <article class="milestone" id="imaging" aria-labelledby="imaging-title">
       <div class="milestone-text">
@@ -147,7 +160,12 @@
         </details>
         <a class="study-link under" href="publications.html#paper-2024-16-wang"><span data-icon="book"></span>Film study · Wang et al. (2024)</a>
       </div>
-      <figure><a class="photo" href="assets/illustrations/cinema.webp"><span class="sr-only">Enlarge image. </span><img src="assets/illustrations/cinema.webp" alt="An illustrated Hong Kong cinema with a tram on the screen" style="aspect-ratio:1.35;object-position:100% center" loading="lazy"><span data-icon="zoom"></span></a></figure>
+      <figure class="research-figure">
+        <a class="research-zoom" href="assets/illustrations/research/03-imaging.webp" aria-label="Enlarge illustration. Watching a film during fMRI">
+          <img src="assets/illustrations/research/03-imaging.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A film strip, headphones and an MRI scanner represent the film study.">
+        </a>
+        <figcaption><span>Illustration</span> Researchers compared brain activity during scenes with and without speech.</figcaption>
+      </figure>
     </article>
     <article class="milestone" id="screening" aria-labelledby="screening-title">
       <div class="milestone-text">
@@ -161,7 +179,13 @@
         </details>
         <a class="study-link under" href="publications.html#paper-2025-68-li"><span data-icon="book"></span>Storytelling study · Li et al. (2025)</a>
       </div>
-      <figure><a class="photo contain" href="assets/research/pipeline.png"><span class="sr-only">Enlarge image. </span><img src="assets/previews/research/pipeline.webp" alt="Speech analysis diagram showing transcription, classification and combination of results" loading="lazy"><span data-icon="zoom"></span></a></figure>
+      <figure class="research-figure">
+        <a class="research-zoom" href="assets/illustrations/research/04-screening.webp" aria-label="Enlarge illustration. Analysing a conversation">
+          <img src="assets/illustrations/research/04-screening.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Two speakers’ waveforms lead to a transcript and a sequence of connected story scenes.">
+        </a>
+        <figcaption><span>Illustration</span> Researchers studied pauses and how each speaker connected ideas in a story.
+          <a class="research-original" href="assets/research/pipeline.png" data-alt="Technical diagram of transcription models, classifiers and how their outputs are combined." aria-label="View original research diagram. Analysing a conversation">View original research diagram</a></figcaption>
+      </figure>
     </article>
     <article class="milestone" id="applications" aria-labelledby="applications-title">
       <div class="milestone-text">
@@ -177,7 +201,12 @@
         </details>
         <a class="study-link under" href="#community"><span data-icon="people"></span>Community pilots and showcases</a>
       </div>
-      <figure><a class="photo" href="assets/illustrations/screening-app.svg"><span class="sr-only">Enlarge image. </span><img src="assets/illustrations/screening-app.svg" alt="Illustration of a tablet with a microphone and a speech waveform" style="aspect-ratio:1.45" loading="lazy"><span data-icon="zoom"></span></a></figure>
+      <figure class="research-figure">
+        <a class="research-zoom" href="assets/illustrations/research/05-applications.webp" aria-label="Enlarge illustration. Recalling words in AI CogniSpeak">
+          <img src="assets/illustrations/research/05-applications.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A tablet, an audio prompt and a microphone illustrate the steps of a word-recall task.">
+        </a>
+        <figcaption><span>Illustration</span> Participants listened to a list of words and said which ones they remembered.</figcaption>
+      </figure>
     </article>
     <article class="milestone" id="community" aria-labelledby="community-title">
       <div class="milestone-text">
@@ -207,7 +236,12 @@
         </details>
         <a class="study-link under" href="technology.html"><span data-icon="people"></span>Explore the community study</a>
       </div>
-      <figure><a class="photo" href="assets/illustrations/market.webp"><span class="sr-only">Enlarge image. </span><img src="assets/illustrations/market.webp" alt="An illustrated Hong Kong market with red pendant lamps and produce stalls" style="aspect-ratio:1.35;object-position:100% center" loading="lazy"><span data-icon="zoom"></span></a></figure>
+      <figure class="research-figure">
+        <a class="research-zoom" href="assets/illustrations/research/06-community.webp" aria-label="Enlarge illustration. Screening in the community">
+          <img src="assets/illustrations/research/06-community.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="A yellow mobile service vehicle and a community screening station with a headset and a report.">
+        </a>
+        <figcaption><span>Illustration</span> The team brought screening to local communities through mobile visits and health days.</figcaption>
+      </figure>
     </article>
   </section>
   <section class="wrap connect">
