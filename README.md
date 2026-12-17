@@ -14,7 +14,7 @@ Use **Themes** in the header to try Professional, Academic, Startup or Healthy. 
 
 ## Navigation
 
-Use **Research** for publications, research methods and achievements. **Applications & outreach** links to screening app research and community activities. **Events & awards** includes [media coverage](events.html?category=Media) and the full event archive. The homepage also links directly to the publication library.
+Under **Research**, visitors can follow **How it works**, **Research achievements** and **Publications**. **Applications & outreach** links to screening app research and the Community study overview, with direct links to screening pilots and community showcases. **Events & awards** includes [media coverage](events.html?category=Media) and the full event archive. The homepage also links directly to the publication library.
 
 Keep the four menu groups in sync with the footer and the [site map](sitemap.html). The search dialog uses the menu headings to label its page results.
 

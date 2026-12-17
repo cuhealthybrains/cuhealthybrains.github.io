@@ -25,14 +25,15 @@
   const input = $('input',dialog), status = $('[role=status]',dialog), output = $('.find-results',dialog);
   let index, loading;
   const pages = [
-    ['Key research achievements','research.html','speech technology project research methods findings'],
-    ['Investigators','about.html#investigators','about team research people researchers faculty professors'],
-    ['Community study','technology.html','community pilot showcase screening service Hong Kong Macau'],
+    ['How it works','index.html#method','methodology recording analysis cognitive monitoring'],
+    ['Research achievements','research.html','key speech technology project research methods findings'],
     ['Publications','publications.html','papers citations journals conferences DOI'],
+    ['Investigators','about.html#investigators','about team research people researchers faculty professors'],
+    ['Screening app research','research.html#applications','developing screening apps analytical generative AI CogniSpeak word recall TalkTive TVB conversational agent mobile app'],
+    ['Community study','technology.html','community pilot showcase screening service Hong Kong Macau'],
     ['Events & workshops','events.html','archive community workshops talks conferences photos'],
     ['Contact Prof. Helen Meng','contact.html','contact CUHK email telephone enquiries collaborations office project coordinator'],
     ['AI for Cognitive Health','index.html','home healthy brain project speech Hong Kong spoken language biomarkers screening monitoring'],
-    ['How it works','index.html#method','methodology recording analysis cognitive monitoring'],
     ['Record a conversation','index.html#record','recording method shopping task Cantonese'],
     ['Analyse speech patterns','index.html#analyse','transcription pauses word choices method'],
     ['Follow changes over time','index.html#monitor','monitoring follow up method'],
@@ -47,11 +48,9 @@
     ['Developing the Hong Kong Grocery Shopping Dialog Task','research.html#dialogue','HK-GSDT grocery shopping task dialog conversation memory assessment'],
     ['Linking speech and cognitive function through fMRI','research.html#imaging','brain imaging Cantonese movie film fMRI'],
     ['Automating cognitive screening through speech analysis','research.html#screening','speech analysis automatic AI models pause storytelling biomarker'],
-    ['Developing screening apps with analytical and generative AI','research.html#applications','screening app research screening apps AI CogniSpeak word recall TalkTive TVB conversational agent mobile app'],
-    ['Screening pilots and showcases in the community','research.html#community','community study applications screening pilots showcases Fo Tan CUHK BEAT Service Macau MOSTown outreach'],
-    ['Community showcases','technology.html#showcases','public health days'],
+    ['Screening pilots and showcases in the community','research.html#community','community study screening pilots showcases Fo Tan Macau MOSTown'],
     ['Screening pilots','technology.html#pilots','community screening'],
-    ['Mobile outreach','technology.html#outreach','Charles Kao vehicle'],
+    ['Community showcases','technology.html#showcases','public health days'],
     ['Media coverage','events.html?category=Media','TVB interview television media features'],
     ['Awards','awards.html','recognition honours'],
     ['Site map','sitemap.html','navigation index directory']
@@ -118,7 +117,7 @@
     let count = 0;
     let html = '';
     if (!text) {
-      html = section('Quick links', index[0].items.slice(0,6));
+      html = section('Quick links', index[0].items.slice(0,8));
       status.textContent = '';
     } else {
       const groups = index.map(group => {

@@ -73,23 +73,6 @@ window.eventsData = [
     ]
   },
   {
-    "slug": "cuhk-beat-service",
-    "preview": "assets/previews/cards/cuhk-beat-service-01.webp",
-    "title": "CUHK BEAT Service — Mobile Outreach",
-    "category": "Community study",
-    "format": "Pilot",
-    "date": "2026-06",
-    "symbol": "truck",
-    "text": "The team supported cognitive screening through the CUHK BEAT Service mobile truck, bringing screening services directly to local communities.",
-    "links": [],
-    "images": [
-      "assets/events/cuhk-beat-service-01.png"
-    ],
-    "alt": [
-      "A staff member guides a visitor towards the steps of the yellow CUHK BEAT Service mobile truck"
-    ]
-  },
-  {
     "slug": "ai-symposium",
     "preview": "assets/previews/cards/ai-symposium-02.webp",
     "strip": "assets/previews/strip/",
@@ -346,6 +329,24 @@ window.eventsData = [
     ],
     "location": "China",
     "postDate": "2025-08-22"
+  },
+  {
+    "slug": "cuhk-beat-service",
+    "preview": "assets/previews/cards/cuhk-beat-service-01.webp",
+    "title": "Charles Kao CUHK BEAT AD Service — Mobile Outreach",
+    "keywords": "CUHK BEAT Service mobile outreach 高錕中大 腦智同護",
+    "category": "Community study",
+    "format": "Pilot",
+    "date": "2025-06",
+    "symbol": "truck",
+    "text": "In June 2025, the research team began helping older adults complete cognitive screening on the Charles Kao CUHK BEAT AD Service mobile truck.",
+    "links": [],
+    "images": [
+      "assets/events/cuhk-beat-service-01.png"
+    ],
+    "alt": [
+      "A staff member guides a visitor towards the steps of the yellow Charles Kao CUHK BEAT AD Service mobile truck"
+    ]
   },
   {
     "slug": "apsipa-lecture",

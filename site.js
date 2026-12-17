@@ -3,6 +3,20 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const page = document.body.dataset.page;
+const communityType='Community study';
+
+// Preserve bookmarks to the former standalone mobile outreach section.
+if (page==='technology') {
+  function openOutreachReport(){
+    if (location.hash!=='#outreach') return;
+    const report=new URL('events/cuhk-beat-service.html',location.href);
+    const theme=new URLSearchParams(location.search).get('theme');
+    if (theme) report.searchParams.set('theme',theme);
+    location.replace(report.href);
+  }
+  openOutreachReport();
+  window.addEventListener('hashchange',openOutreachReport);
+}
 // Old bookmarks should open the ordinary archive and preserve other search terms.
 if (page === 'publications') {
   const url = new URL(location.href);
@@ -72,9 +86,11 @@ function markSection(){
   if(page==='index' && hash==='#media')key='events.html?category=Media';
   if(page==='event'){
     const report=eventsData.find(item=>item.slug===document.body.dataset.event);
-    key=report?.category==='Media' ? 'events.html?category=Media' : 'events.html';
+    key=report?.category===communityType ? 'technology.html#'+(report.format==='Pilot'?'pilots':'showcases') :
+      report?.category==='Media' ? 'events.html?category=Media' : 'events.html';
   }
   if(page==='events' && $('#category').value==='Media')key='events.html?category=Media';
+  if(page==='events' && $('#category').value===communityType)key='technology.html';
   const target=destinations.get(key), current=$('a[aria-current]',nav);
   if(current===target)return;
   $('.footer a[aria-current]')?.removeAttribute('aria-current');
@@ -254,7 +270,6 @@ function threads(target){
 }
 $$('.hero-waves,.mast-waves').forEach(threads);
 // The homepage, Community study and event archive all use the same activity records.
-const communityType='Community study';
 function eventPeriod(e) {
   if (!e.endDate) return dateText(e.date);
   const start=e.date.slice(0,7)===e.endDate.slice(0,7) ? Number(e.date.slice(-2)) : dateText(e.date);
@@ -421,7 +436,6 @@ function codeLink(record){
   if(access.isPublic)return ext(access.url,esc(access.label));
   return `<a class="under" href="${esc(access.url)}" aria-label="${esc(access.label)} for ${esc(record.title)}">${esc(access.label)}</a>`;
 }
-if(page==='technology') $('[data-trial]').href=trialData.url;
 function awardTimeline(awards,members){
   const recipient = name => {
     const member=members.find(m=>m.name===name);

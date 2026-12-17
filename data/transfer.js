@@ -95,11 +95,6 @@ window.transferData = [
   }
 ];
 
-window.trialData = {
-  "title": "Community trial in the Jockey Club Charles Kao Brain Health Services mobile vehicle",
-  "url": "https://www.facebook.com/CharlesKaoFdn/posts/944613438936900/"
-};
-
 // Attach each verified link to its paper in the publication archive.
 // For other entries, offer an enquiry without assuming private access is available.
 window.codeAccess = function (record) {
