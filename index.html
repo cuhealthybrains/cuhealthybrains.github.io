@@ -81,8 +81,10 @@
   <script defer src="data/awards.js"></script>
   <script defer src="event-gallery.js"></script>
   <link rel="stylesheet" href="media.css">
+  <link rel="stylesheet" href="methods.css">
   <script defer src="media.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="methods.js"></script>
   <script defer src="search.js"></script>
 </head>
 <body data-page="index">
@@ -181,51 +183,228 @@
   </div>
 </section>
   <div class="home-sections">
-    <section class="section wrap why reveal" id="background">
-      <div class="why-photo"><img width="1881" height="836" loading="lazy" src="assets/illustrations/market.webp" alt="Illustration of a Hong Kong neighbourhood market with vegetables beneath striped awnings" style="object-position:100% center"></div>
-      <div>
+    <section class="section wrap why reveal" id="background" aria-labelledby="background-title" tabindex="-1">
+      <div class="why-title">
         <div class="eyebrow">Why it matters</div>
-        <h2>Recognising changes earlier</h2>
-        <p>It can be hard to notice small changes in memory or communication. A clinic visit captures just one moment, and people may have to wait to see a specialist who speaks their language.</p>
-        <p>As Hong Kong’s population ages, could everyday conversations help families and clinicians follow changes between visits?</p>
+        <h2 id="background-title">Recognising changes earlier</h2>
+      </div>
+      <div class="why-facts">
+        <img src="assets/illustrations/market.webp" width="1881" height="836" alt="A Hong Kong neighbourhood market with red lamps above the stalls" loading="lazy" decoding="async">
         <div class="stats">
-          <div><strong><span aria-hidden="true" data-count="22">22%</span><span class="sr-only">22% </span></strong>of people worldwide could be aged 60 or over by 2050.</div>
-          <div><strong><span aria-hidden="true" data-count="35">35%</span><span class="sr-only">35% </span></strong>of people in Hong Kong could be aged 65 or over by 2050.</div>
+          <div><strong><span aria-hidden="true" data-count="35">35%</span><span class="stat-accessible">35% </span></strong>of people in Hong Kong could be aged 65 or over by 2050.</div>
+          <div><strong><span aria-hidden="true" data-count="22">22%</span><span class="stat-accessible">22% </span></strong>of people worldwide could be aged 60 or over by 2050.</div>
         </div>
-        <p class="stat-source">Projections cited in the <a class="under" href="https://www.ugc.edu.hk/eng/rgc/funding_opport/trs/funded_research/trs9_lay_sum.html#401_19">2019/20 project summary</a> published by the Research Grants Council.</p>
+        <p class="stat-source">Projections from the <a href="https://www.ugc.edu.hk/eng/rgc/funding_opport/trs/funded_research/trs9_lay_sum.html#401_19">Research Grants Council’s 2019/20 project summary</a>.</p>
+      </div>
+      <div class="why-reasons">
+        <div class="reason">
+          <div class="reason-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l7-4v17m0-12h6v12m0-8h5v8M1 21h22M6.5 10v1m0 4v1M13 13v1m0 3v1"/></svg></div>
+          <div><h3>Local impact and urgency</h3><p>As Hong Kong’s population ages, more families face the challenges of cognitive decline and dementia. Small changes in memory and communication can be hard to notice early on.</p></div>
+        </div>
+        <div class="reason">
+          <div class="reason-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v4m12-4v4M3 10h18M4 5h16a1 1 0 0 1 1 1v6M3 6v13a1 1 0 0 0 1 1h6M17 15v2l1.5 1M22 17a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg></div>
+          <div><h3>Limitations of current practice</h3><p>An in-person assessment captures one moment in time. Access to specialists can be limited. Differences in language, cultural background and how assessors interpret responses can also affect the results.</p></div>
+        </div>
+        <div class="reason">
+          <div class="reason-symbol"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-6l-5 3v-3a3 3 0 0 1-2-3zM8 10v2m3-5v8m3-6v4m3-3v1"/></svg></div>
+          <div><h3>Our approach</h3><p>We are developing AI technologies to support cognitive screening and monitoring. Short conversations in Cantonese can provide measurable clues about speech timing, fluency and how ideas connect.</p></div>
+        </div>
+        <a class="method-link" href="#method">Discover how it works <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    <section class="soft" id="method">
+    <section id="method" class="soft" tabindex="-1" aria-labelledby="method-title" data-route-prefix="">
       <div class="section wrap method reveal">
-        <div><div class="eyebrow">How it works</div>
-        <h2>Listening for clues in everyday speech</h2>
-        <p>Our team is exploring how to follow cognitive health remotely, starting with short conversations in Cantonese.</p>
-        <div class="steps" role="tablist" aria-orientation="vertical" aria-label="Research steps" hidden>
-          <button type="button" id="step-record" role="tab" aria-controls="record" aria-selected="true"><span data-icon="mic"></span>Record a conversation</button>
-          <button type="button" id="step-analyse" role="tab" aria-controls="analyse" aria-selected="false" tabindex="-1"><span data-icon="wave"></span>Analyse speech patterns</button>
-          <button type="button" id="step-monitor" role="tab" aria-controls="monitor" aria-selected="false" tabindex="-1"><span data-icon="chart"></span>Follow changes over time</button>
+        <div class="method-intro">
+          <div class="eyebrow">How it works</div>
+          <h2 id="method-title">Listening for clues in everyday speech</h2>
+          <div class="steps" role="tablist" aria-orientation="vertical" aria-label="Research methods" hidden></div>
         </div>
-        <p class="method-note">This website explains the research. It does not record your voice or assess your cognitive health.</p></div>
         <div class="step-display">
-          <div class="step-panel" id="record">
-            <div class="diagram recording" aria-hidden="true"></div>
-            <h3>What would you buy for dinner?</h3>
-            <p>In one study, participants planned a shopping trip aloud. They had to remember ingredients and find them on a shop map. Researchers recorded how each person talked through the task.</p>
-            <a class="under" href="research.html#dialogue">Explore the shopping task</a>
-          </div>
-          <div class="step-panel" id="analyse">
-            <div class="diagram analysis" aria-hidden="true"></div>
-            <h3>What happens between words?</h3>
-            <p>Software turns speech into text and measures pauses. Researchers also look at how a speaker connects ideas. They study whether these patterns could be useful signs of cognitive change.</p>
-            <a class="under" href="research.html#screening">See how speech is analysed</a>
-          </div>
-          <div class="step-panel" id="monitor">
-            <div class="diagram monitoring" aria-hidden="true"></div>
-            <h3>How might speech change over time?</h3>
-            <p>Comparing conversations from the same person at different times could reveal changes that a single visit misses. The team is exploring how this could help clinicians decide when to follow up.</p>
-            <a class="under" href="research.html#applications">Explore screening app research</a>
-          </div>
+          <section class="step-panel" id="record">
+            <h3 class="topic-name">Accessible screening</h3>
+            <div class="method-visual"><svg xmlns="http://www.w3.org/2000/svg" class="method-art" viewBox="0 0 480 220" role="img" aria-labelledby="record-title record-desc" focusable="false">
+  <title id="record-title">Recording a conversation</title>
+  <desc id="record-desc">A microphone and tablet capture the two voices in a conversation. The coloured waves illustrate turns in speech.</desc>
+  <defs>
+    <linearGradient id="record-case" x2=".45" y2="1">
+      <stop stop-color="#315570"/><stop offset="1" stop-color="#0c2339"/>
+    </linearGradient>
+    <linearGradient id="record-glass" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#def6f2"/>
+    </linearGradient>
+    <linearGradient id="record-voice" x2="0" y2="1">
+      <stop stop-color="#12b8a6"/><stop offset="1" stop-color="#006d69"/>
+    </linearGradient>
+    <linearGradient id="record-grille">
+      <stop stop-color="#09253f"/><stop offset=".42" stop-color="#355976"/><stop offset="1" stop-color="#0c253e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="239" cy="110" rx="229" ry="92" fill="#eaf8f5"/>
+  <ellipse cx="217" cy="201" rx="173" ry="7" fill="#174b57" opacity=".12"/>
+  <path d="M172 193h142l7 8H165z" fill="#7697a8"/>
+  <rect x="98" y="30" width="290" height="165" rx="18" fill="#0a253e"/>
+  <rect x="98" y="26" width="290" height="165" rx="18" fill="url(#record-case)"/>
+  <rect x="110" y="38" width="266" height="141" rx="8" fill="url(#record-glass)"/>
+  <circle cx="243" cy="32" r="2" fill="#85aaa9"/>
+  <path d="M120 108h246" stroke="#c4e1df" stroke-width="2"/>
+  <g fill="none" stroke-linecap="round" stroke-width="5.5">
+    <path class="ma-voice" stroke="url(#record-voice)" d="M138 105v6M146 98v20M154 90v36M162 96v24M170 87v42M178 76v64M186 65v86M194 82v52M202 100v16M210 94v28M218 85v46M226 73v70M234 82v52M242 95v26M250 100v16M258 106v4"/>
+    <path class="ma-voice ma-later" stroke="#d89215" d="M274 106v4M282 98v20M290 89v38M298 77v62M306 91v34M314 100v16M322 90v36M330 81v54M338 87v42M346 97v22M354 105v6"/>
+  </g>
+  <g transform="translate(341 10)">
+    <path d="M22 0h51a22 22 0 0 1 22 22v12a22 22 0 0 1-22 22H48L27 71V56h-5A22 22 0 0 1 0 34V22A22 22 0 0 1 22 0Z" fill="url(#record-voice)"/>
+    <g fill="white"><circle cx="29" cy="28" r="5"/><circle cx="47" cy="28" r="5"/><circle cx="65" cy="28" r="5"/></g>
+  </g>
+  <g transform="translate(45 70)">
+    <path d="M37 89v36" stroke="#173854" stroke-width="9"/>
+    <rect x="6" y="120" width="62" height="12" rx="6" fill="url(#record-case)"/>
+    <rect x="10" y="0" width="54" height="84" rx="27" fill="url(#record-grille)"/>
+    <path d="M30 13h14M24 23h26M24 33h26M24 43h26" stroke="#b7d9de" stroke-linecap="round" stroke-width="4"/>
+    <path d="M10 55h54" stroke="#ffc74d" stroke-width="5"/>
+    <circle cx="37" cy="69" r="4" fill="#6bdaca"/>
+    <path d="M1 54v6a36 36 0 0 0 72 0v-6" fill="none" stroke="#00796f" stroke-linecap="round" stroke-width="7"/>
+  </g>
+</svg></div>
+            <h4>What would you buy for dinner?</h4>
+            <p>In one study, participants planned a shopping trip aloud in Cantonese. The team is developing a platform that could let people record short conversations like this at home between clinic visits.</p>
+            <a class="method-link" href="research.html#dialogue">Explore the shopping task <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="step-panel" id="markers">
+            <h3 class="topic-name">Spoken-language biomarkers</h3>
+            <div class="method-visual"><svg xmlns="http://www.w3.org/2000/svg" class="method-art" viewBox="0 0 480 220" role="img" aria-labelledby="markers-title markers-desc" focusable="false">
+  <title id="markers-title">Timing a pause and a response</title>
+  <desc id="markers-desc">The teal voice pauses and continues. The second bracket marks the time between the end of that speaker’s turn and the reply in gold.</desc>
+  <defs>
+    <linearGradient id="markers-voice" x2="0" y2="1">
+      <stop stop-color="#11af9f"/><stop offset="1" stop-color="#00665e"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="56" width="464" height="108" rx="24" fill="#eff9f7"/>
+  <rect x="106" y="56" width="64" height="108" rx="8" fill="#c2eee6"/>
+  <rect x="282" y="56" width="86" height="108" rx="8" fill="#ffedbe"/>
+  <path d="M19 110H461" stroke="#93b3b6" stroke-width="2" stroke-linecap="round"/>
+  <g fill="none" stroke-linecap="round" stroke-width="6">
+    <path stroke="url(#markers-voice)" d="M24 108v4M32 100v20M40 88v44M48 96v28M56 84v52M64 70v80M72 77v66M80 94v32M88 101v18M96 106v8M180 106v8M188 96v28M196 82v56M204 69v82M212 86v48M220 99v22M228 104v12M236 96v28M244 84v52M252 74v72M260 80v60M268 93v34"/>
+    <path stroke="#ce8514" d="M378 101v18M386 88v44M394 71v78M402 83v54M410 97v26M418 92v36M426 79v62M434 90v40M442 98v24M450 107v6"/>
+  </g>
+  <g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M106 66v88m64-88v88" stroke="#17867c" stroke-dasharray="2 6"/>
+    <path d="M282 66v88m86-88v88" stroke="#a96705" stroke-dasharray="2 6"/>
+    <path class="ma-trace" pathLength="1" d="M106 56V44h64v12" stroke="#00776c"/>
+    <path class="ma-trace ma-later" pathLength="1" d="M282 164v12h86v-12" stroke="#a96705"/>
+  </g>
+  <g fill="#102a43" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="650" text-anchor="middle">
+    <text x="138" y="31">Pause</text>
+    <text x="325" y="207">Response time</text>
+  </g>
+</svg></div>
+            <h4>What happens between words?</h4>
+            <p>How long does someone pause before answering? How smoothly do they speak? Researchers can measure pauses in milliseconds and study how ideas connect. These features are potential spoken-language biomarkers, or measurable clues about cognitive health.</p>
+            <a class="method-link" href="research.html#recordings">Explore the speech recordings <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="step-panel" id="analyse">
+            <h3 class="topic-name">AI-powered analysis</h3>
+            <div class="method-visual"><svg xmlns="http://www.w3.org/2000/svg" class="method-art" viewBox="0 0 480 220" role="img" aria-labelledby="analyse-title analyse-desc" focusable="false">
+  <title id="analyse-title">From speech to connected ideas</title>
+  <desc id="analyse-desc">Two waveforms represent different speakers. AI separates their turns, converts speech to text and examines how ideas connect.</desc>
+  <defs>
+    <linearGradient id="analyse-teal" x2=".45" y2="1">
+      <stop stop-color="#13b5a4"/><stop offset="1" stop-color="#006b65"/>
+    </linearGradient>
+    <linearGradient id="analyse-navy" x2=".45" y2="1">
+      <stop stop-color="#315570"/><stop offset="1" stop-color="#0c2339"/>
+    </linearGradient>
+  </defs>
+  <g fill="#eaf8f5">
+    <circle cx="71" cy="94" r="65"/>
+    <circle cx="240" cy="94" r="65"/>
+    <circle cx="409" cy="94" r="65"/>
+  </g>
+  <g stroke-linecap="round" stroke-width="5" fill="none">
+    <path stroke="url(#analyse-teal)" d="M23 70v4M31 64v16M39 58v28M47 63v18M55 59v26M63 52v40M71 58v28M79 65v14M87 67v10M95 62v20M103 57v30M111 65v14M119 70v4"/>
+    <path stroke="#d89215" d="M23 114v4M31 110v12M39 105v22M47 98v36M55 106v20M63 111v10M71 114v4M79 110v12M87 104v24M95 99v34M103 105v22M111 109v14M119 114v4"/>
+  </g>
+  <g stroke="#183f5b" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+    <path class="ma-flow" d="M143 94h24m-9-9 9 9-9 9"/>
+    <path class="ma-flow ma-later" d="M313 94h24m-9-9 9 9-9 9"/>
+  </g>
+  <g transform="translate(193 33)">
+    <rect x="3" y="7" width="91" height="117" rx="12" fill="#c4e5e0"/>
+    <path d="M0 12Q0 0 12 0H65L94 29V106Q94 118 82 118H12Q0 118 0 106Z" fill="white" stroke="#163e57" stroke-width="3"/>
+    <path d="M65 0v19q0 10 10 10h19" fill="#d2f3ed" stroke="#163e57" stroke-linejoin="round" stroke-width="3"/>
+    <g fill="none" stroke-width="6" stroke-linecap="round">
+      <path stroke="#00877e" d="M17 30h28m-28 13h44m-44 39h54M17 95h33"/>
+      <path stroke="#d89215" d="M33 62h44"/>
+    </g>
+  </g>
+  <path d="M409 63 372 121H446L409 63Z" stroke="#688d99" stroke-linejoin="round" stroke-width="4" fill="none"/>
+  <g stroke-linecap="round">
+    <rect x="377" y="30" width="64" height="46" rx="17" fill="url(#analyse-teal)"/>
+    <path d="M393 47h32m-32 12h19" stroke="white" stroke-width="5"/>
+    <circle cx="373" cy="121" r="24" fill="url(#analyse-navy)"/>
+    <circle cx="445" cy="121" r="24" fill="#ffca59"/>
+    <path d="M362 116h22m-22 10h13" stroke="white" stroke-width="4.5"/>
+    <path d="M434 116h22m-22 10h13" stroke="#604110" stroke-width="4.5"/>
+  </g>
+  <g fill="#102a43" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="middle">
+    <text x="71" y="194">Speech</text>
+    <text x="240" y="194">Transcript</text>
+    <text x="409" y="194">Ideas</text>
+  </g>
+</svg></div>
+            <h4>How does AI follow a story?</h4>
+            <p>Software identifies each speaker and turns speech into text. The team uses deep learning to study patterns in both the recording and the transcript, from brief hesitations to how a speaker connects ideas across a story.</p>
+            <a class="method-link" href="research.html#screening">See how speech is analysed <span aria-hidden="true">→</span></a>
+          </section>
+          <section class="step-panel" id="monitor">
+            <h3 class="topic-name">Monitoring over time</h3>
+            <div class="method-visual"><svg xmlns="http://www.w3.org/2000/svg" class="method-art" viewBox="0 0 480 220" role="img" aria-labelledby="monitor-title monitor-desc" focusable="false">
+  <title id="monitor-title">Comparing recordings over time</title>
+  <desc id="monitor-desc">Three calendar pages show example recordings from the same person at different times. The sound waves illustrate speech, not clinical scores.</desc>
+  <defs>
+    <linearGradient id="monitor-case" x2=".5" y2="1">
+      <stop stop-color="#315570"/><stop offset="1" stop-color="#0c2339"/>
+    </linearGradient>
+    <linearGradient id="monitor-wave" x2="0" y2="1">
+      <stop stop-color="#0fafa1"/><stop offset="1" stop-color="#006f68"/>
+    </linearGradient>
+    <g id="monitor-page">
+      <rect x="1" y="12" width="128" height="109" rx="17" fill="#badfd9"/>
+      <rect x="0" y="8" width="128" height="107" rx="16" fill="#fff" stroke="#9acdc5" stroke-width="2"/>
+      <path d="M-1 37V24A17 17 0 0 1 16 7H112A17 17 0 0 1 129 24V37Z" fill="url(#monitor-case)"/>
+      <path d="M29 4v16M99 4v16" stroke="#ffca59" stroke-width="8" stroke-linecap="round"/>
+      <path d="M15 76h98" stroke="#b6dfd9" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect x="5" y="33" width="470" height="116" rx="28" fill="#eaf8f5"/>
+  <g transform="translate(22 12)">
+    <use href="#monitor-page"/>
+    <use href="#monitor-page" x="154"/>
+    <use href="#monitor-page" x="308"/>
+    <g stroke="url(#monitor-wave)" stroke-width="5.5" stroke-linecap="round" fill="none">
+      <path d="M16 75v2M24 69v14M32 62v28M40 51v50M48 61v30M56 67v18M64 72v8M72 69v14M80 60v32M88 55v42M96 64v24M104 69v14M112 75v2"/>
+      <path d="M170 75v2M178 67v18M186 58v36M194 64v24M202 69v14M210 73v6M218 70v12M226 61v30M234 52v48M242 60v32M250 68v16M258 72v8M266 75v2"/>
+      <path d="M324 75v2M332 69v14M340 60v32M348 55v42M356 64v24M364 72v8M372 75v2M380 68v16M388 59v34M396 51v50M404 63v26M412 70v12M420 75v2"/>
+    </g>
+  </g>
+  <path d="M86 134v25m154-25v25m154-25v25" stroke="#94bdb7" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <path d="M26 160H454m-9-8 9 8-9 8" fill="none" stroke="#234964" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ffd36c" stroke="#173c56" stroke-width="3">
+    <circle class="ma-visit" cx="86" cy="160" r="7"/>
+    <circle class="ma-visit ma-middle" cx="240" cy="160" r="7"/>
+    <circle class="ma-visit ma-later" cx="394" cy="160" r="7"/>
+  </g>
+  <g fill="#102a43" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="650" text-anchor="middle">
+    <text x="86" y="201">Earlier</text>
+    <text x="394" y="201">Later</text>
+  </g>
+</svg></div>
+            <h4>What can repeated recordings reveal?</h4>
+            <p>A person’s earlier recordings provide a baseline. Comparing them with later conversations could reveal changes that a single visit misses. The team is studying whether these changes could help clinicians decide when to follow up.</p>
+            <a class="method-link" href="research.html#applications">Explore screening app research <span aria-hidden="true">→</span></a>
+          </section>
         </div>
+        <p class="method-note">This website explains the research. It does not record your voice or assess your cognitive health.</p>
       </div>
     </section>
     <section class="section wrap highlights reveal" id="highlights">

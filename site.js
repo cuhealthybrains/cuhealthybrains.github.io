@@ -81,7 +81,7 @@ function markSection(){
   const hash=location.hash;
   const base=page+'.html';
   let key=destinations.has(base+hash) ? base+hash : base;
-  if(page==='index' && ['#record','#analyse','#monitor'].includes(hash))key='index.html#method';
+  if(page==='index' && ['#record','#markers','#analyse','#monitor'].includes(hash))key='index.html#method';
   if(page==='about' && !destinations.has(key))key=hash.startsWith('#advisor-') ? 'about.html#advisors' : 'about.html#investigators';
   if(page==='index' && hash==='#media')key='events.html?category=Media';
   if(page==='event'){
@@ -104,6 +104,7 @@ function markSection(){
 }
 markSection();
 window.addEventListener('hashchange',markSection);
+window.addEventListener('methodchange',markSection);
 
 function setOpen(btn,open) {
   if (btn.getAttribute('aria-expanded')===String(open)) return;
@@ -299,56 +300,6 @@ if(page==='index'){
   ];
   $('#updates').innerHTML=updates.map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${esc(href)}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3><span class="update-date">${esc(date)}</span></a>`).join('');
 
-  const steps=$$('.steps button');
-  function selectStep(button, persist=false) {
-    for(const tab of steps){
-      const selected=tab===button;
-      tab.setAttribute('aria-selected',String(selected));
-      tab.tabIndex=selected ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
-    }
-    if(persist){
-      const hash='#'+button.getAttribute('aria-controls');
-      if(hash!==location.hash){
-        try{history.replaceState(history.state,'',hash);markSection();}catch{}
-      }
-    }
-  }
-  steps.forEach((button,i)=>{
-    const panel=document.getElementById(button.getAttribute('aria-controls'));
-    panel.setAttribute('role','tabpanel');
-    panel.setAttribute('aria-labelledby',button.id);
-    panel.tabIndex=0;
-    button.addEventListener('click',()=>selectStep(button,true));
-    button.addEventListener('keydown',event=>{
-      if(event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
-      const move={ArrowUp:i-1,ArrowDown:i+1,Home:0,End:steps.length-1}[event.key];
-      if(!Number.isInteger(move))return;
-      event.preventDefault();
-      const next=steps[(move+steps.length)%steps.length];
-      selectStep(next,true);
-      next.focus();
-    });
-  });
-  const linkedStep=()=>steps.find(b=>'#'+b.getAttribute('aria-controls')===location.hash);
-  selectStep(linkedStep()||steps[0]);
-  $('.steps').hidden=false;
-  window.addEventListener('hashchange',()=>{
-    const button=linkedStep();
-    if(!button)return;
-    selectStep(button);
-    const panel=document.getElementById(button.getAttribute('aria-controls'));
-    panel.focus({preventScroll:true});
-    panel.scrollIntoView({block:'start',behavior:'instant'});
-  });
-  const lines=Array.from({length:84},(_,i)=>{
-    const amp=2+Math.abs(Math.sin(i*3.22)*Math.cos(i*.167))*52*Math.sin(Math.PI*i/84);
-    return `<path d="M${i*4+4} ${60-amp}v${amp*2}" />`;
-  }).join('');
-  const diagram=content=>`<svg viewBox="0 0 340 120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">${content}</svg>`;
-  $('.recording').innerHTML=diagram(lines);
-  $('.analysis').innerHTML=diagram(lines+'<g fill="currentColor" opacity=".12" stroke="none"><rect x="39" width="62" y="0" height="120" rx="9"/><rect x="161" width="42" height="120" rx="9"/><rect x="245" width="60" height="120" rx="9"/></g>');
-  $('.monitoring').innerHTML=diagram([0,1,2].map(i=>`<g transform="translate(${i*117},0) scale(.31,${.55+i*.17}) translate(0,${60/(.55+i*.17)-60})" stroke-width="4">${lines}</g>`).join(''));
   if('IntersectionObserver'in window&&!reduced.matches){
     const activeAnimations=new Set();
     const io=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{

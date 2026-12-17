@@ -194,24 +194,6 @@ body:has(.site-search[open]){overflow:hidden}
 .uni:nth-child(3) img{width:72%}
 .uni:last-child img{width:69%;max-width:218px}
 .home-sections{display:flex;flex-direction:column}
-.why,.method{display:grid;align-items:center;grid-template-columns:.94fr 1.06fr;gap:clamp(36px,6vw,94px)}
-.why-photo{align-self:stretch;position:relative;min-height:360px}
-.why-photo img{height:100%;width:100%;position:absolute;inset:0;object-fit:cover;border-radius:var(--r);object-position:39% center}
-.why p,.method p{font-size:1.06rem}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:30px;font-size:.965rem;line-height:1.55}
-.stats strong{display:block;font:720 clamp(2.2rem,3.5vw,3.2rem)/1.15 var(--heading);letter-spacing:-.04em;color:var(--accent);margin-bottom:6px}
-.steps{margin-top:26px;display:grid;gap:6px}
-.steps button{transition:none;text-align:left;display:flex;align-items:center;gap:14px;width:100%;padding:16px 20px;color:var(--ink);font-weight:600;border-radius:var(--rb)}
-.steps button[aria-selected=true]{background:var(--accent);color:white}
-.steps button[aria-selected=false]:hover{background:var(--mist)}
-.steps button[aria-selected=true]::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:auto;flex:none}
-.why .stat-source,.method .method-note{font-size:.93rem;line-height:1.55;color:var(--muted);margin-top:22px}
-.method .step-display .under{display:inline-block;margin-top:18px}
-.step-panel+.step-panel{margin-top:2rem}
-.step-panel[role]{margin:0}
-.step-display{background:white;padding:clamp(24px,3vw,52px);border-radius:var(--r);box-shadow:0 8px 44px #102a4308;border:1px solid var(--line);min-height:420px;display:grid;align-items:center}
-.diagram{height:150px;color:var(--accent);margin-bottom:24px;display:grid;place-items:center}
-.diagram svg{width:100%;height:100%}
 .three,.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .feature{padding:clamp(22px,2.4vw,39px);background:var(--soft);border-radius:var(--r)}
 .feature:hover,.event-card:hover{transform:translateY(-4px);box-shadow:0 10px 24px #142e470f}
@@ -317,10 +299,7 @@ body:has(.site-search[open]){overflow:hidden}
  .foot-info :is(h2,address,a:not(.brand)){grid-column:2}
  .foot-info h2{grid-row:1;margin-top:0;align-self:center}
  .foot-grid>div:not(.foot-info)>a{min-height:40px;display:flex;align-items:center}
- .why,.method{gap:28px}
  .three,.event-grid{gap:16px}
- .stats{gap:18px}
- .step-display{min-height:480px}
 }
 @media(max-width:760px){
  :root{--bar:68px;--gutter:5.6%}
@@ -341,14 +320,7 @@ body:has(.site-search[open]){overflow:hidden}
  .section{padding-block:54px}
  .section-head,.connect,.section-intro{flex-direction:column;align-items:flex-start;gap:18px}
  .section-head{margin-bottom:24px}
- .why,.method,.three,.event-grid{grid-template-columns:1fr}
- .why-photo{min-height:0;aspect-ratio:1.5}
- .why p,.method p{font-size:1rem}
- .step-display{min-height:0}
- .diagram{height:115px}
- .steps button{padding:13px}
- .steps button[aria-selected=true]::after{transform:rotate(135deg)}
- .method .method-note{margin-top:12px}
+ .three,.event-grid{grid-template-columns:1fr}
  .update{grid-template-columns:auto 1fr;gap:10px;align-items:center}
  .update-date{grid-area:1/2;text-align:right}
  .update h3{grid-column:1/-1;font-size:1.14rem}
@@ -394,7 +366,6 @@ body:has(.site-search[open]){overflow:hidden}
  .hero-text .btn .icon{display:none}
  .actions{gap:7px}
  .foot-grid{gap:26px 16px;font-size:.88rem}
- .stats{font-size:.9rem}
 }
 @media(max-height:400px){
  :root{--bar:58px}
@@ -694,7 +665,7 @@ dialog[open] a.original-image:focus-visible{outline-color:#ffbd69}
 
 /* Static navigation remains usable if scripting is unavailable. */
 html:not(.js){scroll-padding-top:20px}
-html:not(.js) :is(.theme-area,.toggle,.section-trigger,.diagram){display:none}
+html:not(.js) :is(.theme-area,.toggle,.section-trigger){display:none}
 html:not(.js) .site-head{position:static;height:auto}
 html:not(.js) .topbar{height:auto;flex-wrap:wrap;padding-block:16px}
 html:not(.js) #nav{position:static;display:flex;flex-wrap:wrap;gap:4px 20px;max-height:none;padding:0;box-shadow:none;overflow:visible}
@@ -703,7 +674,6 @@ html:not(.js) #nav noscript{display:contents}
 html:not(.js) #nav a{margin:0;width:auto;font-size:1rem;min-height:44px;display:flex;align-items:center;white-space:normal}
 html:not(.js) #nav a[aria-current]{text-decoration:underline;text-underline-offset:.25em}
 html:not(.js) .hero-text .btn{width:auto}
-html:not(.js) .step-display{gap:8px}
 @media(max-width:1120px){
  html:not(.js) #nav{width:100%;margin:0}
 }
@@ -716,7 +686,7 @@ html:not(.js) .step-display{gap:8px}
  body,body *{color:#102a43!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
  body{overflow:visible!important}
  .site-head,html:not(.js) .site-head{position:static;height:auto;padding:0 0 9pt;border-bottom:1px solid #aaa}
- .topbar>:not(.brand),html:not(.js) .topbar #nav,.skip,.popup,dialog,.tools,.options,.btn,.steps,.diagram,.page-links,.study-index,.icon,.sound,.hero-waves,.mast-waves,.hero-art,.why-photo,.story-nav,.connect,.profile-hint,.people-back,.contact-options,.foot-base,.foot-grid>div:not(.foot-info),[data-page=contact] .footer{display:none!important}
+ .topbar>:not(.brand),html:not(.js) .topbar #nav,.skip,.popup,dialog,.tools,.options,.btn,.steps,.page-links,.study-index,.icon,.sound,.hero-waves,.mast-waves,.hero-art,.story-nav,.connect,.profile-hint,.people-back,.contact-options,.foot-base,.foot-grid>div:not(.foot-info),[data-page=contact] .footer{display:none!important}
  .topbar .brand{width:auto;max-width:none;font-size:14pt}
  .topbar .brand img{width:28pt;height:27pt;filter:none!important}
  .wrap{width:100%}
@@ -731,7 +701,6 @@ html:not(.js) .step-display{gap:8px}
  body h3,.person-copy .person-name{font-size:12pt!important}
  .eyebrow{margin-bottom:4pt}
  .section-head,.partner-row,.footer .wrap,.people-directory,.discipline-heading{margin:0 0 8pt}
- .step-display{min-height:0;padding:0}
  .step-panel[hidden]{display:block!important}
  .step-panel,.feature,.study-activity,.update,.milestone,.paper,.event-card,.award,.person-card,.advisor-list article,.contact-box,.eg-chapter,.footer{break-inside:avoid}
  .step-panel{padding-top:14pt}

@@ -1,0 +1,258 @@
+/* Homepage research context and explanation. Use each edition's colour and type tokens. */
+#background, #method {
+  --topic: var(--green, var(--dark));
+  --active: var(--green, var(--accent));
+  --tint: var(--mist, var(--wash, #eaf7f5));
+  --rule-colour: var(--line, var(--rule));
+  --body-ink: var(--text, var(--ink));
+  --corner: var(--r, 16px);
+  --space-between: clamp(32px, 5.3vw, 80px);
+  color: var(--body-ink);
+}
+#background:focus, #method:focus { outline: none; }
+#background.frame, #method .frame { padding-block: clamp(48px,6vw,90px); }
+#background.frame { border-top: 1px solid var(--rule-colour); }
+#background .label, #method .label { color: var(--topic); margin-bottom: 1rem; }
+#background h2, #method h2 {
+  color: var(--ink);
+  font-size: clamp(2rem,3vw,2.85rem);
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.why {
+  display: grid;
+  grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-areas: "facts title" "facts reasons";
+  column-gap: var(--space-between);
+  row-gap: 24px;
+  align-items: center;
+}
+[data-theme=healthy] .why {
+  grid-template-columns: minmax(0,1.06fr) minmax(0,.94fr);
+  grid-template-areas: "title facts" "reasons facts";
+}
+.why-title { grid-area: title; align-self: end; }
+.why-facts { grid-area: facts; }
+.why-facts img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: right center;
+  aspect-ratio: 1.68;
+  border-radius: var(--corner);
+}
+.why-facts .stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+  line-height: 1.5;
+  font-size: .975rem;
+  margin-top: 26px;
+}
+.stats strong {
+  display: block;
+  color: var(--active);
+  font: 720 clamp(2.25rem,3.55vw,3.25rem)/1.15 var(--heading, var(--serif));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.045em;
+  margin-bottom: 6px;
+}
+.stat-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.stat-source, .method-note {
+  margin: 20px 0 0;
+  line-height: 1.55;
+  color: var(--muted, #425a54);
+  font-size: .925rem;
+}
+.stat-source a, .method-link {
+  color: var(--topic);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.method-link {
+  display: inline-flex;
+  gap: .5em;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: .97rem;
+  font-weight: 650;
+}
+.method-link span { font: 1.25rem/1 Arial,sans-serif; display: inline-block; text-decoration: none; }
+.method-link:hover, .stat-source a:hover { text-decoration-thickness: 2px; }
+.why-reasons { grid-area: reasons; align-self: start; }
+.reason { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 16px; }
+.reason + .reason { border-top: 1px solid var(--rule-colour); margin-top: 18px; padding-top: 18px; }
+.reason-symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--topic);
+  background: var(--tint);
+}
+.reason h3 { font-size: clamp(1.125rem,1.45vw,1.32rem); line-height: 1.35; color: var(--ink); }
+.reason p { margin: 6px 0 0; line-height: 1.6; }
+.why-reasons .method-link { margin-left: 60px; }
+
+/* A single readable list becomes vertical tabs on larger screens. */
+#method { background: var(--soft, var(--wash, #edf6ef)); }
+#method [hidden] { display: none !important; }
+.method {
+  display: grid;
+  grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr);
+  grid-template-areas: "intro panel" "note panel";
+  column-gap: var(--space-between);
+  align-items: center;
+}
+.method-intro { grid-area: intro; align-self: end; }
+.method-note { grid-area: note; align-self: start; max-width: 48ch; }
+.steps { margin-top: 26px; display: grid; gap: 6px; }
+.steps button, .method-toggle {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink);
+  width: 100%;
+  min-height: 54px;
+  padding: 14px 18px;
+  text-align: left;
+  font: 630 1rem/1.42 var(--font, Inter, Arial, sans-serif);
+  letter-spacing: normal;
+  border-radius: var(--rb, 10px);
+  text-decoration: none;
+}
+.steps button span, .method-toggle span {
+  color: var(--topic);
+  font-weight: 700;
+  font-size: .825rem;
+  font-variant-numeric: tabular-nums;
+}
+.steps button::after, .method-toggle::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+}
+.steps button[aria-selected=false]:hover { background: var(--tint); }
+.steps button[aria-selected=true], .method-toggle[aria-expanded=true] {
+  color: white;
+  background: var(--active);
+}
+.steps button[aria-selected=true] span, .method-toggle[aria-expanded=true] span { color: inherit; }
+.step-display { grid-area: panel; min-width: 0; }
+.step-panel {
+  padding: clamp(24px,2.45vw,38px);
+  border-radius: var(--corner);
+  border: 1px solid var(--rule-colour);
+  background: white;
+  color: var(--body-ink);
+  box-shadow: 0 8px 44px #102a4306;
+}
+.method-visual { margin-bottom: 22px; }
+.method-visual svg.method-art { fill: black; stroke: none; stroke-width: 1; }
+.method-visual:not(.in-view) .method-art * { animation: none; }
+.step-panel h4 {
+  color: var(--ink);
+  line-height: 1.3;
+  font-size: clamp(1.28rem,1.72vw,1.57rem);
+  margin: 0 0 10px;
+  letter-spacing: -.025em;
+}
+.step-panel p { font-size: 1.02rem; line-height: 1.64; margin: 0; }
+.step-panel .method-link { margin-bottom: -8px; }
+#method:not(.interactive) .method { display: block; }
+#method:not(.interactive) .step-display { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+#method:not(.interactive) .topic-name { margin-bottom: 18px; }
+@media (min-width:768px) and (max-width:1050px) {
+  #background, #method { --space-between: 28px; }
+  .why, [data-theme=healthy] .why { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); }
+  .why-facts img { aspect-ratio: 1.14; }
+  .why-facts .stats { gap: 15px; }
+  .reason { gap: 12px; }
+  .reason-symbol { width: 36px; height: 36px; }
+  .why-reasons .method-link { margin-left: 48px; }
+  .steps button { padding-inline: 12px; gap: 10px; }
+  .step-panel { padding: 20px; }
+}
+@media (max-width:767px) {
+  .why, [data-theme=healthy] .why {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "title" "facts" "reasons";
+    row-gap: 26px;
+  }
+  #background h2, #method h2 { font-size: clamp(1.78rem,6.8vw,2.18rem); }
+  .why-facts .stats { gap: 16px; margin-top: 20px; font-size: .925rem; }
+  .stat-source { margin-top: 14px; }
+  .reason { gap: 8px 12px; align-items: center; }
+  .reason > div:last-child { display: contents; }
+  .reason-symbol { width: 38px; height: 38px; }
+  .reason p { grid-column: 1/-1; margin: 0; }
+  .why-reasons .method-link { margin-left: 0; }
+  .method { display: block; }
+  .method-note { margin-top: 18px; }
+  .step-display { margin-top: 24px; }
+  #method:not(.interactive) .step-display { grid-template-columns: minmax(0,1fr); }
+  .topic-name { margin: 0; }
+  .topic-name:not(:first-child) { margin-top: 9px; }
+  .method-toggle { padding: 14px; scroll-margin-top: 6px; background: white; gap: 11px; border: 1px solid var(--rule-colour); }
+  .method-toggle::after { transform: rotate(135deg); margin-right: 2px; }
+  .method-toggle[aria-expanded=true] { border-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .method-toggle[aria-expanded=true]::after { transform: rotate(-45deg); }
+  .step-panel { padding: clamp(16px,4vw,24px); }
+  .interactive .step-panel { border-radius: 0 0 var(--rb,10px) var(--rb,10px); border-top: 0; }
+  .step-panel p { font-size: 1rem; }
+  .method-visual { margin-bottom: 14px; }
+}
+@media (forced-colors:active) {
+  .method-toggle, .steps button { border: 1px solid ButtonText; }
+  .method-toggle[aria-expanded=true], .steps button[aria-selected=true] { outline: 2px solid Highlight; }
+}
+@media print {
+  #background, #method .method, #method .step-display { display: block !important; }
+  .why-facts img, .method-visual, #method .steps { display: none !important; }
+  #method .step-display .topic-name, #method .step-display .step-panel { display: block !important; }
+  #method .step-panel { border: 0; box-shadow: none; padding: 0; break-inside: avoid; }
+  #method .topic-name { break-after: avoid; }
+  #method .method-toggle { color: black; background: none; padding: 0; }
+  .method-toggle::after { display: none; }
+}
+
+/* Method diagrams. The illustrations remain complete without animation. */
+.method-art{display:block;width:100%;max-width:540px;height:auto;margin-inline:auto}
+@media screen and (prefers-reduced-motion:no-preference){
+  .method-art :is(.ma-voice,.ma-flow,.ma-visit){transform-box:fill-box;transform-origin:center}
+  .method-art .ma-voice{animation:method-voice 2.6s ease-in-out}
+  .method-art .ma-voice.ma-later{animation-delay:.35s}
+  .method-art .ma-trace{animation:method-bracket 1s ease-in-out .1s both}
+  .method-art .ma-flow{animation:method-flow 1.4s ease-in-out}
+  .method-art .ma-visit{animation:method-visit 1.15s ease-in-out}
+  .method-art .ma-visit.ma-middle{animation-delay:.85s}
+  .method-art .ma-visit.ma-later{animation-delay:1.7s}
+  .method-art :is(.ma-trace,.ma-flow).ma-later{animation-delay:1.4s}
+  @keyframes method-voice{
+    0%,38%,68%,100%{transform:scaleY(1)}
+    16%,52%{transform:scaleY(.62)}
+    84%{transform:scaleY(.8)}
+  }
+  @keyframes method-bracket{
+    from{stroke-dasharray:1;stroke-dashoffset:1}
+    to{stroke-dasharray:1;stroke-dashoffset:0}
+  }
+  @keyframes method-flow{50%{transform:translateX(4px);stroke:#00877e}}
+  @keyframes method-visit{50%{transform:scale(1.32);fill:#ffb72e}}
+}

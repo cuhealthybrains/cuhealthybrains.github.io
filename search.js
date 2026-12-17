@@ -25,7 +25,7 @@
   const input = $('input',dialog), status = $('[role=status]',dialog), output = $('.find-results',dialog);
   let index, loading;
   const pages = [
-    ['How it works','index.html#method','methodology recording analysis cognitive monitoring'],
+    ['How it works','index.html#method','methodology accessible screening speech biomarkers AI analysis cognitive monitoring'],
     ['Research achievements','research.html','key speech technology project research methods findings'],
     ['Publications','publications.html','papers citations journals conferences DOI'],
     ['Investigators','about.html#investigators','about team research people researchers faculty professors'],
@@ -34,10 +34,11 @@
     ['Events & workshops','events.html','archive community workshops talks conferences photos'],
     ['Contact Prof. Helen Meng','contact.html','contact CUHK email telephone enquiries collaborations office project coordinator'],
     ['AI for Cognitive Health','index.html','home healthy brain project speech Hong Kong spoken language biomarkers screening monitoring'],
-    ['Record a conversation','index.html#record','recording method shopping task Cantonese'],
-    ['Analyse speech patterns','index.html#analyse','transcription pauses word choices method'],
-    ['Follow changes over time','index.html#monitor','monitoring follow up method'],
-    ['Why it matters','index.html#background','ageing populations worldwide statistics Hong Kong 2050'],
+    ['Why it matters','index.html#background','Hong Kong local impact and urgency ageing population 2050 limitations of current practice clinical testing assessment language culture our approach'],
+    ['Accessible screening','index.html#record','remote platform recording method record a conversation shopping task Cantonese'],
+    ['Spoken-language biomarkers','index.html#markers','speech timing markers pauses fluency response time hesitations'],
+    ['AI-powered analysis','index.html#analyse','analyse speech patterns transcription natural language processing deep learning coherence'],
+    ['Monitoring over time','index.html#monitor','follow changes over time longitudinal data recording follow up baseline cognition'],
     ['Latest updates','index.html#latest','news'],
     ['In the media','index.html#media','featured press coverage interviews'],
     ['About us','about.html','researchers collaboration'],

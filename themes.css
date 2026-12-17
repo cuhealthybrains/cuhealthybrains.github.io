@@ -79,7 +79,6 @@
 [data-theme=healthy] .hero h1{font-size:clamp(2.6rem,4.48vw,4.2rem);letter-spacing:-.045em;font-weight:700}
 [data-theme=healthy] .hero-waves{transform:scaleX(-1);opacity:.13}
 [data-theme=healthy] .hero-text p{max-width:28em}
-[data-theme=healthy] .why-photo{order:1}
 [data-theme=healthy] .feature:nth-child(2){background:#fff3e6}
 
 @media(max-width:1120px){
@@ -106,7 +105,6 @@
  [data-theme=academic] .update-date{text-align:right}
  [data-theme=healthy] .hero-art{width:min(95%,470px);margin-top:0;margin-bottom:36px;aspect-ratio:1.75}
  [data-theme=healthy] .healthy-photo{border-radius:100px 100px 32px 32px;object-position:50% 35%}
- [data-theme=healthy] .why-photo{order:0}
 }
 @media(max-width:370px){
  [data-theme=academic] .site-head .brand{font-size:.88rem;gap:4px}
