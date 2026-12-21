@@ -1,7 +1,6 @@
 'use strict';
 
-// Keep event summaries, links and archive records in one place. The static
-// article in events/*.html also works before JavaScript loads.
+// Existing reports keep their own HTML. New stories share events/story.html.
 window.eventReport = function eventReport(e,index) {
   const local = (url,label) => `<a href="${esc(url)}">${esc(label)}</a>`;
   const paragraphs = text => text.split(/\n+/).map(s=>`<p>${esc(s)}</p>`).join('');
@@ -28,7 +27,7 @@ window.eventReport = function eventReport(e,index) {
     ${e.postDate ? '<p>Project report published <time datetime="'+esc(e.postDate)+'">'+esc(dateText(e.postDate))+'</time>.</p>' : ''}
   </details>` : '';
 
-  const links = e.links.map(l=>l.url.startsWith('../') ? local(l.url,l.label) :
+  const links = (e.links || []).map(l=>l.url.startsWith('../') ? local(l.url,l.label) :
     ext(l.url.startsWith('assets/') ? '../'+l.url : l.url,esc(l.label)));
   if (community) links.push(local('../technology.html#'+(e.format==='Pilot'?'pilots':'showcases'),
     e.format==='Pilot'?'All community pilots':'All community showcases'));
@@ -54,7 +53,7 @@ window.eventReport = function eventReport(e,index) {
   const neighbours = [eventsData[index+1],eventsData[index-1]].map((other,n)=>{
     if(!other)return '';
     const label=!e.date||!other.date ? other.format : other.date===e.date ? 'Same date' : n ? 'Newer event' : 'Older event';
-    return `<a href="${esc(other.slug)}.html"><span class="minor">${esc(label)}</span>${esc(other.title)}</a>`;
+    return `<a href="../${esc(contentUpdates.storyUrl(other))}"><span class="minor">${esc(label)}</span>${esc(other.title)}</a>`;
   }).join('');
   return {title,intro,attachment,related,neighbours};
 };
