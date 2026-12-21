@@ -781,3 +781,6 @@ window.publicationsData = [
     "doi": "10.1109/TASLP.2021.3069080"
   }
 ];
+
+// Also used when search loads a catalogue on demand.
+if (window.contentUpdates) window.publicationsData = window.contentUpdates.publications(window.publicationsData);

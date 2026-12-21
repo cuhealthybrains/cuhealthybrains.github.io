@@ -283,7 +283,7 @@ $$('[data-community]').forEach(list=>{
   const activities=eventsData.filter(e=>e.category===communityType && (!compact||e.date) &&
     (!list.dataset.community || e.format===list.dataset.community))
     .sort((a,b)=>(b.date || '').localeCompare(a.date || ''));
-  list.innerHTML=(compact ? activities.slice(0,4) : activities).map(e=>`<a class="study-activity" href="events/${e.slug}.html">
+  list.innerHTML=(compact ? activities.slice(0,4) : activities).map(e=>`<a class="study-activity" href="${esc((window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html'))}">
     ${compact?icon(e.symbol):eventPreview(e)}${eventDate(e)}
     <h3>${esc(e.title)}</h3>
     ${compact?'':chineseHeading(e)}
@@ -295,7 +295,7 @@ if(page==='index'){
   const meeting=eventsData.find(e=>e.date && e.category!==communityType && e.category!=='Media');
   const updates=[
     ['Publication',latest.title,latest.venue.match(/[A-Za-z]+ \d{4}$/)?.[0]||latest.year,'publications.html#paper-'+latest.id],
-    ...(meeting ? [[meeting.format,meeting.title,eventPeriod(meeting),'events/'+meeting.slug+'.html',meeting]] : []),
+    ...(meeting ? [[meeting.format,meeting.title,eventPeriod(meeting),(window.contentUpdates?.storyUrl(meeting) ?? 'events/' + meeting.slug + '.html'),meeting]] : []),
     ['Award',award.title,award.date,'awards.html#'+award.id]
   ];
   $('#updates').innerHTML=updates.map(([type,title,date,href,event])=>`<a class="update${event?' event-update':''}" href="${esc(href)}"><span class="minor">${esc(type)}</span><h3>${event?eventPreview(event):''}${esc(title)}</h3><span class="update-date">${esc(date)}</span></a>`).join('');
@@ -339,7 +339,7 @@ function siteDirectories(){
     directory(advisorsData.map(m=>({...m,group:'Advisory board'})),'group',m=>
       `<a href="about.html#advisor-${investigators.slug(m)}">${esc(investigators.displayName(m))}</a>`);
   const events=directory(eventsData,'category',e=>
-    `<a href="events/${esc(e.slug)}.html">${esc(e.title)}${e.date?' · '+esc(eventPeriod(e)):''}</a>`);
+    `<a href="${esc((window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html'))}">${esc(e.title)}${e.date?' · '+esc(eventPeriod(e)):''}</a>`);
   const awards=directory(awardsData,'year',a=>
     `<a href="awards.html#${esc(a.id)}">${esc(a.title)}</a>`);
   return {people,events,awards};
@@ -408,10 +408,28 @@ if(page==='awards') $('.award-list').innerHTML=awardTimeline(awardsData,teamData
 if(page==='event'){
   const index=eventsData.findIndex(e=>e.slug===document.body.dataset.event);
   const e=eventsData[index];
+  const dynamic=document.body.hasAttribute('data-dynamic-story');
   if(e && window.eventReport){
     const article=eventReport(e,index);
     const intro=$('.story-intro'), layout=intro.parentElement;
     document.title=e.title+' | AI for Cognitive Health';
+    if (dynamic) {
+      if (e.category==='Media') {
+        const back=$('.event-story > .under');
+        back.href='../events.html?category=Media';
+        back.textContent='All media coverage';
+      }
+      const description=(e.summary || e.text).split('\n')[0];
+      $('meta[name="description"]').content=description;
+      $('meta[property="og:title"]').content=e.title;
+      $('meta[property="og:description"]').content=description;
+      if (location.protocol!=='file:') {
+        const canonical=document.createElement('link');
+        canonical.rel='canonical';
+        canonical.href='../'+(window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html');
+        document.head.append(canonical);
+      }
+    }
     intro.innerHTML=article.intro;
     const fallback=$('.event-fallback',layout);
     if (e.images?.length && window.mountEventGallery){
@@ -419,6 +437,7 @@ if(page==='event'){
       fallback?.remove();
     }
     if (article.attachment) {
+      layout.classList.add('event-layout');
       $('.event-attachment',layout)?.remove();
       layout.insertAdjacentHTML('beforeend',article.attachment);
     }
@@ -426,6 +445,10 @@ if(page==='event'){
     $('.related-paper')?.remove();
     nav.insertAdjacentHTML('beforebegin',article.related);
     nav.innerHTML=article.neighbours;
+    nav.hidden=!article.neighbours;
+  } else if(dynamic) {
+    document.title='Story not found | AI for Cognitive Health';
+    $('.story-intro').innerHTML='<h1>Story not found</h1><p>Check the link or browse the events archive above.</p>';
   }
 }
 const photos=$$('.photo');

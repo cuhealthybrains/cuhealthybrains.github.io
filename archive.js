@@ -43,7 +43,7 @@
     const media = e.publisherZh ? '<span lang="zh-Hant">'+esc(e.publisherZh)+'</span>' :
       e.publisher ? esc(e.publisher) : e.video ? icon('film')+'Video' : count > 1 ? icon('album')+count+' photos' : '';
     const kind = e.category === communityType ? e.category+' · '+e.format : e.category;
-    return `<a class="event-card" href="events/${esc(e.slug)}.html">
+    return `<a class="event-card" href="${esc((window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html'))}">
       ${eventPreview(e)}
       <div>
         <div class="event-meta"><span class="event-kind">${esc(kind)}</span>${media ? '<span class="event-media">'+media+'</span>' : ''}</div>

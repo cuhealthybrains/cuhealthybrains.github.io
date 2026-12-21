@@ -90,7 +90,7 @@
       [m.title,m.department,m.university,m.role,...(m.authorNames || [])].join(' ')));
     for (const m of advisorsData) people.push(entry(investigators.displayName(m),
       'about.html#advisor-'+investigators.slug(m),'Advisory board',m.title));
-    const events = eventsData.map(e => entry(e.title,'events/'+e.slug+'.html',
+    const events = eventsData.map(e => entry(e.title,(window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html'),
       [e.publisher,e.format,eventPeriod(e),e.location].filter(Boolean).join(' · '),catalogue.keywords(e)));
     const papers = publicationsData.map(p => {
       const authors = catalogue.membersOf(p,teamData).map(m => m.name);

@@ -1400,3 +1400,6 @@ window.eventsData = [
     ]
   }
 ];
+
+// Also used when search loads a catalogue on demand.
+if (window.contentUpdates) window.eventsData = window.contentUpdates.events(window.eventsData);
