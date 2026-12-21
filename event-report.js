@@ -53,7 +53,7 @@ window.eventReport = function eventReport(e,index) {
   const neighbours = [eventsData[index+1],eventsData[index-1]].map((other,n)=>{
     if(!other)return '';
     const label=!e.date||!other.date ? other.format : other.date===e.date ? 'Same date' : n ? 'Newer event' : 'Older event';
-    return `<a href="../${esc(contentUpdates.storyUrl(other))}"><span class="minor">${esc(label)}</span>${esc(other.title)}</a>`;
+    return `<a href="../${esc((window.contentUpdates?.storyUrl(other) ?? 'events/' + other.slug + '.html'))}"><span class="minor">${esc(label)}</span>${esc(other.title)}</a>`;
   }).join('');
   return {title,intro,attachment,related,neighbours};
 };

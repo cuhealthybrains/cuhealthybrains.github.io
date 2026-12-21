@@ -150,7 +150,7 @@ window.investigators = (() => {
     const sections = [
       section(articles.length>3 ? 'Recent publications' : 'Project publications',
         articles.slice(0,3).map(p=>item(p.type,p.title,'publications.html#paper-'+p.id,p.year))),
-      section('Events and outreach',mentions.slice(0,3).map(e=>item(e.format,e.title,contentUpdates.storyUrl(e),dateLabel(e)))),
+      section('Events and outreach',mentions.slice(0,3).map(e=>item(e.format,e.title,(window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html'),dateLabel(e)))),
       section('Awards',recognition.map(a=>item('Award',a.title,'awards.html#'+a.id,a.year)))
     ].join('');
     return sections ? `<div class="profile-work">${sections}</div>` : '';

@@ -47,7 +47,7 @@
     const [year,month,day] = e.date.split('-').map(Number);
     const date = new Date(year,month-1,day || 1).toLocaleDateString('en-GB',
       {year:'numeric',month:'long',day:day ? 'numeric' : undefined});
-    const url = section.dataset.route === 'hash' ? '#event/'+e.slug : contentUpdates.storyUrl(e);
+    const url = section.dataset.route === 'hash' ? '#event/'+e.slug : (window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html');
     const action = e.format === 'Television interview' ? 'View feature' : 'Read feature';
     return `<a class="press-entry" href="${html(url)}">
         <span class="press-art"><img width="1200" height="720" src="${html(e.preview || e.images[0])}" alt="${html(e.alt[0])}" loading="lazy" decoding="async"></span>
