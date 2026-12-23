@@ -12,7 +12,7 @@ This English-language research site uses static HTML, CSS and classic JavaScript
 
 Unpack the complete folder before opening [index.html](index.html). Keep `assets`, `data` and `events` beside it. No installation, build step or server is required. External research, video, GitHub and university links need an internet connection.
 
-Use **Themes** in the header to try Professional, Academic, Startup or Healthy. A `theme` query parameter such as `index.html?theme=academic` selects a specific layout. The site stores the selected theme in this browser when possible. Search and filtering run locally.
+The site opens in Professional with the theme picker hidden. Saved preferences and old theme links have no effect while the picker is off. To restore all four themes, set `enableThemePicker` to `true` in [theme.js](theme.js) and reload. Set it back to `false` to lock Professional again. Search and filtering run locally.
 
 ## Navigation
 
@@ -44,7 +44,7 @@ Existing HTML copies remain available without scripts. New records require JavaS
 
 ## Before publishing
 
-- Open a nested event, a researcher, a filtered publication search and a gallery. Test the keyboard, narrow screens and a second theme.
+- Open a nested event, a researcher, a filtered publication search and a gallery. Test the keyboard and narrow screens. A link such as `index.html?theme=academic` should still open in Professional while the picker is off.
 - Check that paths match the exact case of the files. Upload the complete static folder and retain the font licences. Configure the host to serve WebP, WOFF2, PDF, vCard and MP4 files with their usual media types.
 - The canonical URLs, sharing metadata, project data and XML site map use `https://williamcuse.github.io/tbr-website/`. Replace that base address throughout the HTML and XML when moving to another domain. Retain its trailing slash.
 - Confirm permissions for photographs, presentation materials and paper copies before a new public release.

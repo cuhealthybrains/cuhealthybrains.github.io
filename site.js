@@ -3,6 +3,7 @@ const $ = (s, root=document) => root.querySelector(s);
 const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const page = document.body.dataset.page;
+const themePickerEnabled = document.documentElement.classList.contains('theme-picker-enabled');
 const communityType='Community study';
 
 // Preserve bookmarks to the former standalone mobile outreach section.
@@ -11,7 +12,7 @@ if (page==='technology') {
     if (location.hash!=='#outreach') return;
     const report=new URL('events/cuhk-beat-service.html',location.href);
     const theme=new URLSearchParams(location.search).get('theme');
-    if (theme) report.searchParams.set('theme',theme);
+    if (themePickerEnabled && theme) report.searchParams.set('theme',theme);
     location.replace(report.href);
   }
   openOutreachReport();
@@ -69,7 +70,7 @@ const ext = (url,label,cls='under') => `<a class="${cls}" href="${esc(url)}" tar
 
 // Header disclosures share one close behaviour across mouse, touch and keyboard.
 const menu=$('.toggle'), nav=$('#nav');
-const triggers=$$('.disclosure>button');
+const triggers=$$('.disclosure>button').filter(btn=>themePickerEnabled || !btn.matches('.theme-trigger'));
 
 // Cache destinations before themeState adds theme parameters to local links.
 function menuLinks(container){
@@ -226,7 +227,7 @@ function arrangeHome(theme) {
 }
 
 // Keep explicit theme links portable, even if the browser blocks storage.
-let carryTheme=location.protocol==='file:' || new URLSearchParams(location.search).has('theme');
+let carryTheme=themePickerEnabled && (location.protocol==='file:' || new URLSearchParams(location.search).has('theme'));
 function themeState(root=document) {
   const name=document.documentElement.dataset.theme;
   if (root===document) {
@@ -234,6 +235,7 @@ function themeState(root=document) {
     const bar=$('meta[name="theme-color"]');
     if (bar) bar.content=name==='startup' ? '#10112b' : '#ffffff';
   }
+  if (!themePickerEnabled) return;
   $$('[data-choice]',root).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===name)));
   if(carryTheme){
     $$('a[href*=".html"]',root).forEach(a=>{
@@ -244,7 +246,7 @@ function themeState(root=document) {
     });
   }
 }
-$$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
+if (themePickerEnabled) $$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
   const name=b.dataset.choice;
   document.documentElement.dataset.theme=name;
   try{localStorage.setItem('hbp-theme',name);}catch{carryTheme=true;}
@@ -256,7 +258,7 @@ $$('[data-choice]').forEach(b=>b.addEventListener('click',()=>{
 }));
 window.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
-  if(!carryTheme){
+  if(themePickerEnabled && !carryTheme){
     try{
       const saved=localStorage.getItem('hbp-theme');
       if($$('[data-choice]').some(button=>button.dataset.choice===saved))document.documentElement.dataset.theme=saved;

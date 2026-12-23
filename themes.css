@@ -1,3 +1,6 @@
+/* The picker is opt-in, including when scripts are unavailable. */
+html:not(.theme-picker-enabled) .theme-area{display:none}
+
 /* Each edition shares the same content and controls. */
 :root[data-theme=academic]{
  --ink:#1a2e47;--teal:#893349;--accent:#883048;--dark:#69213a;--mist:#f5eced;--soft:#f8f6f1;--line:#dcd8d1;

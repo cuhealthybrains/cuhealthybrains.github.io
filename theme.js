@@ -1,5 +1,6 @@
-// Run before CSS paints. The URL also carries the choice when opened as local files.
+// Run before the first paint. Set enableThemePicker to true to restore theme switching.
 (function () {
+  const enableThemePicker = false;
   document.documentElement.classList.add('js');
   // Anonymous font preloads are blocked for file URLs. CSS loads the same
   // local fonts directly when someone opens the downloaded site.
@@ -26,6 +27,11 @@
       document.documentElement.classList.remove('profile-pending');
     }, {once:true});
   }
+  if (!enableThemePicker) {
+    document.documentElement.dataset.theme = names[0];
+    return;
+  }
+  document.documentElement.classList.add('theme-picker-enabled');
   let requested = params.get('theme');
   try { requested ||= localStorage.getItem('hbp-theme'); } catch {}
   document.documentElement.dataset.theme = names.includes(requested) ? requested : names[0];
