@@ -52,6 +52,7 @@ window.eventsData = [
   {
     "slug": "pongs-pilot-test",
     "preview": "assets/previews/cards/pongs-pilot-test-01.webp",
+    "strip": "assets/previews/strip/",
     "title": "“Brain Health Action”",
     "originalTitle": "“Brain Health Action”: Cognitive Health Screening and Education Programme for Older Adults",
     "chineseTitle": "「健腦行動」長者認知健康篩查及教育計劃",
@@ -70,11 +71,26 @@ window.eventsData = [
       }
     ],
     "images": [
-      "assets/events/pongs-pilot-test-01.jpg"
+      "assets/events/pongs-pilot-test-01.jpg",
+      "assets/events/pongs-pilot-test-02.jpg",
+      "assets/events/pongs-pilot-test-03.jpg"
     ],
     "alt": [
-      "A participant wearing a headset faces the screening tablet at the Fo Tan office"
+      "A participant wearing a headset faces the screening tablet at the Fo Tan office",
+      "Members of the CUHK teams and Fo Tan Care Team discuss screening arrangements around a table with a tablet",
+      "The teams pose together outside District Councillor Scarlett Pong’s office in Fo Tan during preparations for the pilot"
     ],
+    "photoCredits": {
+      "assets/events/pongs-pilot-test-02.jpg": {
+        "name": "Scarlett Pong",
+        "source": "https://www.facebook.com/ScarlettPong/",
+        "label": "Facebook post on pilot preparations, 19 September 2026",
+        "url": "https://www.facebook.com/ScarlettPong/posts/1401655915481833",
+        "also": [
+          "assets/events/pongs-pilot-test-03.jpg"
+        ]
+      }
+    },
     "keywords": "龐愛蘭 火炭 火炭關愛隊 莫仲棠 蒙美玲 篩查準備 Scarlett Pong"
   },
   {

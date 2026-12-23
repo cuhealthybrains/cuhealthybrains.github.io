@@ -215,7 +215,11 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
         link.textContent = text;
         return link;
       }
-      line.append('Photo '+(i+1)+' from ');
+      const positions = images.flatMap((file,n) =>
+        file === src || credit.also?.includes(file) ? [n+1] : []);
+      const photos = positions.length === 1 ? 'Photo '+positions[0] :
+        'Photos '+positions.slice(0,-1).join(', ')+' and '+positions.at(-1);
+      line.append(photos+' from ');
       const source = reference(credit.source,credit.name);
       if (credit.lang) source.lang = credit.lang;
       line.append(' · ');
