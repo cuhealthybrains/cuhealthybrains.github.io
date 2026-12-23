@@ -203,6 +203,23 @@ window.mountEventGallery = function mountEventGallery(container, event, base = '
       img.src = base + (small || src);
       thumb.onclick = () => select(i);
       thumbs.push(thumb);
+      // Match the source to its image even if the gallery is reordered.
+      const credit = event.photoCredits?.[src];
+      if (!credit || ![credit.source, credit.url].every(url => /^https:\/\//i.test(url))) return;
+      const line = make('small','eg-credit',bar);
+      function reference(url,text) {
+        const link = make('a','under',line);
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = text;
+        return link;
+      }
+      line.append('Photo '+(i+1)+' from ');
+      const source = reference(credit.source,credit.name);
+      if (credit.lang) source.lang = credit.lang;
+      line.append(' · ');
+      reference(credit.url,credit.label);
     });
     // Leave vertical wheel and trackpad gestures to the page.
     pair(dialog,labels,move);

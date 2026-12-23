@@ -11,6 +11,7 @@ window.eventsData = [
     "slug": "mos-shopping-showcase",
     "preview": "assets/previews/cards/mos-shopping-showcase-01.webp",
     "stage": "assets/previews/stage/mos-shopping-showcase-01.webp",
+    "strip": "assets/previews/strip/",
     "title": "Sha Tin Primary Healthcare Day: “AI for Health”",
     "chineseTitle": "沙田基層健康日「AI健康同行」",
     "category": "Community study",
@@ -20,14 +21,33 @@ window.eventsData = [
     "activity": "MOS shopping showcase",
     "symbol": "scan",
     "summary": "Older adults received a take-home report after a five-minute cognitive screening session at MOSTown.",
-    "text": "The team ran a cognitive screening station at MOSTown’s L2 Atrium in Ma On Shan during a public health promotion event. Screening took about five minutes for each older adult. Participants took home a report summarising their results.",
-    "links": [],
+    "keywords": "林振昇 Lam Chun-sing Lam Chun Sing 啟動禮 感謝狀 新港城中心 心意習",
+    "text": "The team ran a cognitive screening station at MOSTown’s L2 Atrium in Ma On Shan during a public health promotion event. Screening took about five minutes for each older adult. Participants took home a report summarising their results.\n\nLegislative Council member Lam Chun-sing (林振昇) spoke at the opening ceremony and joined a CUHK team member for a photo with a certificate of appreciation. He later wrote about the event on Facebook.",
+    "links": [
+      {
+        "label": "Lam Chun-sing’s Facebook post",
+        "url": "https://www.facebook.com/lamchunsingHKFLU/posts/1148789671004046/"
+      }
+    ],
     "images": [
-      "assets/events/mos-shopping-showcase-01.jpg"
+      "assets/events/mos-shopping-showcase-01.jpg",
+      "assets/events/mos-shopping-showcase-02.webp",
+      "assets/events/mos-shopping-showcase-03.webp"
     ],
     "alt": [
-      "Visitors seated at the cognitive screening station in the L2 Atrium at MOSTown, seen from above"
-    ]
+      "Visitors seated at the cognitive screening station in the L2 Atrium at MOSTown, seen from above",
+      "Lam Chun-sing and a CUHK team member hold a framed certificate of appreciation on stage at MOSTown",
+      "A team member points to a tablet as a participant wearing a headset follows the screening task at MOSTown"
+    ],
+    "photoCredits": {
+      "assets/events/mos-shopping-showcase-03.webp": {
+        "name": "心意習",
+        "lang": "zh-Hant",
+        "source": "https://www.facebook.com/profile.php?id=100070439949826",
+        "label": "View on Facebook",
+        "url": "https://www.facebook.com/photo/?fbid=1170492445308743"
+      }
+    }
   },
   {
     "slug": "pongs-pilot-test",
@@ -42,14 +62,20 @@ window.eventsData = [
     "activity": "Pong’s pilot test",
     "symbol": "wave",
     "summary": "At District Councillor Pong Oi-lan’s Office, older adults received personalised reports and brain health recommendations.",
-    "text": "The team provided cognitive screening throughout the day at District Councillor Pong Oi-lan’s Office in Fo Tan. Each session lasted approximately 10 minutes. Participants received a personalised report summarising their screening results and recommendations for brain health.",
-    "links": [],
+    "text": "As captain of the Fo Tan Care Team, District Councillor Scarlett Pong Oi-lan (龐愛蘭) helped plan the pilot. She discussed screening arrangements for local residents with the CUHK teams led by Prof. Vincent Mok and Prof. Helen Meng.\n\nThe project team offered cognitive screening throughout the day at Councillor Pong’s office in Fo Tan. Each session took about 10 minutes. Participants received a personalised report summarising their results and recommendations for brain health.",
+    "links": [
+      {
+        "label": "Scarlett Pong’s Facebook post",
+        "url": "https://www.facebook.com/ScarlettPong/posts/1401655915481833"
+      }
+    ],
     "images": [
       "assets/events/pongs-pilot-test-01.jpg"
     ],
     "alt": [
       "A participant wearing a headset faces the screening tablet at the Fo Tan office"
-    ]
+    ],
+    "keywords": "龐愛蘭 火炭 火炭關愛隊 莫仲棠 蒙美玲 篩查準備 Scarlett Pong"
   },
   {
     "slug": "macau-demo",
