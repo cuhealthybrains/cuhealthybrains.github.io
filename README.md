@@ -14,6 +14,12 @@ Unpack the complete folder before opening [index.html](index.html). Keep `assets
 
 The site opens in Professional with the theme picker hidden. Saved preferences and old theme links have no effect while the picker is off. To restore all four themes, set `enableThemePicker` to `true` in [theme.js](theme.js) and reload. Set it back to `false` to lock Professional again. Search and filtering run locally.
 
+## Move the site
+
+Extract this edition’s ZIP into the folder you publish. Keep its files together, with `index.html` at the top of that folder. On GitHub Pages, publish the branch and folder containing that file. The same files work at a domain root or under a new repository name. No site address, build command or custom workflow is required.
+
+The browser resolves local files from their relative paths. [Page URLs](page-urls.js) uses the current address for search and sharing when served over HTTP or HTTPS. Some sharing services skip JavaScript and may omit a preview. The site can be copied without an XML sitemap tied to one address.
+
 ## Navigation
 
 Under **Research**, visitors can follow **How it works**, **Research achievements** and **Publications**. **Applications & outreach** links to screening app research and the Community study overview, with direct links to screening pilots and community showcases. **Events & awards** includes [media coverage](events.html?category=Media) and the full event archive. The homepage also links directly to the publication library.
@@ -46,5 +52,4 @@ Existing HTML copies remain available without scripts. New records require JavaS
 
 - Open a nested event, a researcher, a filtered publication search and a gallery. Test the keyboard and narrow screens. A link such as `index.html?theme=academic` should still open in Professional while the picker is off.
 - Check that paths match the exact case of the files. Upload the complete static folder and retain the font licences. Configure the host to serve WebP, WOFF2, PDF, vCard and MP4 files with their usual media types.
-- The canonical URLs, sharing metadata, project data and XML site map use `https://williamcuse.github.io/tbr-website/`. Replace that base address throughout the HTML and XML when moving to another domain. Retain its trailing slash.
 - Confirm permissions for photographs, presentation materials and paper copies before a new public release.

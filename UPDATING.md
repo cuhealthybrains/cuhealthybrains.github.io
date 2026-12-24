@@ -61,4 +61,4 @@ For a new entry, correct it in place in `data/updates.js`. Leave the ID or slug 
 
 If new entries disappear, restore the backup, then try one change at a time. Check for a missing comma, quote or bracket. The browser console shows file or record warnings. An invalid record is skipped. If the JavaScript file itself is unreadable the original archive still opens.
 
-New records require JavaScript. The on-site views read the data when opened. Existing HTML copies for readers without JavaScript, XML site maps and link previews do not automatically refresh. New stories may show a generic preview when shared.
+New records require JavaScript. The on-site views read the data when opened. Existing HTML copies for readers without JavaScript and link previews do not automatically refresh. New stories may show a generic preview when shared.

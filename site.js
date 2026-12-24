@@ -354,16 +354,8 @@ if(page==='sitemap'){
 if(page==='about'){
   const id=new URLSearchParams(location.search).get('person');
   const member=teamData.find(m=>investigators.slug(m)===id);
-  // About and all 17 profile URLs share one document. Give each valid
-  // profile its own canonical URL, without theme and filter parameters.
-  const shareURL=$('meta[property="og:url"]');
-  const url=new URL(shareURL.content);
-  if(member) url.searchParams.set('person',investigators.slug(member));
-  const canonical=document.createElement('link');
-  canonical.rel='canonical';
-  canonical.href=url.href;
-  document.head.append(canonical);
   if(member){
+    window.setPageUrl?.('about.html?person='+encodeURIComponent(investigators.slug(member)));
     $$('a[aria-current="page"][href^="about.html"]').forEach(a=>a.setAttribute('aria-current','location'));
     const displayName=investigators.displayName(member);
     document.title=displayName+' | AI for Cognitive Health';
@@ -371,7 +363,6 @@ if(page==='about'){
     $('meta[name="description"]').content=description;
     $('meta[property="og:description"]').content=description;
     $('meta[property="og:title"]').content=displayName;
-    shareURL.content=url.href;
     $('#main').classList.add('wrap','section');
     const papers=publicationsData.filter(p=>catalogue.membersOf(p,[member]).length);
     const work=investigators.contributions(member,papers,eventsData,awardsData,eventPeriod);
@@ -425,12 +416,7 @@ if(page==='event'){
       $('meta[name="description"]').content=description;
       $('meta[property="og:title"]').content=e.title;
       $('meta[property="og:description"]').content=description;
-      if (location.protocol!=='file:') {
-        const canonical=document.createElement('link');
-        canonical.rel='canonical';
-        canonical.href='../'+(window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html');
-        document.head.append(canonical);
-      }
+      window.setPageUrl?.(window.contentUpdates?.storyUrl(e) ?? 'events/' + e.slug + '.html');
     }
     intro.innerHTML=article.intro;
     const fallback=$('.event-fallback',layout);
