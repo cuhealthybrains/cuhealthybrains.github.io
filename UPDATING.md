@@ -29,6 +29,8 @@ Use `Conference` or `Journal`. Give every paper a permanent lowercase ID with hy
 
 ## Software links
 
+The Software filter automatically includes papers with a public repository. Keep the paper type as Conference or Journal. A paper with two repositories counts as one paper and two repositories.
+
 Add one record per repository in [data/transfer.js](data/transfer.js). Copy the paper’s exact `url` into `paperUrl` and put the official GitHub page in `url`. Multiple repositories for one paper share its `paperUrl`. Keep one citation in the publications list.
 
 By default the link reads “Source code”. Use the optional `label` field for a more specific description such as “CU-MARVEL code” or “Related code”. If a repository becomes inaccessible, set `unavailable` to `true` to offer an email enquiry. Check the links on the paper and update its copy in [publications.html](publications.html) for readers without JavaScript.

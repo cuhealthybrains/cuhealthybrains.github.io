@@ -96,6 +96,30 @@ window.transferData = [
   }
 ];
 
+// Software is a view of the existing papers. Keep each paper's publication type.
+window.paperSoftware = (() => {
+  const byPaper = new Map();
+  for (const record of window.transferData) {
+    if (!record.paperUrl) continue;
+    if (!byPaper.has(record.paperUrl)) byPaper.set(record.paperUrl, []);
+    byPaper.get(record.paperUrl).push(record);
+  }
+  const linksFor = paper => byPaper.get(paper.url) || [];
+  const isPublic = record => record.url && !record.unavailable;
+
+  function matches(paper, filter) {
+    if (filter === 'Software') return linksFor(paper).some(isPublic);
+    return !filter || paper.type === filter;
+  }
+
+  function summary(papers) {
+    const urls = new Set(papers.flatMap(linksFor).filter(isPublic).map(record => record.url));
+    return papers.length + (papers.length === 1 ? ' paper' : ' papers') + ' · ' +
+      urls.size + (urls.size === 1 ? ' repository' : ' repositories');
+  }
+  return {linksFor, matches, summary};
+})();
+
 // Set unavailable to true to offer an email enquiry instead of a public link.
 window.codeAccess = function (record) {
   if (!record.unavailable) {

@@ -111,10 +111,15 @@ body:has(#citation[open]){overflow:hidden}
   .filter-options .options{width:100%;gap:6px}
   .filter-options .options button{font-size:.89rem;padding-inline:8px;flex:auto}
 }
+@media(max-width:420px){
+  .filter-options .options button{font-size:.84rem;padding-inline:5px}
+}
+@media(max-width:374px){
+  .filter-options .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:395px){
   .view-options button{padding-inline:9px;gap:4px}
   .result-bar{gap:8px}
-  .filter-options .options button{font-size:.84rem;padding-inline:5px}
   .list-view .event-card{grid-template-columns:25% minmax(0,1fr);gap:11px}
   .list-view .event-card .event-preview{aspect-ratio:1}
   .list-view .event-card .preview-document{aspect-ratio:1.2}

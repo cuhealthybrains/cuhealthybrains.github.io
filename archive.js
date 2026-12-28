@@ -11,7 +11,6 @@
   let results;
   const items = isPaper ? publicationsData.map(p => ({
     ...p,
-    software:transferData.filter(t => t.paperUrl === p.url),
     members:catalogue.membersOf(p,teamData)
   })).sort((a,b) => b.year-a.year) : eventsData;
 
@@ -34,7 +33,7 @@
           ${fullText}
           ${ext(p.url+section,(pdf ? icon('pdf') : '')+label+'<span class="sr-only"> for '+esc(p.title)+' (opens a new tab)</span>')}
           <button type="button" class="cite under" data-cite="${esc(p.id)}" aria-haspopup="dialog">Cite<span class="sr-only"> ${esc(p.title)}</span></button>
-          ${doi}${preprint}${p.software.map(codeLink).join('')}
+          ${doi}${preprint}${paperSoftware.linksFor(p).map(codeLink).join('')}
         </div>
       </div></article>`;
   }
@@ -100,7 +99,7 @@
     const visible = [];
     for (const {item, node, index} of records) {
       const matches = (!year.value || year.value === getYear(item)) &&
-        (!type || type === item.type) &&
+        (!isPaper || paperSoftware.matches(item, type)) &&
         (!category?.value || category.value === item.category) &&
         (!member || item.members.includes(member)) &&
         (names.has(input) ? catalogue.normalise(item.category) === input :
@@ -115,7 +114,8 @@
     }
     const noun = isPaper ? count === 1 ? 'entry' : 'entries' : count === 1 ? 'event' : 'events';
     const duplicates = isPaper && results.length !== count ? ' · '+results.length+' distinct '+(results.length === 1 ? 'work' : 'works') : '';
-    $('.count').textContent = count ? count+' '+noun+duplicates : 'No matches. Try another search or reset the filters.';
+    const summary = type === 'Software' ? paperSoftware.summary(visible) : count+' '+noun+duplicates;
+    $('.count').textContent = count ? summary : 'No matches. Try another search or reset the filters.';
     if (persist) {
       const values = {q:query.value, year:year.value};
       if (isPaper) Object.assign(values, {type, author:member ? investigators.slug(member) : ''});
