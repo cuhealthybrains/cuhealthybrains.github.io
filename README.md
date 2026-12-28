@@ -41,7 +41,7 @@ Both articles use locally drawn SVG illustrations. Their publisher links need an
 | Introduction and research | [Home](index.html), [research achievements](research.html) and [community study](technology.html) |
 | Investigators and advisory board | [Team data](data/team.js). Keep names separate from titles. Use `authorNames` only for verified byline variants. |
 | Publications | [New additions](data/updates.js) and [original papers](data/publications.js). Preserve the `id` used in links. Check existing DOIs and titles before adding a paper. Keep one entry per work. |
-| Code and community trials | [Transfer data](data/transfer.js). The `paperUrl` value must match the URL of the corresponding publication. |
+| Research software | [Transfer data](data/transfer.js). Match `paperUrl` to the publication URL. See [software links](UPDATING.md#software-links) for variants and labels. |
 | Events | [New additions](data/updates.js) and [original stories](data/events.js). Keep existing slugs stable. |
 | Awards | [Award data](data/awards.js). Keep the original `id` for links. Use `startDate` for the date and `date` for the visible wording. |
 | Contact | [Contact page](contact.html), [contact card](assets/helen-meng.vcf), project metadata in `index.html`, shared footers and team data. |

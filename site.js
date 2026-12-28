@@ -377,8 +377,9 @@ if(page==='about'){
 }
 function codeLink(record){
   const access=codeAccess(record);
-  if(access.isPublic)return ext(access.url,esc(access.label));
-  return `<a class="under" href="${esc(access.url)}" aria-label="${esc(access.label)} for ${esc(record.title)}">${esc(access.label)}</a>`;
+  const tab=access.isPublic?' target="_blank" rel="noopener"':'';
+  const hint=access.isPublic?' on GitHub (opens a new tab)':'';
+  return `<a class="under" href="${esc(access.url)}"${tab} aria-label="${esc(access.label)} for ${esc(record.title)}${hint}">${esc(access.label)}</a>`;
 }
 function awardTimeline(awards,members){
   const recipient = name => {

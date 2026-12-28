@@ -1,11 +1,21 @@
-// Each paperUrl matches a publication URL in data/publications.js.
+// Use the publication’s exact URL as paperUrl. Variants can share the same paper.
+// Set label to describe a specific release. The default is "Source code".
 window.transferData = [
+  {
+    "title": "TrajLift: Lifting Memory Recall Trajectories with Latency-Modulated Heat Diffusion",
+    "authors": "Jiawen Kang, Jinchao Li, Mingyu Cui, Junan Li, Xixin Wu, Helen Meng",
+    "year": 2026,
+    "date": "December 2026",
+    "url": "https://github.com/cuhealthybrains/TrajLift",
+    "label": "Synthetic experiments",
+    "paperUrl": "assets/papers/2026-01-kang-trajlift-lifting-memory-recall-trajectories-with.pdf"
+  },
   {
     "title": "Disentangling Speakers in Multi-Talker Speech Recognition with Speaker-Aware CTC",
     "authors": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Yuejiao Wang, Xixin Wu, Xunying Liu, Helen Meng",
     "year": 2025,
     "date": "April 2025",
-    "url": "https://github.com/kjw11/Speaker-Aware-CTC",
+    "url": "https://github.com/cuhealthybrains/Speaker-Aware-CTC",
     "paperUrl": "https://ieeexplore.ieee.org/document/10888841"
   },
   {
@@ -21,28 +31,26 @@ window.transferData = [
     "authors": "Yuejiao Wang, Xianmin Gong, Xixin Wu, Patrick Wong, Helene Fung, Man Wai Mak, Helen Meng",
     "year": 2024,
     "date": "November 2024",
-    "url": "https://github.com/cuhealthybrains/mw_fMRI_brain_language_function.git",
-    "unavailable": true,
+    "url": "https://github.com/cuhealthybrains/mw_fMRI_brain_language_function",
+    "label": "Analysis code",
     "paperUrl": "assets/papers/2024-16-wang-naturalistic-language-related-movie-watching-fmri.pdf"
   },
   {
     "title": "Empowering Whisper as a Joint Multi-Talker and Target-Talker Speech Recognition System",
-    "authors": "Lingwei Meng, Jiawen Kang, Yuejiao Wang, Helen Meng",
+    "authors": "Lingwei Meng, Jiawen Kang, Yuejiao Wang, Zengrui Jin, Xixin Wu, Xunying Liu, Helen Meng",
     "year": 2024,
     "date": "September 2024",
-    "url": "https://github.com/cuhealthybrains/Whisper-Sidecar.git",
-    "unavailable": true,
-    "alternativeUrl": "https://github.com/LingweiMeng/Whisper-Sidecar",
+    "url": "https://github.com/cuhealthybrains/Whisper-Sidecar",
     "paperUrl": "assets/papers/2024-18-meng-empowering-whisper-as-a-joint-multi.pdf"
   },
   {
-    "title": "Empowering Whisper as a Joint Multi-Talker and Target-Talker Speech Recognition System for CU-Marvel",
-    "authors": "Lingwei Meng, Jiawen Kang, Yuejiao Wang, Helen Meng",
+    "title": "Empowering Whisper as a Joint Multi-Talker and Target-Talker Speech Recognition System",
+    "authors": "Lingwei Meng, Jiawen Kang, Yuejiao Wang, Zengrui Jin, Xixin Wu, Xunying Liu, Helen Meng",
     "year": 2024,
     "date": "September 2024",
     "url": "https://github.com/cuhealthybrains/Whisper-Sidecar-CU",
     "variant": "CU-MARVEL",
-    "unavailable": true,
+    "label": "CU-MARVEL code",
     "paperUrl": "assets/papers/2024-18-meng-empowering-whisper-as-a-joint-multi.pdf"
   },
   {
@@ -50,19 +58,15 @@ window.transferData = [
     "authors": "Jiawen Kang, Lingwei Meng, Mingyu Cui, Haohan Guo, Xixin Wu, Xunying Liu, Helen Meng",
     "year": 2024,
     "date": "April 2024",
-    "url": "https://github.com/cuhealthybrains/CSENet-ASR.git",
-    "unavailable": true,
-    "alternativeUrl": "https://github.com/kjw11/CSENet-ASR",
+    "url": "https://github.com/cuhealthybrains/CSENet-ASR",
     "paperUrl": "assets/papers/2024-25-kang-cross-speaker-encoding-network-for-multi.pdf"
   },
   {
-    "title": "Discriminative Speaker Representation Via Contrastive Learning With Class-Aware Attention In Angular Space",
+    "title": "Discriminative Speaker Representation via Contrastive Learning with Class-Aware Attention in Angular Space",
     "authors": "Zhe Li, Man-Wai Mak, Helen Meng",
     "year": 2023,
     "date": "June 2023",
-    "url": "https://github.com/cuhealthybrains/SupMarginCon.git",
-    "alternativeUrl": "https://github.com/lizhepolyu/SupMarginCon",
-    "unavailable": true,
+    "url": "https://github.com/cuhealthybrains/SupMarginCon",
     "paperUrl": "assets/papers/2023-37-li-discriminative-speaker-representation-via-contrastive-learning.pdf"
   },
   {
@@ -71,7 +75,6 @@ window.transferData = [
     "year": 2023,
     "date": "June 2023",
     "url": "https://github.com/cuhealthybrains/Sidecar",
-    "unavailable": true,
     "paperUrl": "assets/papers/2023-36-meng-a-sidecar-separator-can-convert-a.pdf"
   },
   {
@@ -79,8 +82,8 @@ window.transferData = [
     "authors": "Guinan Li, Jianwei Yu, Jiajun Deng, Xunying Liu, Helen Meng",
     "year": 2022,
     "date": "May 2022",
-    "url": "https://github.com/cuhealthybrains/AV_Sep_Dereverb_Recog.git",
-    "unavailable": true,
+    "url": "https://github.com/cuhealthybrains/AV_Sep_Dereverb_Recog",
+    "label": "Related code",
     "paperUrl": "assets/papers/2022-46-li-audio-visual-multi-channel-speech-separation.pdf"
   },
   {
@@ -88,22 +91,17 @@ window.transferData = [
     "authors": "Xiaoquan Ke, Man-Wai Mak, Jinchao Li, Helen M. Meng",
     "year": 2021,
     "date": "December 2021",
-    "url": "https://github.com/cuhealthybrains/dual-dropout-ranking.git",
-    "unavailable": true,
-    "alternativeUrl": "https://github.com/kexquan/dual-dropout-ranking",
+    "url": "https://github.com/cuhealthybrains/dual-dropout-ranking",
     "paperUrl": "assets/papers/2021-52-ke-dual-dropout-ranking-of-linguistic-features.pdf"
   }
 ];
 
-// Attach each verified link to its paper in the publication archive.
-// For other entries, offer an enquiry without assuming private access is available.
+// Set unavailable to true to offer an email enquiry instead of a public link.
 window.codeAccess = function (record) {
-  const repository = record.url.split('/').pop().replace(/\.git$/, '');
-  const publicUrl = record.alternativeUrl || (!record.unavailable && record.url);
-  if (publicUrl) {
-    const source = record.alternativeUrl ? 'Author’s code' : 'GitHub';
-    return { url: publicUrl, label: source + ' · ' + repository, isPublic: true };
+  if (!record.unavailable) {
+    return { url: record.url, label: record.label || 'Source code', isPublic: true };
   }
+  const repository = record.url.split('/').pop().replace(/\.git$/, '');
   const subject = 'Code access request for ' + repository;
   const message = [
     'Dear Prof. Meng,', '',
